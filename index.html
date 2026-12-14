@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>NightVouch · Coming Soon</title>
-    <meta name="description" content="Honest reviews of nightlife spots and creator platforms. Coming to Upstate New York in 2027." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>NightVouch · Honest reviews of New York nightlife</title>
+    <meta name="description" content="Find and review New York's nightlife: clubs, lounges, burlesque, late-night bars, adult boutiques and casinos. Trust-first, privacy-first." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,108 +13,1116 @@
     />
     <link rel="stylesheet" href="hark.css" />
     <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      /* NightVouch: an after-hours theme over the kit's dark tokens. */
+      :root {
+        color-scheme: dark;
+        --x-magenta: #ff3ea5;
+        --x-amber: #ffb547;
+        --x-ink: #0c0a11;
+        --fill-primary-on: #0c0a11;
+        --fill-tertiary: #1b1822;
+        --hero-surface: #120c18;
+        --hero-scrim-strong: rgb(12 8 18 / 0.82);
+        --hero-scrim-soft: rgb(12 8 18 / 0.3);
+        --hero-scrim-side: rgb(12 8 18 / 0.5);
+        --hero-glass: rgb(12 8 18 / 0.45);
+        --hero-glass-faint: rgb(12 8 18 / 0.35);
+      }
+      body {
+        background:
+          radial-gradient(900px 420px at 85% -120px, rgb(255 62 165 / 0.14), transparent 70%),
+          radial-gradient(700px 360px at 0% 0%, rgb(255 181 71 / 0.07), transparent 70%),
+          var(--x-ink);
+        background-attachment: fixed;
+      }
+      [hidden] { display: none !important; }
+
+      /* Top bar */
+      .x-top {
+        position: sticky; top: 0; z-index: 30;
+        display: flex; align-items: center; gap: 16px;
+        margin-inline: calc(var(--gutter) * -1);
+        padding: calc(env(safe-area-inset-top, 0px) + 10px) var(--gutter) 10px;
+        background: rgb(12 10 17 / 0.78);
+        -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur);
+        border-bottom: 1px solid var(--stroke-secondary);
+      }
+      .x-brand { display: inline-flex; align-items: center; min-height: var(--tap); font: var(--weight-bold) var(--size-heading)/1 var(--sans); color: var(--text-primary); text-decoration: none; letter-spacing: -0.01em; }
+      .x-brand b { color: var(--x-magenta); font-weight: inherit; text-shadow: 0 0 18px rgb(255 62 165 / 0.55); }
+      .x-tabs { display: flex; gap: 2px; margin-inline: auto; }
+      .x-tabs a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 12px; border-radius: var(--r-pill); font: var(--type-label); color: var(--text-secondary); text-decoration: none; white-space: nowrap; }
+      .x-tabs a:hover { color: var(--text-primary); background: var(--hover-wash); }
+      .x-tabs a[aria-current="page"] { color: var(--text-primary); box-shadow: inset 0 -2px 0 var(--x-magenta); border-radius: 0; }
+
+      /* Primary and ghost buttons */
+      .x-cta, .x-ghost {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: var(--tap); padding: 0 18px; border-radius: var(--r-pill);
+        font: var(--type-body-strong); text-decoration: none; white-space: nowrap; cursor: pointer;
+        transition: box-shadow var(--dur-quick) ease, transform var(--dur-quick) ease;
+      }
+      .x-cta { background: var(--x-magenta); color: var(--x-ink); border: 0; box-shadow: 0 0 24px rgb(255 62 165 / 0.35); }
+      .x-cta:hover { box-shadow: 0 0 32px rgb(255 62 165 / 0.6); }
+      .x-cta:active, .x-ghost:active { transform: scale(0.97); }
+      .x-ghost { background: rgb(12 10 17 / 0.4); color: var(--text-primary); border: 1px solid var(--stroke-primary); }
+      .x-ghost:hover { border-color: var(--x-amber); }
+      .x-top .x-cta { margin-left: auto; }
+      .x-tabs + .x-cta { margin-left: 0; }
+      :focus-visible { outline: 2px solid var(--x-amber); outline-offset: 2px; }
+
+      /* Bottom tab bar on phones */
+      .x-tabbar { display: none; }
+      @media (max-width: 899px) {
+        .x-tabs { display: none; }
+        .x-top .x-cta { padding: 0 14px; font: var(--type-label); }
+        .x-tabbar {
+          position: fixed; inset: auto 0 0 0; z-index: 30;
+          display: grid; grid-template-columns: repeat(5, 1fr);
+          padding: 6px 4px calc(env(safe-area-inset-bottom, 0px) + 6px);
+          background: rgb(12 10 17 / 0.88);
+          -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur);
+          border-top: 1px solid var(--stroke-primary);
+        }
+        .x-tabbar a { display: grid; justify-items: center; gap: 3px; min-height: 52px; padding: 6px 2px; font: var(--type-tag); color: var(--text-secondary); text-decoration: none; border-radius: var(--r-s); }
+        .x-tabbar svg { width: 22px; height: 22px; }
+        .x-tabbar a[aria-current="page"] { color: var(--x-magenta); }
+        .page { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); }
+      }
+
+      /* Screens */
+      .x-screen { display: grid; gap: 16px; min-width: 0; }
+      .x-screen > h1, .x-title { font: var(--type-display); letter-spacing: -0.02em; text-wrap: balance; }
+      .x-title:focus { outline: none; }
+      .x-lede { font: var(--type-lede); color: var(--text-secondary); max-width: 52ch; }
+      .x-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .x-accent { color: var(--x-amber); }
+
+      /* City tiles */
+      .x-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 12px; }
+      .x-tile {
+        display: grid; gap: 4px; padding: 20px 22px; min-height: 96px; text-align: left; cursor: pointer;
+        border-radius: var(--r-m); border: 1px solid var(--stroke-secondary);
+        background: linear-gradient(140deg, rgb(255 62 165 / 0.12), rgb(255 181 71 / 0.05) 60%, transparent), var(--fill-tertiary);
+        color: var(--text-primary); text-decoration: none;
+        transition: border-color var(--dur-quick) ease;
+      }
+      .x-tile:hover { border-color: var(--x-magenta); }
+      .x-tile strong { font: var(--type-heading); }
+      .x-tile span { font: var(--type-small); color: var(--text-secondary); }
+
+      /* Explore controls */
+      .x-filters { display: grid; gap: 12px; padding: 18px; border-radius: var(--r-m); background: var(--fill-tertiary); }
+      .x-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+      @media (max-width: 760px) { .x-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .x-row .x-field:first-child { grid-column: 1 / -1; } }
+      .x-field { display: grid; gap: 6px; font: var(--type-tag); color: var(--text-secondary); }
+      .x-field input, .x-field select, .x-field textarea {
+        width: 100%; min-height: var(--tap); padding: 10px 12px;
+        border-radius: var(--r-s); border: 1px solid var(--stroke-primary);
+        background: var(--x-ink); color: var(--text-primary); font: var(--type-body);
+      }
+      .x-field textarea { min-height: 120px; resize: vertical; }
+      .x-field input:focus, .x-field select:focus, .x-field textarea:focus { outline: none; border-color: var(--x-magenta); box-shadow: 0 0 0 3px rgb(255 62 165 / 0.2); }
+      .x-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .x-chips button {
+        min-height: 36px; padding: 0 14px; border-radius: var(--r-pill); cursor: pointer;
+        border: 1px solid var(--stroke-primary); background: transparent; color: var(--text-primary); font: var(--type-tag);
+      }
+      .x-chips button[aria-pressed="true"] { background: var(--x-amber); border-color: var(--x-amber); color: var(--x-ink); }
+      @media (pointer: coarse), (max-width: 599px) { .x-chips button { min-height: var(--tap); } }
+      .x-count { font: var(--type-small); color: var(--text-secondary); }
+
+      /* Venue cards */
+      .x-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+      .x-card { display: grid; align-content: start; gap: 8px; padding: 20px; border-radius: var(--r-m); background: var(--fill-tertiary); border: 1px solid var(--stroke-secondary); }
+      .x-card:hover { border-color: var(--stroke-primary); }
+      .x-cat { font: var(--type-tag); color: var(--x-amber); text-transform: uppercase; letter-spacing: 0.06em; }
+      .x-name { all: unset; cursor: pointer; font: var(--type-heading); color: var(--text-primary); }
+      .x-name:hover { text-decoration: underline; text-decoration-color: var(--x-magenta); text-underline-offset: 4px; }
+      .x-name:focus-visible { outline: 2px solid var(--x-amber); outline-offset: 2px; }
+      .x-meta { font: var(--type-small); color: var(--text-secondary); }
+      .x-rating { font: var(--type-small); }
+      .x-rating b { font-weight: var(--weight-bold); color: var(--x-amber); }
+      .x-badge { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--r-pill); border: 1px dashed rgb(255 62 165 / 0.6); color: var(--text-primary); font: var(--type-tag); }
+      .x-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--x-magenta); box-shadow: 0 0 8px var(--x-magenta); }
+      .x-card .links { margin-top: 6px; }
+      .x-more { justify-self: center; }
+
+      /* Detail */
+      .x-back { justify-self: start; }
+      .x-actions { display: grid; gap: 10px; }
+      .x-actions .links { margin-top: 4px; }
+
+      /* Dialogs */
+      .x-dialog {
+        width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0;
+        border: 1px solid var(--stroke-primary); border-radius: var(--r-l);
+        background: var(--fill-tertiary); color: var(--text-primary); box-shadow: 0 0 60px rgb(255 62 165 / 0.18);
+      }
+      .x-dialog::backdrop { background: rgb(6 4 10 / 0.8); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+      .x-dialog form, .x-dialog .x-done { display: grid; gap: 14px; padding: 24px; }
+      .x-dialog h2 { font: var(--type-title); }
+      .x-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .x-dialog fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
+      .x-dialog legend { font: var(--type-tag); color: var(--text-secondary); margin-bottom: 6px; }
+      .x-stars { display: inline-flex; flex-direction: row-reverse; justify-content: flex-end; }
+      .x-stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+      .x-stars label { display: grid; place-items: center; width: var(--tap); height: var(--tap); font-size: 30px; line-height: 1; color: var(--text-tertiary); cursor: pointer; }
+      .x-stars label:hover, .x-stars label:hover ~ label, .x-stars input:checked ~ label { color: var(--x-amber); text-shadow: 0 0 10px rgb(255 181 71 / 0.5); }
+      .x-stars input:focus-visible + label { outline: 2px solid var(--x-amber); border-radius: var(--r-s); }
+      .x-err { color: var(--fill-system-red); font: var(--type-small); }
+      .x-dlg-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+
+      /* Age gate */
+      .x-gate { text-align: center; }
+      .x-gate .x-done { justify-items: center; padding: 36px 28px; }
+      .x-gate .x-brand { font-size: 28px; }
+    </style>
   </head>
   <body>
     <div class="page" id="top">
-      <header class="nav glass" data-auto></header>
+      <header class="x-top">
+        <a class="x-brand" href="#home" aria-label="NightVouch home">Night<b>Vouch</b></a>
+        <nav class="x-tabs" aria-label="Main">
+          <a href="#home" data-tab="home">Home</a>
+          <a href="#explore" data-tab="explore">Explore</a>
+          <a href="#platforms" data-tab="platforms">Platforms</a>
+          <a href="#business" data-tab="business">For Businesses</a>
+          <a href="#trust" data-tab="trust">Trust &amp; Safety</a>
+          <a href="#privacy" data-tab="privacy">Privacy</a>
+        </nav>
+        <a class="x-cta" href="mailto:hello@nightvouch.com?subject=NightVouch%20early%20access">Get early access</a>
+      </header>
+
       <main class="main">
-        <section class="hero">
-          <img class="hero__img" src="nightvouch-hero.jpg" alt="A rainy city street at night lit by neon signs" />
-          <div class="hero__copy">
-            <p class="hero__eyebrow">Coming soon · nightvouch.com</p>
-            <h1>NightVouch</h1>
-            <p class="hero__sub">Better Information. Better Reputation. Better Community.</p>
-            <p class="hero__meta">Honest reviews of nightlife spots and creator platforms. Coming to Upstate New York.</p>
-          </div>
-          <aside class="callout" aria-label="Early access">
-            <p class="callout__head"><span class="chip chip--solid">Launching 2027</span></p>
-            <p class="callout__lead"><strong>Launching first in Upstate New York.</strong> Email us to get in early.</p>
-            <a class="btn" href="mailto:hello@nightvouch.com?subject=NightVouch%20early%20access">Get early access</a>
-          </aside>
-        </section>
+        <!-- HOME -->
+        <div class="x-screen" id="s-home" data-screen="home">
+          <section class="hero">
+            <img class="hero__img" src="nightvouch-hero.jpg" alt="A rainy street at night lit by neon signs" />
+            <div class="hero__copy">
+              <p class="hero__eyebrow">nightvouch.com · New York State · 21+</p>
+              <h1 class="x-title" tabindex="-1">NightVouch</h1>
+              <p class="hero__sub">Better Information. Better Reputation. Better Community.</p>
+              <p class="hero__meta">Now covering 300 venues across New York City, Buffalo, Rochester, Syracuse and the Capital Region.</p>
+              <div class="x-hero-actions">
+                <a class="x-cta" href="#explore">Explore venues</a>
+                <a class="x-ghost" href="mailto:hello@nightvouch.com?subject=NightVouch%20early%20access">Get early access</a>
+              </div>
+            </div>
+          </section>
 
-        <section class="section" id="why" data-nav="Why">
+          <section class="section" id="why">
+            <div class="head">
+              <p class="head__eyebrow">Trust first</p>
+              <h2>A directory for legal nightlife that guests can actually rely on.</h2>
+            </div>
+            <div class="cards">
+              <div>
+                <h3>Verified reviews</h3>
+                <ul>
+                  <li>Real visits only</li>
+                  <li>No paid five-stars</li>
+                  <li>Transparent moderation</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Price Truth</h3>
+                <p>Real door fees, drink prices and hidden charges, reported by guests.</p>
+              </div>
+              <div>
+                <h3>Privacy first</h3>
+                <ul>
+                  <li>Anonymous handles</li>
+                  <li>No real names</li>
+                  <li>Minimal data</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="cities">
+            <div class="head">
+              <p class="head__eyebrow">Pick a city</p>
+              <h2>Five regions, one honest directory.</h2>
+            </div>
+            <div class="x-tiles" id="city-tiles"></div>
+          </section>
+        </div>
+
+        <!-- EXPLORE -->
+        <div class="x-screen" id="s-explore" data-screen="explore" hidden>
           <div class="head">
-            <p class="head__eyebrow">Why NightVouch</p>
-            <h2>A trust-first review platform for adult nightlife.</h2>
+            <p class="head__eyebrow">Explore</p>
+            <h1 class="x-title" tabindex="-1">Find a spot worth the night out.</h1>
+            <p class="head__sub">300 venues and 25 casinos across New York State. Google ratings are a snapshot; NightVouch reviews open at launch.</p>
+          </div>
+          <div class="x-filters" role="search">
+            <div class="x-row">
+              <label class="x-field">Search
+                <input type="search" id="q" placeholder="Name, neighborhood or address" autocomplete="off" />
+              </label>
+              <label class="x-field">City
+                <select id="city">
+                  <option value="">All of New York</option>
+                  <option value="NYC">New York City</option>
+                  <option value="Buffalo">Buffalo</option>
+                  <option value="Rochester">Rochester</option>
+                  <option value="Syracuse">Syracuse</option>
+                  <option value="Capital Region">Capital Region</option>
+                  <option value="Other NY">Other NY (casinos)</option>
+                </select>
+              </label>
+              <label class="x-field">Sort
+                <select id="sort">
+                  <option value="popular">Most popular</option>
+                  <option value="rated">Highest rated</option>
+                  <option value="az">A–Z</option>
+                </select>
+              </label>
+            </div>
+            <div class="x-chips" id="cats" role="group" aria-label="Category"></div>
+          </div>
+          <p class="x-count" id="count" aria-live="polite"></p>
+          <div class="x-grid" id="results"></div>
+          <button class="x-ghost x-more" id="more" type="button">Show more</button>
+        </div>
+
+        <!-- VENUE DETAIL -->
+        <div class="x-screen" id="s-venue" data-screen="venue" hidden>
+          <a class="btn x-back" href="#explore">← Back to Explore</a>
+          <div class="head">
+            <p class="head__eyebrow x-accent" id="d-cat"></p>
+            <h1 class="x-title" id="d-name" tabindex="-1"></h1>
+            <p class="head__sub" id="d-area"></p>
+          </div>
+          <div class="pair">
+            <div class="breakdown"><dl id="d-facts"></dl></div>
+            <aside class="callout x-actions" aria-label="Actions">
+              <p class="callout__head">Been here?</p>
+              <p class="callout__lead"><strong>Be the first NightVouch review.</strong> Firsthand visits only; reviews go live at launch after moderation.</p>
+              <button class="x-cta" type="button" id="d-review">Write a review</button>
+              <div class="links">
+                <a class="btn" id="d-claim" href="#">Claim this venue</a>
+                <a class="btn" id="d-report" href="#">Report a problem</a>
+              </div>
+            </aside>
+          </div>
+          <div class="pair">
+            <div class="aside">
+              <h3>Price Truth: no reports yet</h3>
+              <p class="fineprint">Door fees, drink prices and hidden charges will show here once guests report them. Add yours with a review.</p>
+            </div>
+            <div class="aside">
+              <h3>NightVouch reviews: none yet</h3>
+              <p class="fineprint">No ratings or scores until real guests weigh in. Nothing here is paid for.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PLATFORMS -->
+        <div class="x-screen" id="s-platforms" data-screen="platforms" hidden>
+          <div class="head">
+            <p class="head__eyebrow">Platforms</p>
+            <h1 class="x-title" tabindex="-1">25 cam and creator platforms, ranked by traffic.</h1>
+            <p class="head__sub">Payout share where the platform publishes one, and the trust issue on record. Rate one you use as a member or creator.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Platform</th>
+                  <th scope="col">Est. monthly visits</th>
+                  <th scope="col">Payout share</th>
+                  <th scope="col">Notable trust issue</th>
+                  <th scope="col"><span class="fineprint">Rate</span></th>
+                </tr>
+              </thead>
+              <tbody id="plat-rows"></tbody>
+            </table>
+          </div>
+          <p class="fineprint">Traffic figures are third-party estimates.</p>
+        </div>
+
+        <!-- BUSINESSES -->
+        <div class="x-screen" id="s-business" data-screen="business" hidden>
+          <div class="head">
+            <p class="head__eyebrow">For Businesses</p>
+            <h1 class="x-title" tabindex="-1">Claim your free profile.</h1>
+            <p class="head__sub">Every venue in the directory can be claimed by its owner or manager.</p>
+          </div>
+          <div class="pair">
+            <div class="cards">
+              <div>
+                <h3>Free tier</h3>
+                <ul>
+                  <li>Claim your listing</li>
+                  <li>Correct your details</li>
+                  <li>Reply to reviews</li>
+                  <li>Post tonight's specials</li>
+                </ul>
+              </div>
+            </div>
+            <aside class="callout" aria-label="Our promise">
+              <p class="callout__head">Our promise</p>
+              <p class="callout__lead"><strong>Ads are always labeled and never affect rankings.</strong></p>
+              <a class="x-cta" href="mailto:hello@nightvouch.com?subject=Venue%20profile">Claim your profile</a>
+            </aside>
+          </div>
+          <div class="aside">
+            <h3>Business Pro — coming 2027</h3>
+            <p class="fineprint">Paid tools for venues are on the way. Paying will never buy a better rank or remove a review.</p>
+          </div>
+        </div>
+
+        <!-- TRUST -->
+        <div class="x-screen" id="s-trust" data-screen="trust" hidden>
+          <div class="head">
+            <p class="head__eyebrow">Trust &amp; Safety</p>
+            <h1 class="x-title" tabindex="-1">Honest, firsthand, and moderated in the open.</h1>
           </div>
           <div class="cards">
             <div>
-              <h3>Verified reviews</h3>
-              <p>Real visits, no paid five-stars, transparent moderation.</p>
+              <h3>Community rules</h3>
+              <ul>
+                <li>Honest firsthand reviews only</li>
+                <li>No real names or photos of people</li>
+                <li>No harassment or doxxing</li>
+                <li>No extortion reviews</li>
+                <li>Businesses can't pay to remove reviews</li>
+              </ul>
             </div>
             <div>
-              <h3>Price Truth</h3>
-              <p>Real door fees, drink prices and hidden charges, reported by guests.</p>
+              <h3>Review-bomb protection</h3>
+              <p>Sudden waves of reviews are held for checks before they count, whether they praise a venue or pile on it.</p>
             </div>
             <div>
-              <h3>Privacy first</h3>
-              <p>Anonymous handles, no real names shown, data kept to a minimum.</p>
+              <h3>Proof-of-visit badges</h3>
+              <p>Coming at launch: reviews backed by a real visit get a badge.</p>
+            </div>
+            <div>
+              <h3>Open moderation</h3>
+              <p>Moderation reports published every quarter.</p>
             </div>
           </div>
-        </section>
+          <aside class="callout" aria-label="Scope">
+            <p class="callout__head">Scope</p>
+            <p class="callout__lead"><strong>NightVouch never lists or reviews escorts, massage parlors or any paid-sex services.</strong> Only legal nightlife and platforms.</p>
+            <a class="btn" href="mailto:hello@nightvouch.com?subject=Trust%20%26%20Safety">Report a concern</a>
+          </aside>
+        </div>
 
-        <section class="section" id="cover" data-nav="Coverage">
+        <!-- PRIVACY -->
+        <div class="x-screen" id="s-privacy" data-screen="privacy" hidden>
           <div class="head">
-            <p class="head__eyebrow">What we'll cover</p>
-            <h2>Six kinds of places and platforms, reviewed honestly.</h2>
+            <p class="head__eyebrow">Privacy</p>
+            <h1 class="x-title" tabindex="-1">Your night out stays yours.</h1>
           </div>
           <div class="cards">
             <div>
-              <h3>Venues</h3>
-              <ul>
-                <li>Gentlemen's clubs and cabarets</li>
-                <li>Burlesque shows</li>
-                <li>Nightclubs and lounges</li>
-                <li>After-hours bars</li>
-              </ul>
+              <h3>Anonymous handles</h3>
+              <p>You review under a handle you choose. Real names never appear.</p>
             </div>
             <div>
-              <h3>Shops</h3>
-              <ul>
-                <li>Adult boutiques</li>
-              </ul>
+              <h3>No spending dossiers, ever</h3>
+              <p>We never build a profile of where you go or what you spend.</p>
             </div>
             <div>
-              <h3>Creator and cam platforms</h3>
-              <ul>
-                <li>Payout reliability</li>
-                <li>Support</li>
-                <li>Safety</li>
-              </ul>
+              <h3>Minimal data</h3>
+              <p>We collect only what it takes to run reviews and fight fakes.</p>
+            </div>
+            <div>
+              <h3>Data requests</h3>
+              <p>Email <a class="link" href="mailto:hello@nightvouch.com?subject=Data%20request">hello@nightvouch.com</a> to see or delete your data.</p>
             </div>
           </div>
-        </section>
-
-        <section class="section" id="venues" data-nav="Venues">
-          <div class="head">
-            <p class="head__eyebrow">For venues and creators</p>
-            <h2>Claim your free profile at launch.</h2>
-          </div>
-          <aside class="callout" aria-label="Venue profile">
-            <p class="callout__head">Free at launch</p>
-            <p class="callout__lead">
-              <strong>Build a reputation that's earned.</strong> Respond to reviews and post tonight's specials.
-            </p>
-            <a class="btn" href="mailto:hello@nightvouch.com?subject=Venue%20profile">Email about a venue profile</a>
-          </aside>
-        </section>
-
-        <section class="section" id="promise" data-nav="Promise">
-          <div class="head">
-            <p class="head__eyebrow">Community promise</p>
-            <h2>Clear rules. Real accountability.</h2>
-          </div>
-          <div class="prose">
-            <p>Moderation reports published every quarter.</p>
-          </div>
-        </section>
+        </div>
       </main>
+
       <footer class="foot">
         <p>NightVouch · 21+ only · © 2026 NightVouch · <a class="link" href="mailto:hello@nightvouch.com">hello@nightvouch.com</a></p>
-        <nav aria-label="Back to sections" data-auto></nav>
+        <nav aria-label="Screens">
+          <a href="#explore">Explore</a>
+          <a href="#platforms">Platforms</a>
+          <a href="#business">For Businesses</a>
+          <a href="#trust">Trust &amp; Safety</a>
+          <a href="#privacy">Privacy</a>
+        </nav>
       </footer>
+
+      <nav class="x-tabbar" aria-label="Main">
+        <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+        <a href="#explore" data-tab="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Explore</a>
+        <a href="#platforms" data-tab="platforms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Platforms</a>
+        <a href="#business" data-tab="business"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-4 8 4v13M9 21v-6h6v6"/></svg>Business</a>
+        <a href="#trust" data-tab="trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/></svg>Trust</a>
+      </nav>
     </div>
+
+    <!-- Review form -->
+    <dialog class="x-dialog" id="review-dlg" aria-labelledby="r-title">
+      <form id="review-form" novalidate>
+        <h2 id="r-title">Write a review</h2>
+        <fieldset>
+          <legend>Overall rating</legend>
+          <div class="x-stars">
+            <input type="radio" name="stars" id="st5" value="5" aria-label="5 stars" /><label for="st5" title="5 stars" aria-hidden="true">★</label>
+            <input type="radio" name="stars" id="st4" value="4" aria-label="4 stars" /><label for="st4" title="4 stars" aria-hidden="true">★</label>
+            <input type="radio" name="stars" id="st3" value="3" aria-label="3 stars" /><label for="st3" title="3 stars" aria-hidden="true">★</label>
+            <input type="radio" name="stars" id="st2" value="2" aria-label="2 stars" /><label for="st2" title="2 stars" aria-hidden="true">★</label>
+            <input type="radio" name="stars" id="st1" value="1" aria-label="1 star" /><label for="st1" title="1 star" aria-hidden="true">★</label>
+          </div>
+        </fieldset>
+        <div class="x-two" id="r-subs"></div>
+        <label class="x-field">Your review
+          <textarea name="text" id="r-text" placeholder="What was it actually like? Firsthand only, no real names."></textarea>
+        </label>
+        <div class="x-two" id="r-prices">
+          <label class="x-field">Cover charge paid (optional)
+            <input name="cover" inputmode="decimal" placeholder="$20" />
+          </label>
+          <label class="x-field">Drink price (optional)
+            <input name="drink" inputmode="decimal" placeholder="$14 cocktail" />
+          </label>
+        </div>
+        <label class="x-field">Handle (pseudonymous)
+          <input name="handle" id="r-handle" placeholder="e.g. nightowl_bk" autocomplete="off" />
+        </label>
+        <p class="x-err" id="r-err" role="alert" hidden></p>
+        <div class="x-dlg-actions">
+          <button class="x-ghost" type="button" data-close>Cancel</button>
+          <button class="x-cta" type="submit">Send review</button>
+        </div>
+      </form>
+      <div class="x-done" id="review-done" hidden>
+        <h2>Thanks, reviews go live at launch after moderation.</h2>
+        <p class="fineprint">Your email app should open with the review ready to send to hello@nightvouch.com.</p>
+        <div class="x-dlg-actions"><button class="x-cta" type="button" data-close>Close</button></div>
+      </div>
+    </dialog>
+
+    <!-- Age gate -->
+    <dialog class="x-dialog x-gate" id="gate" aria-labelledby="g-title">
+      <div class="x-done">
+        <span class="x-brand">Night<b>Vouch</b></span>
+        <h2 id="g-title">Are you 21 or older?</h2>
+        <p class="fineprint">NightVouch covers adult nightlife in New York State. It is text only and non-explicit.</p>
+        <div class="x-hero-actions">
+          <button class="x-cta" type="button" id="g-yes">I'm 21 or older</button>
+          <a class="x-ghost" href="https://www.google.com">Leave</a>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="text/csv" id="venues-csv">city,name,category,neighborhood,address,website,rating,review_count
+New York City,The Dead Rabbit,cocktail lounge,Financial District,"30 Water St, New York, NY 10004",,4.7,8739.0
+New York City,House of Yes,burlesque & cabaret,"Bushwick, Brooklyn","2 Wyckoff Ave, Brooklyn, NY 11237",http://houseofyes.org/,4.5,4009.0
+New York City,Romantic Depot Manhattan,adult boutique / sex-toy shop,Hamilton Heights/Harlem,"3418 Broadway, New York, NY 10031",https://romanticdepot.com/,4.9,3431.0
+New York City,Employees Only,cocktail lounge,West Village,"510 Hudson St, New York, NY 10014",,4.2,3243.0
+New York City,Webster Hall,nightclub,East Village,"125 E 11th St, New York, NY 10003",,4.2,3161.0
+New York City,Elsewhere,nightclub,"East Williamsburg/Bushwick, Brooklyn","599 Johnson Ave #1, Brooklyn, NY 11237",http://www.elsewhere.club/,4.4,3099.0
+New York City,Romantic Depot Queens,adult boutique / sex-toy shop,"Sunnyside, Queens","47-02 Queens Blvd, Sunnyside, NY 11104",https://romanticdepot.com/queens,4.9,2775.0
+New York City,Knockdown Center,nightclub,"Maspeth, Queens","52-19 Flushing Ave, Maspeth, NY 11378",,4.5,2674.0
+New York City,Ophelia Lounge NYC,cocktail lounge,Midtown East (Beekman Tower),"3 Mitchell Pl 26th floor, New York, NY 10017",,4.5,2607.0
+New York City,Kazuza,after-hours / late-night bar,East Village,"107 Avenue A, New York, NY 10009",https://kazuzanyc.com/,4.7,2500.0
+New York City,Please Don't Tell (PDT),cocktail lounge,East Village,"113 St Marks Pl, New York, NY 10009",http://pdtnyc.com/,4.3,2489.0
+New York City,Bathtub Gin,burlesque & cabaret,Chelsea,"132 9th Ave, New York, NY 10011",https://www.bathtubginnyc.com/,4.3,2281.0
+New York City,Death & Co East Village,cocktail lounge,East Village,"433 E 6th St, New York, NY 10009",,4.5,2150.0
+New York City,Attaboy,cocktail lounge,Lower East Side,"134 Eldridge St, New York, NY 10002",http://attaboy.us/nyc,4.2,2059.0
+New York City,"Le Bain (The Standard, High Line)",nightclub,Meatpacking District,"848 Washington St, New York, NY 10014",,3.4,2022.0
+New York City,Nowadays,nightclub,"Ridgewood, Queens","56-06 Cooper Ave, Glendale, NY 11385",http://nowadays.nyc/,4.3,1955.0
+New York City,Alligator Lounge,after-hours / late-night bar,"Williamsburg, Brooklyn","600 Metropolitan Ave, Brooklyn, NY 11211",https://alligatorloungebrooklyn.com/,4.4,1602.0
+New York City,Romantic Depot Brooklyn (Fulton St),adult boutique / sex-toy shop,"Clinton Hill, Brooklyn","906 Fulton St, Brooklyn, NY 11238",https://romanticdepot.com/brooklyn/,4.9,1535.0
+New York City,Hoops Cabaret,gentlemen's club / strip club,Koreatown/Midtown,"48 W 33rd St, New York, NY 10001",,4.9,1470.0
+New York City,The Duplex,burlesque & cabaret,West Village,"61 Christopher St, New York, NY 10014",https://www.theduplex.com/,4.3,1288.0
+New York City,Marquee New York,nightclub,Chelsea,"289 10th Ave, New York, NY 10001",,2.9,1223.0
+New York City,The Slipper Room,burlesque & cabaret,Lower East Side,"167 Orchard St, New York, NY 10002",https://www.slipperroom.com/,4.6,1211.0
+New York City,Pineapple Club,cocktail lounge,East Village,"509 E 6th St, New York, NY 10009",,4.7,1184.0
+New York City,Romantic Depot Brooklyn (Flatbush Ave),adult boutique / sex-toy shop,"Marine Park, Brooklyn","1974 Flatbush Ave, Brooklyn, NY 11234",https://romanticdepot.com/,5.0,1183.0
+New York City,Rocka Rolla,after-hours / late-night bar,"Williamsburg, Brooklyn","486 Metropolitan Ave, Brooklyn, NY 11211",,4.3,1121.0
+New York City,Duff's Brooklyn,after-hours / late-night bar,"Williamsburg, Brooklyn","168 Marcy Ave, Brooklyn, NY 11211",https://duffsbrooklyn.com/,4.8,1032.0
+New York City,Harbor NYC Rooftop,nightclub,Hell's Kitchen,"621 W 46th St, New York, NY 10036",,2.9,1013.0
+New York City,The Gutter,after-hours / late-night bar,"Williamsburg, Brooklyn","200 N 14th St, Brooklyn, NY 11249",https://gutterbarbowl.com/,4.2,1000.0
+New York City,Rick's Cabaret New York,gentlemen's club / strip club,Koreatown/Midtown,"50 W 33rd St, New York, NY 10001",https://www.ricksnewyork.com/,4.6,989.0
+New York City,La Caverna,nightclub,Lower East Side,"122 Rivington St, New York, NY 10002",,4.1,877.0
+New York City,Nebula,nightclub,Midtown/Times Square,"135 W 41st St, New York, NY 10036",,3.2,870.0
+New York City,Théâtre XIV by Company XIV,burlesque & cabaret,"Bushwick, Brooklyn","383 Troutman St, Brooklyn, NY 11237",https://companyxiv.com/,4.9,866.0
+New York City,Eagle NYC,nightclub,Chelsea,"554 W 28th St, New York, NY 10001",,4.3,832.0
+New York City,Shaken Not Stirred,cocktail lounge,Upper East Side,"1113 1st Ave, New York, NY 10065",,4.9,771.0
+New York City,Duane Park,burlesque & cabaret,Bowery/NoHo,"308 Bowery, New York, NY 10012",https://duaneparknyc.com/,4.7,761.0
+New York City,d.b.a.,after-hours / late-night bar,East Village,"41 1st Ave, New York, NY 10003",,4.4,759.0
+New York City,The Box,burlesque & cabaret,Lower East Side,"189 Chrystie St, New York, NY 10002",,3.5,742.0
+New York City,Copacabana Nightclub,nightclub,Hell's Kitchen,"625 W 51st St, New York, NY 10019",,3.6,722.0
+New York City,Sapphire 60,gentlemen's club / strip club,Upper East Side,"333 E 60th St, New York, NY 10022",https://www.nysapphire.com/,4.5,717.0
+New York City,The Last Word,cocktail lounge,"Astoria, Queens","31-30 Ditmars Blvd, Astoria, NY 11105",,4.6,707.0
+New York City,Goodnight Sonny,after-hours / late-night bar,East Village,"134 1st Ave, New York, NY 10009",https://goodnightsonnynyc.com/,4.1,680.0
+New York City,Hunk-O-Mania Male Strip Club NYC,gentlemen's club / strip club,Hell's Kitchen,"621 W 46th St, New York, NY 10036",,4.9,671.0
+New York City,The Long Island Bar,cocktail lounge,"Cobble Hill/Brooklyn Heights, Brooklyn","110 Atlantic Ave, Brooklyn, NY 11201",,4.4,670.0
+New York City,Holiday Cocktail Lounge,cocktail lounge,East Village,"75 St Marks Pl, New York, NY 10003",,4.4,667.0
+New York City,Fresh Kills Bar,cocktail lounge,"Williamsburg, Brooklyn","161 Grand St, Brooklyn, NY 11249",,4.5,663.0
+New York City,Vivid Cabaret,gentlemen's club / strip club,Midtown (Garment District),"61 W 37th St, New York, NY 10018",,4.6,654.0
+New York City,KGB Bar,after-hours / late-night bar,East Village,"85 E 4th St, New York, NY 10003",,4.3,651.0
+New York City,Joe's Pub,burlesque & cabaret,NoHo/East Village,"425 Lafayette St, New York, NY 10003",https://joespub.org/,4.5,619.0
+New York City,High Dive,after-hours / late-night bar,"Park Slope, Brooklyn","243 5th Ave, Brooklyn, NY 11215",,4.5,612.0
+New York City,Good Room,nightclub,"Greenpoint, Brooklyn","98 Meserole Ave, Brooklyn, NY 11222",,4.1,603.0
+New York City,Rumpus Room,nightclub,Lower East Side,"249 Eldridge St, New York, NY 10002",,4.2,528.0
+New York City,Afterglow (Chelsea),adult boutique / sex-toy shop,Chelsea,"257 W 19th St, New York, NY 10011",https://myafterglow.com/,4.9,525.0
+New York City,Starlet's of New York,gentlemen's club / strip club,"Woodside, Queens","49-09 25th Ave, Woodside, NY 11377",,4.5,525.0
+New York City,Sapphire 39,gentlemen's club / strip club,Midtown (Bryant Park),"20 W 39th St, New York, NY 10018",https://www.nysapphire.com/,4.5,466.0
+New York City,Sapphire Times Square,gentlemen's club / strip club,Times Square,"1674 Broadway, New York, NY 10019",https://www.nysapphire.com/,4.6,439.0
+New York City,Outer Heaven,nightclub,Lower East Side,"191 Chrystie St, New York, NY 10002",,3.9,423.0
+New York City,Weather Up,cocktail lounge,"Prospect Heights, Brooklyn","589 Vanderbilt Ave, Brooklyn, NY 11238",,4.5,408.0
+New York City,Deluxx Fluxx,nightclub,East Village,"125 E 11th St, New York, NY 10003",,4.7,391.0
+New York City,Show Palace Gentlemen's Club NYC,gentlemen's club / strip club,"Long Island City, Queens","42-50 21st St, Long Island City, NY 11101",,3.8,377.0
+New York City,The Binc,cocktail lounge,"Brooklyn Heights, Brooklyn","60 Henry St, Brooklyn, NY 11201",https://thebinc.com/,4.5,372.0
+New York City,Horses and Divorces,after-hours / late-night bar,"Williamsburg, Brooklyn","285 Bedford Ave, Brooklyn, NY 11211",,4.2,371.0
+New York City,Yours Sincerely,cocktail lounge,"Bushwick, Brooklyn","41 Wilson Ave, Brooklyn, NY 11237",http://www.yourssincerely.co/,4.7,353.0
+New York City,The Richardson,after-hours / late-night bar,"East Williamsburg, Brooklyn","451 Graham Ave, Brooklyn, NY 11222",http://therichardsonnyc.com/,4.5,353.0
+New York City,Barlume Downstairs,cocktail lounge,Flatiron/Gramercy,"900 Broadway, New York, NY 10003",,4.9,333.0
+New York City,IYKYK Forest Hills,cocktail lounge,"Forest Hills, Queens","70-13 Austin St, Forest Hills, NY 11375",https://iykykloungenyc.com/,4.8,309.0
+New York City,Brooklyn Social,cocktail lounge,"Carroll Gardens, Brooklyn","335 Smith St, Brooklyn, NY 11231",,4.6,304.0
+New York City,Buttermilk Bar,after-hours / late-night bar,"South Slope/Park Slope, Brooklyn","577 5th Ave, Brooklyn, NY 11215",,4.4,254.0
+New York City,Club Cumming,burlesque & cabaret,East Village,"505 E 6th St, New York, NY 10009",https://clubcummingnyc.com/,4.4,248.0
+New York City,The Rockwell Place,cocktail lounge,"Fort Greene, Brooklyn","31 Rockwell Pl, Brooklyn, NY 11217",,4.6,238.0
+New York City,Ten's Cabaret,gentlemen's club / strip club,"Charleston, Staten Island","2945 Arthur Kill Rd, Staten Island, NY 10309",,4.6,224.0
+New York City,54 Below,burlesque & cabaret,Theater District,"254 W 54th St, New York, NY 10019",,4.5,216.0
+New York City,101 Wilson Bar,after-hours / late-night bar,"Bushwick, Brooklyn","101 Wilson Ave, Brooklyn, NY 11237",,4.4,196.0
+New York City,NYC Gentlemen's Club,gentlemen's club / strip club,"Woodside, Queens","26-50 Brooklyn Queens Expy W, Woodside, NY 11377",http://nycgentlemensclub.com/,4.2,187.0
+New York City,Rosewood Theatre,gentlemen's club / strip club,Hudson Yards/Hell's Kitchen,"552 W 38th St, New York, NY 10018",,4.3,184.0
+New York City,London Boutique (Astoria),adult boutique / sex-toy shop,"Astoria, Queens","31-45 Steinway St, Astoria, NY 11103",https://london-boutique.com/,4.9,181.0
+New York City,Sugardaddy's Gentlemen's Club,gentlemen's club / strip club,"Long Island City, Queens","51-07 27th St, Long Island City, NY 11101",,3.9,179.0
+New York City,Larry Flynt's Hustler Club New York,gentlemen's club / strip club,Hell's Kitchen,"641 W 51st St, New York, NY 10019",,4.6,156.0
+New York City,"Red Velvet Burlesque, Variety & Cabaret Dinner Show NYC",burlesque & cabaret,Hell's Kitchen,"621 W 46th St, New York, NY 10036",,4.4,156.0
+New York City,PUMPS,gentlemen's club / strip club,"East Williamsburg, Brooklyn","1089 Grand St, Brooklyn, NY 11211",,3.6,151.0
+New York City,CherryBoxxx,adult boutique / sex-toy shop,West Village,"161 W 4th St, New York, NY 10014",,4.9,150.0
+New York City,Adult Shop Sex Toys Brooklyn,adult boutique / sex-toy shop,"Bensonhurst, Brooklyn","2073 86th St 2nd floor, Brooklyn, NY 11214",,4.9,149.0
+New York City,Afterglow (Upper East Side),adult boutique / sex-toy shop,Upper East Side,"1308 2nd Ave, New York, NY 10065",https://myafterglow.com/,5.0,142.0
+New York City,HQ KONY Gentlemen's Club,gentlemen's club / strip club,Hudson Yards/Hell's Kitchen,"552 W 38th St, New York, NY 10018",,4.7,131.0
+New York City,Riviera Gentleman's Club,gentlemen's club / strip club,"Astoria/Long Island City, Queens","34-48 Steinway St, Long Island City, NY 11101",,3.3,130.0
+New York City,Laurie Beechman Theater,burlesque & cabaret,Hell's Kitchen/Theater Row,"407 W 42nd St, New York, NY 10036",,4.3,126.0
+New York City,The Green Room 42,burlesque & cabaret,Hell's Kitchen,"570 10th Ave, New York, NY 10036",,4.4,120.0
+New York City,The Goat Bar,after-hours / late-night bar,"Sunnyside, Queens","43-17 Queens Blvd, Sunnyside, NY 11104",,4.7,118.0
+New York City,Foxy Gentlemen's Club,gentlemen's club / strip club,"Coney Island, Brooklyn","1201 Surf Ave, Brooklyn, NY 11224",https://foxynyc.com/,3.1,110.0
+New York City,Lady Konfidential,adult boutique / sex-toy shop,Midtown (57th St),"119 W 57th St Suite 1201, New York, NY 10019",https://www.ladykonfidential.com/,5.0,105.0
+New York City,Rainbow Station,adult boutique / sex-toy shop,Chelsea,"203 8th Ave, New York, NY 10011",https://rainbowstation.nyc/,3.0,94.0
+New York City,Wonderland Gentlemen's Club,gentlemen's club / strip club,Flatiron,"20 W 20th St, New York, NY 10011",http://nycwonderland.com/,4.0,87.0
+New York City,Pink Pussycat,adult boutique / sex-toy shop,West Village,"167 W 4th St, New York, NY 10014",http://pinkpussycatny.com/,4.0,85.0
+New York City,Spearmint Rhino Gentlemen's Club New York City,gentlemen's club / strip club,Hell's Kitchen,"622 W 47th St, New York, NY 10036",,3.9,82.0
+New York City,SHAG... a sexy shop,adult boutique / sex-toy shop,"Williamsburg, Brooklyn","108 Roebling St, Brooklyn, NY 11211",https://weloveshag.com/,4.6,81.0
+New York City,Nightshade,after-hours / late-night bar,"Greenpoint/Williamsburg, Brooklyn","451 Meeker Ave, Brooklyn, NY 11222",http://nightshadebrooklyn.com/,4.5,75.0
+New York City,House of Fantasy,adult boutique / sex-toy shop,"Flatlands, Brooklyn","2055 Utica Ave, Brooklyn, NY 11234",,4.2,71.0
+New York City,Afterglow (Williamsburg),adult boutique / sex-toy shop,"Williamsburg, Brooklyn","292 Bedford Ave, Brooklyn, NY 11211",https://myafterglow.com/,4.7,62.0
+New York City,The Pleasure Chest (Upper East Side),adult boutique / sex-toy shop,Upper East Side,"810 Lexington Ave, New York, NY 10065",https://www.thepleasurechest.com/,3.9,59.0
+New York City,Diamond Club,gentlemen's club / strip club,"Hunts Point, Bronx","673 Hunts Point Ave, Bronx, NY 10474",,3.2,50.0
+New York City,Please - An Educated Pleasure Shop,adult boutique / sex-toy shop,"South Slope, Brooklyn","635 5th Ave, Brooklyn, NY 11215",https://www.pleasenyc.com/,4.8,38.0
+"Buffalo, NY",Bada Bing,late-night bar,Chippewa / Downtown,"42 W Chippewa St, Buffalo, NY 14202",http://badabingbuffalo.com/,4.3,1645.0
+"Buffalo, NY",Cole's,late-night bar,Elmwood Village,"1104 Elmwood Ave, Buffalo, NY 14222",http://coles-buffalo.com/,4.4,1279.0
+"Buffalo, NY",Ballyhoo,cocktail lounge,Cobblestone District,"211 South Park Ave, Buffalo, NY 14204",http://buffaloballyhoo.com/,4.6,1223.0
+"Buffalo, NY",The Gypsy Parlor,burlesque & cabaret,West Side,"376 Grant St, Buffalo, NY 14213",http://thegypsyparlor.com/,4.6,1205.0
+"Buffalo, NY",Buffalo Iron Works,burlesque & cabaret,Cobblestone District,"49 Illinois St, Buffalo, NY 14203",http://buffaloironworks.com/,4.6,1182.0
+"Buffalo, NY",Lucky Day Whiskey Bar,cocktail lounge,Downtown,"320 Pearl St, Buffalo, NY 14202",http://luckydaywhiskeybar.com/,4.6,1050.0
+"Buffalo, NY",Mr. Goodbar,late-night bar,Elmwood Village,"1110 Elmwood Ave, Buffalo, NY 14222",http://mrgoodbarbuffalo.com/,4.4,839.0
+"Buffalo, NY",Forty Thieves,late-night bar,Elmwood Village,"727 Elmwood Ave, Buffalo, NY 14222",https://fortythieves716.com/,4.2,795.0
+"Buffalo, NY",Babeville,burlesque & cabaret,Downtown,"341 Delaware Ave, Buffalo, NY 14202",http://babevillebuffalo.com/,4.8,728.0
+"Buffalo, NY",Nietzsche's,burlesque & cabaret,Allentown,"248 Allen St, Buffalo, NY 14201",http://nietzschesbuffalo.com/,4.4,689.0
+"Buffalo, NY",Soho Buffalo,nightclub,Chippewa / Downtown,"64 W Chippewa St, Buffalo, NY 14202",http://sohoburgerbar.com,4.0,665.0
+"Buffalo, NY",Mohawk Place,burlesque & cabaret,Downtown,"47 E Mohawk St, Buffalo, NY 14203",http://mohawkplacebuffalo.com/,4.5,631.0
+"Buffalo, NY",Rec Room,nightclub,Chippewa / Downtown,"79 W Chippewa St, Buffalo, NY 14202",https://recroombuffalo.com/,4.4,624.0
+"Buffalo, NY",Marble & Rye,cocktail lounge,Downtown,"112 Genesee St, Buffalo, NY 14203",http://marbleandrye.net/,4.6,530.0
+"Buffalo, NY",Buffalo Tap House,late-night bar,Chippewa / Downtown,"85 W Chippewa St, Buffalo, NY 14202",https://buffalotaphouse.co/,4.4,494.0
+"Buffalo, NY",Billy Club,cocktail lounge,Allentown,"228 Allen St, Buffalo, NY 14201",http://billyclubbuffalo.com/,4.7,469.0
+"Buffalo, NY",Thirsty Buffalo,late-night bar,Elmwood Village,"555 Elmwood Ave, Buffalo, NY 14222",http://thirstybuffalobarandgrill.com/,4.2,458.0
+"Buffalo, NY",duende at Silo City,burlesque & cabaret,First Ward / Silo City,"85 Silo City Row, Buffalo, NY 14203",https://www.duendesilo.city/,4.6,412.0
+"Buffalo, NY",Steel City Pub,late-night bar,Lackawanna,"1449 Abbott Rd, Lackawanna, NY 14218",https://steelcity-pub.com/,4.5,403.0
+"Buffalo, NY",Tudor Lounge,late-night bar,Allentown,"335 Franklin St, Buffalo, NY 14202",,4.5,356.0
+"Buffalo, NY",VENU,nightclub,Chippewa / Downtown,"75 W Chippewa St, Buffalo, NY 14202",http://venubuffalo.com/,3.4,354.0
+"Buffalo, NY",Milkie's Elmwood Lounge,nightclub,Elmwood Village,"522 Elmwood Ave, Buffalo, NY 14222",http://milkieselmwoodlounge.com/,4.2,335.0
+"Buffalo, NY",D-Tour Bar & Grill (martini bar),cocktail lounge,Chippewa / Downtown,"49 W Chippewa St, Buffalo, NY 14202",https://dtourbarandgrill.com/,4.4,311.0
+"Buffalo, NY",Fugazi,cocktail lounge,Allentown,"503 Franklin St, Buffalo, NY 14202",,4.5,229.0
+"Buffalo, NY",The Merry Shelley,cocktail lounge,North Park / Hertel,"1122 Hertel Ave, Buffalo, NY 14216",http://themerryshelley.com/,4.8,228.0
+"Buffalo, NY",Pandora's Boxxx,adult boutique,South Buffalo / Valley,"1467 Seneca St, Buffalo, NY 14210",https://pandorasboxxx.net/store-locator.html,4.5,223.0
+"Buffalo, NY",The Alley Cat,late-night bar,Allentown,"199 Allen St, Buffalo, NY",,4.2,212.0
+"Buffalo, NY",Del Denby Tavern,late-night bar,North Park / Hertel,"1553 Hertel Ave, Buffalo, NY 14216",,4.3,210.0
+"Buffalo, NY",Il Mulino Cocktail Bar,cocktail lounge,Downtown,"465 Washington St, Buffalo, NY 14203",https://weareilmulino.com/cocktail-menu,4.9,181.0
+"Buffalo, NY",Bottoms Up,nightclub,Chippewa / Downtown,"69 W Chippewa St, Buffalo, NY 14202",https://m.facebook.com/BottomsUpBuffalo/,3.5,181.0
+"Buffalo, NY",26 (Twenty Six),nightclub,Allentown,"26 Allen St, Buffalo, NY 14202",https://www.26allen.com/,4.4,164.0
+"Buffalo, NY",Spencer's (Walden Galleria),adult boutique,Cheektowaga,"1 Walden Galleria Suite A-208, Cheektowaga, NY 14225",https://stores.spencersonline.com/ny/cheektowaga/walden-galleria-00130.html,4.5,161.0
+"Buffalo, NY",High Violet,cocktail lounge,Elmwood Village,"710 Elmwood Ave, Buffalo, NY 14222",https://barhighviolet.com/,4.3,157.0
+"Buffalo, NY",Judas Tree,cocktail lounge,"Little Italy, Niagara Falls","1507 Pine Ave, Niagara Falls, NY 14301",http://judastreenf.com/,5.0,126.0
+"Buffalo, NY",Underground Niteclub,nightclub,Downtown / Allentown edge,"274 Delaware Ave Ste 2, Buffalo, NY 14202",,4.1,118.0
+"Buffalo, NY",M.T. Pockets Bar & Grill,late-night bar,North Park / Hertel,"1519 Hertel Ave, Buffalo, NY 14216",http://mtpockets.com/,3.8,111.0
+"Buffalo, NY",The Body Shop Gentlemen's Club,gentlemen's club,Babcock / East Side,"1285 William St, Buffalo, NY 14206",https://m.facebook.com/pages/The-Body-Shop/1239528119409997,3.8,110.0
+"Buffalo, NY",Spencer's (McKinley Mall),adult boutique,Blasdell,"3701 McKinley Pkwy Unit 630, Blasdell, NY 14219",https://stores.spencersonline.com/ny/blasdell/mckinley-mall-00495.html,4.4,89.0
+"Buffalo, NY",Equal Parts,cocktail lounge,Allentown,"149 Elmwood Ave, Buffalo, NY 14201",https://equalpartsbuffalo.com/,4.9,64.0
+"Buffalo, NY",Deco Lounge,cocktail lounge,Downtown,"69 Delaware Ave, Buffalo, NY 14202",https://decobuffalo.com/,4.5,58.0
+"Buffalo, NY",Colonie Lounge,gentlemen's club,Hertel / Starin Central,"1795 Hertel Ave, Buffalo, NY 14216",https://colonielounge.com/,3.6,47.0
+"Buffalo, NY",Tiffany's Cabaret,gentlemen's club,Cheektowaga (airport),"5111 Genesee St, Cheektowaga, NY 14225",https://www.tiffanyscabaret.com/,3.5,43.0
+"Buffalo, NY",Mustang Sally's Gentlemen's Club,gentlemen's club,Town of Tonawanda,"300 Sawyer Ave, Tonawanda, NY 14150",http://www.mustangsallysgc.com/,3.5,38.0
+"Buffalo, NY",Brandys Pub,late-night bar,Valley / South Buffalo,"805 Elk St, Buffalo, NY 14210",,4.2,30.0
+"Buffalo, NY",67 West,nightclub,Chippewa / Downtown,"67 W Chippewa St Ste 1, Buffalo, NY 14202",http://67westbar.com/,4.1,28.0
+"Buffalo, NY",Adult Galaxy,adult boutique,Niagara Falls Blvd (Tonawanda/Amherst line),"2113 Niagara Falls Blvd, Buffalo, NY 14228",https://adultgalaxystore.com/,3.9,26.0
+"Buffalo, NY",Stir (Seneca Niagara Resort & Casino),nightclub,Downtown Niagara Falls,"310 4th St, Niagara Falls, NY 14303",https://senecaniagaracasino.com/dining-bars/stir/,4.0,12.0
+"Buffalo, NY",Whiskey Vixens,gentlemen's club,Cheektowaga (airport),"999 Aero Dr, Cheektowaga, NY 14225",https://whiskeyvixensgc.com/,3.0,9.0
+"Buffalo, NY",Dillinger's Cabaret & Speakeasy,gentlemen's club,North Tonawanda,"46 Sweeney St, North Tonawanda, NY 14120",http://dillingerscabaret.com/,5.0,5.0
+"Buffalo, NY",Secrets Boutique (Video Liquidators),adult boutique,Riverside / Military,"1770 Elmwood Ave, Buffalo, NY 14207",,4.6,5.0
+"Rochester, NY",The Angry Goat Pub,late-night bar,Swillburg,"938 S Clinton Ave, Rochester, NY 14620",http://theangrygoatpub.com/,4.4,1087.0
+"Rochester, NY",Rabbit Hole Tavern,late-night bar,Corn Hill,"284 Exchange Blvd, Rochester, NY 14608",http://rabbitholetavern.com/,4.4,864.0
+"Rochester, NY",ARTISANworks,burlesque & cabaret,Culver-Winton-Main,"565 Blossom Rd Suite L, Rochester, NY 14610",https://artisanworks.net/,4.7,839.0
+"Rochester, NY",Marge's Lakeside Inn,cocktail lounge,Sea Breeze,"4909 Culver Rd, Rochester, NY 14622",http://margeslakesideinn.com/,4.5,837.0
+"Rochester, NY",The Daily Refresher,cocktail lounge,East End,"293 Alexander St, Rochester, NY 14607",http://thedailyrefresher.com/,4.5,835.0
+"Rochester, NY",Photo City Music Hall,burlesque & cabaret,Beechwood,"543 Atlantic Ave #2, Rochester, NY 14609",http://photocitymusichall.com/,4.5,742.0
+"Rochester, NY",O'Callaghan's Pub,late-night bar,Park Avenue,"470 Monroe Ave, Rochester, NY 14607",http://ocallspub.com/,4.3,566.0
+"Rochester, NY",ROAR,nightclub,Neighborhood of the Arts,"621 Culver Rd, Rochester, NY 14609",https://roarroc.com/,4.7,560.0
+"Rochester, NY",Bug Jar,late-night bar,Park Avenue,"219 Monroe Ave, Rochester, NY 14607",http://bugjar.com/,4.5,514.0
+"Rochester, NY",Salinger's,late-night bar,East End,"107 East Ave, Rochester, NY 14604",https://salingersroc.com/,4.4,419.0
+"Rochester, NY",Skylark Lounge,burlesque & cabaret,East End,"40 S Union St, Rochester, NY 14607",http://theskylarklounge.com/,4.5,358.0
+"Rochester, NY",Iron Smoke Distillery,burlesque & cabaret,Fairport,"111 Parce Ave Suite 5B, Fairport, NY 14450",http://ironsmokedistillery.com/,4.7,336.0
+"Rochester, NY",Bar Bantam,cocktail lounge,Downtown,"One S Clinton Ave, Rochester, NY 14604",https://barbantamroc.com/,4.5,336.0
+"Rochester, NY",JD Oxford's,late-night bar,Park Avenue,"636 Monroe Ave, Rochester, NY 14607",http://jdoxfords.com/,4.1,288.0
+"Rochester, NY",Martine,cocktail lounge,South Wedge,"647 South Ave, Rochester, NY 14620",https://martine-rochester.com/,4.5,275.0
+"Rochester, NY",Filgers East End,late-night bar,East End,"355 East Ave, Rochester, NY 14604",http://filgerseastend.com/,3.9,261.0
+"Rochester, NY",Joey's,late-night bar,Downtown,"561 E Main St, Rochester, NY 14604",,4.7,216.0
+"Rochester, NY",Fairport Brewing Company and Meadery (University Ave),burlesque & cabaret,Neighborhood of the Arts,"1044 University Ave, Rochester, NY 14607",https://fairportbrewing.com/,4.5,185.0
+"Rochester, NY",Vertex,nightclub,Downtown,"169 N Chestnut St, Rochester, NY 14604",,4.7,184.0
+"Rochester, NY",Jack's Extra Fancy,cocktail lounge,Culver-Winton-Main,"825 Atlantic Ave, Rochester, NY 14609",http://jacksextrafancy.com/,4.7,167.0
+"Rochester, NY",Grace & Disgrace,cocktail lounge,Downtown,"17 Richmond St, Rochester, NY 14607",http://graceanddisgrace.com/,4.9,156.0
+"Rochester, NY",Hattie's Cocktails,cocktail lounge,East Avenue,"550 East Ave, Rochester, NY 14607",https://strathallan.com/hatties,4.5,155.0
+"Rochester, NY",Studio Lounge,nightclub,East End,"7 Lawrence St, Rochester, NY 14607",http://studiobarlounge.com/,4.4,154.0
+"Rochester, NY",Tally Ho Gentlemen's Club,gentlemen's club,Henrietta,"1555 E Henrietta Rd, Rochester, NY 14623",https://clubtallyho.com/,4.0,134.0
+"Rochester, NY",Turcott's Taproom,late-night bar,Park Avenue,"630 Monroe Ave, Rochester, NY 14607",,4.4,133.0
+"Rochester, NY",Landing Strip,late-night bar,Scottsville Rd (Gates/Chili),"1280 Scottsville Rd #10, Rochester, NY 14624",https://facebook.com/landingstriprochester/,4.3,124.0
+"Rochester, NY",Vinyl Nightclub,nightclub,East End,"291 Alexander St, Rochester, NY 14607",https://vinylroc.com/,2.9,118.0
+"Rochester, NY",Tropix,nightclub,Charlotte,"4775 Lake Ave, Rochester, NY 14612",http://tropixroc.net/,4.1,116.0
+"Rochester, NY",The Barrel,gentlemen's club,Neighborhood of the Arts,"173 Anderson Ave, Rochester, NY 14607",https://thebarrelroc.com/,3.6,103.0
+"Rochester, NY",Parlays Inn,late-night bar,Park Avenue,"248-250 Monroe Ave, Rochester, NY 14607",http://parlaysinn.com/,4.7,97.0
+"Rochester, NY",Spencer's (Eastview Mall),adult boutique,Victor,"7979 Pittsford Victor Rd Suite E2, Victor, NY 14564",https://www.spencersonline.com/,4.2,92.0
+"Rochester, NY",Cheshire,cocktail lounge,South Wedge,"695 S Clinton Ave, Rochester, NY 14620",https://cheshirerochester.com/,4.8,88.0
+"Rochester, NY",Spencer's (The Mall at Greece Ridge),adult boutique,Greece,"271 Greece Ridge Center Dr Suite H9, Rochester, NY 14626",https://stores.spencersonline.com/ny/rochester/the-mall-at-greece-ridge-sex-and-wellness-00102.html,4.4,77.0
+"Rochester, NY",Club Soda,late-night bar,Culver-Winton-Main,"1830 E Main St, Rochester, NY 14609",,4.4,76.0
+"Rochester, NY",Bad Ending,cocktail lounge,Upper Monroe,"875 Monroe Ave, Rochester, NY 14620",https://barbadending.com/,4.4,73.0
+"Rochester, NY",Spritz 146,cocktail lounge,East Rochester,"146 W Commercial St, East Rochester, NY 14445",http://spritz146.com/,4.5,70.0
+"Rochester, NY",Flora,nightclub,Park Avenue,"190 Monroe Ave, Rochester, NY 14607",https://florarochester.com/,4.9,63.0
+"Rochester, NY",Medusas Adult Boutique,adult boutique,Park Avenue,"226 Monroe Ave, Rochester, NY 14607",https://medusasroc.com/,4.9,61.0
+"Rochester, NY",Vanni's Jazz Lounge,cocktail lounge,Downtown,"26 Broadway, Rochester, NY 14607",https://vannisjazzlounge.com/,4.4,57.0
+"Rochester, NY",Aqua Vitae,cocktail lounge,East Avenue,"320 East Ave, Rochester, NY 14607",http://aquavitaeroc.com/,4.9,53.0
+"Rochester, NY",Foxy's Gentlemen's Club,gentlemen's club,Scottsville,"440 Scottsville Mumford Rd, Scottsville, NY 14546",https://foxys585.com/,3.7,42.0
+"Rochester, NY",Mirage,gentlemen's club,Maplewood,"414 W Ridge Rd, Rochester, NY 14615",,3.2,39.0
+"Rochester, NY",Fool's Gold Saloon,late-night bar,East End,"315 Alexander St, Rochester, NY 14604",https://foolsgoldsaloon.com/,5.0,38.0
+"Rochester, NY",Show World Greece,adult boutique,Greece / Mt Read Blvd,"1765 Mt Read Blvd #2827, Rochester, NY 14606",https://www.showworldstores.com/greece,4.1,35.0
+"Rochester, NY",Show World Henrietta,adult boutique,Henrietta,"1167 Brighton Henrietta Town Line Rd, Rochester, NY 14623",https://www.showworldstores.com/henrietta,3.2,32.0
+"Rochester, NY",Nightcap Blues Lounge,cocktail lounge,Brown Square,"233 Mill St, Rochester, NY 14614",https://sites.google.com/view/nightcapblues,4.9,28.0
+"Rochester, NY",Biltmore Bar and Lounge,cocktail lounge,Downtown,"47 State St, Rochester, NY 14614",https://thebiltmoreroc.com/,4.7,28.0
+"Rochester, NY",Ontario Video & News,adult boutique,Ontario (Wayne County),"1380 NY-104, Ontario, NY 14519",https://www.ontariovideoinc.com/,3.8,19.0
+"Rochester, NY",The Red Cup Bar & Grill,late-night bar,Park Avenue,"495 Monroe Ave, Rochester, NY 14607",https://theredcup.co/,4.9,10.0
+"Rochester, NY",The Rose Room,burlesque & cabaret,South Wedge,"295 Gregory St, Rochester, NY 14620",http://rochesterroseroom.com/,4.7,7.0
+"Syracuse, NY",Funk 'n Waffles,burlesque & cabaret,Armory Square,"307-13 S Clinton St, Syracuse, NY 13202",http://funknwaffles.com/,4.4,3080.0
+"Syracuse, NY",Margaritas Mexican Cantina / Margarita's After Dark,nightclub,Armory Square,"203 Walton St, Syracuse, NY 13202",,4.5,2476.0
+"Syracuse, NY",Kitty Hoynes Irish Pub,late-night bar,Armory Square,"301 W Fayette St, Syracuse, NY 13202",http://kittyhoynes.com/,4.7,2126.0
+"Syracuse, NY",Jake Hafner's Restaurant & Tavern,late-night bar,North Syracuse,"5224 W Taft Rd, North Syracuse, NY 13212",https://jakehafners.com/,4.4,2062.0
+"Syracuse, NY",Blarney Stone,late-night bar,Tipperary Hill (Westside),"314 Avery Ave, Syracuse, NY 13204",http://blarneystonesyr.com/,4.6,1721.0
+"Syracuse, NY",Coleman's Authentic Irish Pub,late-night bar,Tipperary Hill (Westside),"100 S Lowell Ave, Syracuse, NY 13204",http://colemansirishpub.com/,4.6,1666.0
+"Syracuse, NY",Funny Bone Comedy Club & Restaurant,burlesque & cabaret,Destiny USA / Lakefront,"10301 Destiny USA Dr, Syracuse, NY 13204",,4.4,1111.0
+"Syracuse, NY",Sharkey's Bar and Grill,burlesque & cabaret,Liverpool,"7240 Oswego Rd, Liverpool, NY 13090",http://sharkeysbarandgrill.com/,4.3,1051.0
+"Syracuse, NY",Al's Wine & Whiskey Lounge,cocktail lounge,Armory Square,"321 S Clinton St, Syracuse, NY 13202",https://alswineandwhiskey.com/,4.5,1019.0
+"Syracuse, NY",Jack n' Diane's Dueling Pianos,late-night bar,Syracuse area,115 N Brown St,,4.3,1016.0
+"Syracuse, NY",The Fish Friar,cocktail lounge,Downtown,"239 E Genesee St, Syracuse, NY",,4.6,991.0
+"Syracuse, NY",The York,cocktail lounge,Armory Square,"247 W Fayette St, Syracuse, NY 13202",http://yorkcny.com/,4.1,869.0
+"Syracuse, NY",Shifty's Bar & Grill,late-night bar,Eastwood,"1401 Burnet Ave, Syracuse, NY 13206",http://shiftysbar.com/,4.5,798.0
+"Syracuse, NY",Change of Pace Sports Bar,late-night bar,Northside,"1802 Grant Blvd, Syracuse, NY",,4.5,766.0
+"Syracuse, NY",PressRoom Pub,late-night bar,Downtown,"220 Herald Pl, Syracuse, NY 13202",,4.3,690.0
+"Syracuse, NY",Three Lives,late-night bar,Armory Square,"316 S Clinton St, Syracuse, NY 13202",,4.7,685.0
+"Syracuse, NY",LM Social,cocktail lounge,Armory Square,"238 W Jefferson St, Syracuse, NY",,4.2,575.0
+"Syracuse, NY",Endzone Bar & Grill,late-night bar,Liverpool (Old Liverpool Rd),"110 Old Liverpool Rd, Liverpool, NY 13088",http://endzonebargrill.com/,4.4,446.0
+"Syracuse, NY",Maxwells,late-night bar,Downtown (Hanover Square),"122 E Genesee St, Syracuse, NY 13202",,4.4,439.0
+"Syracuse, NY",Paradise Night Club (Paradise Found),gentlemen's club,Erie Blvd E / DeWitt,"134 Headson Dr, Syracuse, NY 13214",https://paradisenightclub.com/,4.3,439.0
+"Syracuse, NY",Eden,cocktail lounge,Downtown (Hanover Square),"118 E Genesee St, Syracuse, NY 13202",,4.7,365.0
+"Syracuse, NY",Benjamin's on Franklin (Perdition),nightclub,Armory Square,"314 S Franklin St, Syracuse, NY 13202",http://benjaminsonfranklin.com/,3.8,356.0
+"Syracuse, NY",Salt City Coffee and Bar,cocktail lounge,Downtown (Salt City Market),"484 S Salina St, Syracuse, NY 13202",,4.7,333.0
+"Syracuse, NY",The 443 Social Club & Lounge,cocktail lounge,Northside,"443 Burnet Ave, Syracuse, NY",,4.8,317.0
+"Syracuse, NY",Cobblestone Ale House,late-night bar,Liverpool,"400 1st St, Liverpool, NY 13088",,4.3,298.0
+"Syracuse, NY",Trexx,nightclub,Downtown,"323 N Clinton St, Syracuse, NY 13202",,3.3,199.0
+"Syracuse, NY",Limerick Pub,late-night bar,Armory Square,"134 Walton St, Syracuse, NY 13202",,4.3,198.0
+"Syracuse, NY",The Song & Dance,burlesque & cabaret,Downtown,"115 E Jefferson St, Syracuse, NY 13202",http://thesonganddance.com/,4.6,182.0
+"Syracuse, NY",Spencer's (Destiny USA),adult boutique,Destiny USA / Lakefront,"1 Destiny USA Dr, Suite E103, Syracuse, NY 13204",https://stores.spencersonline.com/ny/syracuse/destiny-usa-00038.html,4.3,173.0
+"Syracuse, NY",The Penny Pub,late-night bar,Armory Square,"321 W Fayette St, Syracuse, NY 13202",,4.0,152.0
+"Syracuse, NY",Orbis Lounge,nightclub,Downtown (Hanover Square),"134 E Genesee St, Syracuse, NY 13202",https://orbis-lounge.com/,4.2,137.0
+"Syracuse, NY",Taps Bar & Restaurant,late-night bar,Westcott,"515 Westcott St, Syracuse, NY 13210",,3.1,103.0
+"Syracuse, NY",Exclusives Bar and Restaurant,nightclub,Northside (N Salina St),"700 N Salina St, Syracuse, NY 13208",,4.6,81.0
+"Syracuse, NY",Adult World,adult boutique,Erie Blvd E / Eastside,"2870 Erie Blvd E, Syracuse, NY 13224",https://www.adultworldx.com/,4.5,81.0
+"Syracuse, NY",Diamond Dolls,gentlemen's club,Lyncourt / DeWitt,"6720 Townline Rd, Syracuse, NY 13211",,4.3,75.0
+"Syracuse, NY",Nobody's,cocktail lounge,Armory Square,"222 Walton St, Syracuse, NY",,4.8,72.0
+"Syracuse, NY",Heritage Hill NORTH,burlesque & cabaret,North Syracuse,"628 S Main St, North Syracuse, NY",,4.6,72.0
+"Syracuse, NY",Gilded Club,cocktail lounge,Armory Square,"415 S Clinton St, Syracuse, NY 13202",https://gildedclub.com/,4.3,72.0
+"Syracuse, NY",Tallman Cocktail Club,cocktail lounge,Armory Square,"219 W Fayette St, Syracuse, NY 13202",https://www.tallmancocktailclub.com/,4.6,68.0
+"Syracuse, NY",Paris Cinema,gentlemen's club,Erie Blvd E / DeWitt,"110 Headson Dr, Syracuse, NY 13214",http://paristheatersyracuse.com/,3.8,63.0
+"Syracuse, NY",Salt City Adult Outlet (Salt City Book & Video),adult boutique,Mattydale / North Syracuse,"2807 Brewerton Rd (US-11), North Syracuse, NY 13212",http://saltcityvideo.com/,2.8,62.0
+"Syracuse, NY",CNY Jazz Central,burlesque & cabaret,Downtown,"441 E Washington St, Syracuse, NY 13202",https://cnyjazz.org/,4.6,58.0
+"Syracuse, NY",The Bunny Club,gentlemen's club,Northside (N Salina St),"1637 N Salina St, Syracuse, NY 13208",,3.6,48.0
+"Syracuse, NY",Jus Sum Jazz Lounge,cocktail lounge,Westside,"1965 W Fayette St, Syracuse, NY",,4.2,39.0
+"Syracuse, NY",King of Clubs,nightclub,Armory Square,"406 S Clinton St, Syracuse, NY 13202",https://facebook.com/kingofclubscuse/,4.3,35.0
+"Syracuse, NY",Bada Bing,gentlemen's club,Northside (N Salina St),"234 Wolf St, Syracuse, NY 13208",,3.5,31.0
+"Syracuse, NY",The Fitz,cocktail lounge,Downtown,"321 S Salina St, Syracuse, NY 13202",https://darlingsyr.com/the-fitz,4.5,20.0
+"Syracuse, NY",Laialina Tavern,nightclub,Westside,"1417 Genesee St, Syracuse, NY",,3.8,17.0
+"Syracuse, NY",Boulevard Books Adult Outlet,adult boutique,Erie Blvd E / Eastside,"2576 Erie Blvd E, Syracuse, NY 13224",https://www.boulevardbooks.net/,3.4,14.0
+"Syracuse, NY",Forever Pleasure,adult boutique,Liverpool (Oswego Rd),"8017 Oswego Rd, Liverpool, NY 13090",,,
+Albany,The City Beer Hall,late_night_bar,Downtown,"42 Howard St, Albany, NY 12207",http://thecitybeerhall.com/,4.3,1771.0
+Albany,Savoy Taproom,cocktail_lounge,Center Square (Lark St),"301 Lark St, Albany, NY 12210",,4.5,874.0
+Troy,Bootlegger's on Broadway,late_night_bar,Downtown,"200 Broadway, Troy, NY 12180",https://bootleggerstroy.com/,4.2,818.0
+Schenectady,Centre Street Pub,late_night_bar,Downtown (Union St),"308 Union St, Schenectady, NY 12305",,4.2,802.0
+Troy,Ryan's Wake,late_night_bar,Downtown (River St),"403 River St #1, Troy, NY 12180",,4.6,763.0
+Albany,Empire Live,nightclub,Downtown,"93 N Pearl St, Albany, NY 12207",https://empirelivealbany.com/,4.4,735.0
+Saratoga Springs,Hamlet & Ghost,cocktail_lounge,Downtown (Caroline St),"24 Caroline St, Saratoga Springs, NY 12866",http://hamletandghost.com/,4.6,690.0
+Albany,Waterworks Pub,nightclub,Central Ave,"76 Central Ave, Albany, NY 12206",http://waterworkspub.com/,4.0,650.0
+Schenectady,The Shaker & Vine,cocktail_lounge,Mohawk Harbor,"221 Harborside Dr, Schenectady, NY 12305",http://theshakerandvine.com/,4.6,639.0
+Albany,Lost & Found Bar & Kitchen,burlesque_cabaret,Warehouse District / Arbor Hill,"942 Broadway, Albany, NY 12207",https://lostandfoundalbany.com/,4.6,617.0
+Albany,Dove + Deer,cocktail_lounge,Center Square,"32 Dove St, Albany, NY 12210",http://doveanddeer.com/,4.5,598.0
+Schenectady,Frog Alley Brewing,burlesque_cabaret,Downtown / Mill Artisan District,"108 State St, Schenectady, NY 12305",http://frogalleybrewing.com/,4.2,474.0
+Troy,Footsy Magoos,late_night_bar,Downtown,"17 1st St, Troy, NY 12180",https://m.facebook.com/Footsy-Magoos-135887749835077/,4.3,358.0
+Saratoga Springs,Putnam Place,nightclub,Downtown,"63A Putnam St, Saratoga Springs, NY 12866",https://putnamplace.com/,4.5,356.0
+Saratoga Springs,9 Maple Ave,late_night_bar,Downtown (Maple Ave),"9 Maple Ave, Saratoga Springs, NY 12866",,4.5,350.0
+Albany,Spencer's (Crossgates Mall),adult_boutique,Crossgates Mall (Guilderland),"1 Crossgates Mall Rd Spc K204, Albany, NY 12203",https://stores.spencersonline.com/ny/albany/crossgates-mall-00460.html,4.3,342.0
+Saratoga Springs,Coat Room,cocktail_lounge,Downtown (Broadway),"385 Broadway, Saratoga Springs, NY 12866",,4.4,336.0
+Schenectady,The Van Dyck Lounge,burlesque_cabaret,Stockade / Downtown,"237 Union St, Schenectady, NY 12305",http://vandycklounge.com/,4.4,329.0
+Albany,Allen Street Pub,late_night_bar,New Scotland / Pine Hills,"332 S Allen St, Albany, NY",http://allenstreet.pub/,4.5,213.0
+Schenectady,Vice & Virtue,cocktail_lounge,Downtown,"40 N Broadway, Schenectady, NY 12305",https://www.viceandvirtuebar.com/,4.1,200.0
+Saratoga Springs,The Bourbon Room,cocktail_lounge,Downtown (Caroline St),"8 Caroline St, Saratoga Springs, NY 12866",,4.5,171.0
+Saratoga Springs,The Night Owl,nightclub,Downtown (Maple Ave),"17 Maple Ave, Saratoga Springs, NY 12866",http://saratoganightowl.com/,4.4,165.0
+Saratoga Springs,Lucy's Bar,cocktail_lounge,Downtown (Caroline St),"5 Caroline St, Saratoga Springs, NY 12866",,4.7,144.0
+Saratoga Springs,Vapor Night Club,nightclub,Saratoga Casino Hotel,"342 Jefferson St, Saratoga Springs, NY 12866",http://saratogacasino.com/entertainment,4.0,133.0
+Albany,New Scotland Spirits Tasting Room,cocktail_lounge,Center Square (Lark St),"209 Lark St, Albany, NY 12210",http://newscotlandspirits.com/tasting-room,4.8,131.0
+Troy,Whiskey Pickle,late_night_bar,Downtown (Fulton St),"409 Fulton St, Troy, NY 12180",,4.7,116.0
+Albany,ROCKS,nightclub,Central Ave,"77 Central Ave, Albany, NY 12206",,4.2,104.0
+Schenectady,Jay St. Pub,late_night_bar,Downtown (Jay St),"118 Jay St, Schenectady, NY 12305",http://jaystpub.com/,4.5,102.0
+Albany,Fuze Box,nightclub,Central Ave,"12 Central Ave, Albany, NY 12210",https://fuzeboxalbany.com/,4.3,99.0
+Albany,Nite Moves,gentlemens_club,Latham (Town of Colonie),"677 Loudon Rd, Latham, NY 12110",https://www.nitemovesny.com/,3.9,93.0
+Saratoga Springs,Double Vision,gentlemens_club,Clifton Park (Route 9),"1915 US-9, Clifton Park, NY 12065",https://www.doublevision-ny.com/,3.7,91.0
+Albany,The Loft @205,cocktail_lounge,Center Square (Lark St),"205 Lark St 2nd Floor, Albany, NY 12210",,4.2,90.0
+Schenectady,Shenanigan's Gentlemen's Club,gentlemens_club,Central Ave (Town of Colonie),"2169 Central Ave, Schenectady, NY 12304",https://shenanigans-ny.net/,3.3,87.0
+Albany,Spencer's (Colonie Center),adult_boutique,Colonie Center,"131 Colonie Center Suite 160, Albany, NY 12205",https://stores.spencersonline.com/ny/albany/colonie-center-00024.html,4.4,83.0
+Troy,Eldorado Bar,burlesque_cabaret,Downtown,"121 4th St, Troy, NY 12180",http://eldoradobartroy.com/,4.7,79.0
+Troy,353,cocktail_lounge,Downtown,"353 Broadway, Troy, NY 12180",,4.9,73.0
+Troy,Amazing Intimate Essentials,adult_boutique,Downtown (upper River St),"516 River St, Troy, NY 12180",https://soamazing.com/,4.0,65.0
+Troy,Candy House Cabaret,gentlemens_club,Wynantskill (North Greenbush),"205 Snyders Corners Rd, Wynantskill, NY 12198",https://candyhousecabaret.com/,4.3,62.0
+Troy,The Berlin,cocktail_lounge,Downtown,"2 King St (upstairs from EMRY's Garden), Troy, NY 12180",https://theberlintroy.com/,4.2,57.0
+Albany,September's Too,burlesque_cabaret,Roessleville (Town of Colonie),"1165 Central Ave, Albany, NY 12205",http://septemberstooalbany.com/,4.2,55.0
+Troy,Mean Max Brew Works Troy Taproom,burlesque_cabaret,Downtown (Burdett Building),"251 River St Ste 102, Troy, NY 12180",https://www.meanmaxbrew.com/troy,4.8,54.0
+Albany,Romeo's Gifts,adult_boutique,Center Square (Lark St),"299 Lark St #2, Albany, NY 12210",,4.8,53.0
+Saratoga Springs,The Misfit,nightclub,Downtown (Caroline St),"1 Caroline St, Saratoga Springs, NY 12866",http://themisfitsaratoga.com/,4.5,52.0
+Saratoga Springs,Spencer's (Wilton Mall),adult_boutique,Wilton Mall (Wilton),"3065 NY-50 Unit 76, Saratoga Springs, NY 12866",https://stores.spencersonline.com/ny/saratogasprings/wilton-mall-at-saratoga-00844.html,4.3,50.0
+Schenectady,Adult World,adult_boutique,Hungry Hill,"1100 Altamont Ave, Schenectady, NY 12303",http://www.adultworldx.com/,4.6,41.0
+Schenectady,Another World,adult_boutique,Lower Broadway (Rotterdam),"1332-A Lower Broadway, Schenectady, NY 12306",https://cometoanotherworld.com/,4.0,22.0
+Albany,Empire Underground,burlesque_cabaret,Downtown,"49 Columbia St, Albany, NY 12207",,4.9,21.0
+Troy,Tavern Bar,cocktail_lounge,Downtown,"217 Broadway, Troy, NY 12180",,4.7,17.0
+Albany,The Red Room,nightclub,Washington Ave,"497 Washington Ave, Albany, NY 12206",,4.6,12.0
+Albany,Aberration,cocktail_lounge,Center Square (Lark St),"199 Lark St, Albany, NY 12210",https://aberrationalbany.com/,,
+</script>
+    <script type="text/csv" id="casinos-csv">region,name,type,city,address,website,table_games,sportsbook,min_age,hotel,rating,review_count,source_url
+Buffalo,Seneca Niagara Resort & Casino,tribal,Niagara Falls,"310 4th St, Niagara Falls, NY 14303",https://senecaniagaracasino.com/,y,y,21.0,y,4.2,26091,https://www.google.com/maps/place?q=place_id:ChIJt5WaheRC04kRn9-42aqLxGg
+Syracuse,Turning Stone Resort Casino,tribal,Verona,"5218 Patrick Rd, Verona, NY 13478",https://turningstone.com/,y,y,18.0,y,4.3,19472,https://www.google.com/maps/place?q=place_id:ChIJvf_CFNxz2YkRoivXAt1xvwc
+NYC,Resorts World New York City,commercial,Jamaica (Queens),"110-00 Rockaway Blvd, Jamaica, NY 11420",http://rwnewyork.com/,y,n,21.0,y,3.8,16932,https://www.google.com/maps/place?q=place_id:ChIJIdDbQENnwokRbCypkvjzglk
+NYC,Empire City Casino by MGM Resorts,racino-VLT,Yonkers,"810 Yonkers Ave, Yonkers, NY 10704",https://empirecitycasino.mgmresorts.com/,n,n,18.0,n,3.9,15181,https://www.google.com/maps/place?q=place_id:ChIJh7tBHr7ywokR4hFTwLzlguk
+Other NY,del Lago Resort & Casino,commercial,Waterloo,"1133 NY-414, Waterloo, NY 13165",https://dellagoresort.com/,y,y,21.0,y,4.2,12382,https://www.google.com/maps/place?q=place_id:ChIJj0T3lRXK0IkRyyIHggKkOec
+Other NY,Seneca Allegany Resort & Casino,tribal,Salamanca,"777 Seneca Allegany Blvd, Salamanca, NY 14779",https://senecaalleganycasino.com/,y,y,21.0,y,4.3,9854,https://www.google.com/maps/place?q=place_id:ChIJDeRz_BDI04kRRY67lMaBukI
+Other NY,Resorts World Catskills,commercial,Monticello,"888 Resorts World Dr, Monticello, NY 12701",https://rwcatskills.com/,y,y,21.0,y,3.9,8406,https://www.google.com/maps/place?q=place_id:ChIJOa57B3G33IkRWSHUPkmiVlM
+Capital Region,Rivers Casino & Resort Schenectady,commercial,Schenectady,"1 Rush St, Schenectady, NY 12305",https://riverscasino.com/schenectady/,y,y,21.0,y,4.0,7353,https://www.google.com/maps/place?q=place_id:ChIJryPaBOBt3okRTGJtIHREs1M
+Buffalo,Seneca Buffalo Creek Casino,tribal,Buffalo,"1 Fulton St, Buffalo, NY 14204",https://senecabuffalocreekcasino.com/,y,y,21.0,n,3.9,6248,https://www.google.com/maps/place?q=place_id:ChIJqzvysToS04kR-SbwgJ0P93s
+Other NY,Jake's 58 Casino Hotel,racino-VLT,Islandia,"3635 Express Dr N, Islandia, NY 11749",https://jakes58.com/,n,n,18.0,y,3.8,6120,https://www.google.com/maps/place?q=place_id:ChIJc-iIFzk36IkRwR5QBF5qYPQ
+Other NY,Tioga Downs Casino Resort,commercial,Nichols,"2384 W River Rd #1406, Nichols, NY 13812",http://tiogadowns.com/,y,y,21.0,y,4.2,5745,https://www.google.com/maps/place?q=place_id:ChIJn7sg-02g2okRgt3moD9h15s
+Rochester,Batavia Downs Gaming & Hotel,racino-VLT,Batavia,"8315 Park Rd, Batavia, NY 14020",http://bataviadownsgaming.com/,n,n,18.0,y,4.1,5358,https://www.google.com/maps/place?q=place_id:ChIJfSHT--Dt04kRwN4bMS-HCGw
+Capital Region,Saratoga Casino Hotel,racino-VLT,Saratoga Springs,"342 Jefferson St, Saratoga Springs, NY 12866",http://saratogacasino.com/,n,n,18.0,y,4.1,5329,https://www.google.com/maps/place?q=place_id:ChIJ_0qHHrk53okRXJwo8X1todw
+Rochester,Finger Lakes Gaming & Racetrack,racino-VLT,Farmington,"5857 NY-96, Farmington, NY 14425",https://fingerlakesgaming.com/,n,n,18.0,n,4.0,4570,https://www.google.com/maps/place?q=place_id:ChIJt9kPoFMu0YkRgZ-oTjMVgH0
+Other NY,Akwesasne Mohawk Casino Resort,tribal,Hogansburg,"873 NY-37, Hogansburg, NY 13655",https://mohawkcasino.com/,y,y,18.0,y,4.2,4084,https://www.google.com/maps/place?q=place_id:ChIJtSe6FygOzEwRuLyBg1MhMlg
+Syracuse,Point Place Casino Hotel,tribal,Bridgeport,"450-452 NY-31, Bridgeport, NY 13030",https://pointplacecasino.com/,y,y,18.0,y,4.1,3593,https://www.google.com/maps/place?q=place_id:ChIJR15wDMuW2YkRdo44-CoSUrE
+Syracuse,YBR Casino & Sports Book (Yellow Brick Road),tribal,Chittenango,"800 W Genesee St, Chittenango, NY 13037",https://ybrcasinoandsportsbook.com/,y,y,18.0,n,4.0,2679,https://www.google.com/maps/place?q=place_id:ChIJT7RdsYqP2YkRQ5WTSLqiawc
+Buffalo,Hamburg Gaming,racino-VLT,Hamburg,"5820 South Park Ave, Hamburg, NY 14075",https://hamburggaming.com/,n,n,18.0,n,3.9,2232,https://www.google.com/maps/place?q=place_id:ChIJKb6Aqt0E04kRn4F_XTfVXWM
+Syracuse,Vernon Downs Casino Hotel,racino-VLT,Vernon,"4229 Stuhlman Rd, Vernon, NY 13476",https://vernondowns.com/,n,n,18.0,y,4.0,2182,https://www.google.com/maps/place?q=place_id:ChIJrXflv9dx2YkRGRShH9sLOxA
+Buffalo,Seneca Gaming & Entertainment Irving,tribal,Irving,"11099 Erie Rd, Irving, NY 14081",http://senecagames.com/,n,n,18.0,n,4.0,1170,https://www.google.com/maps/place?q=place_id:ChIJo2z6rKve0okRFsmT-czq7eg
+Other NY,Resorts World Hudson Valley,racino-VLT,Newburgh,"1401 NY-300, Newburgh, NY 12550",https://rwhudsonvalleyny.com/,n,n,18.0,n,3.9,1038,https://www.google.com/maps/place?q=place_id:ChIJR6oHCB4v3YkRQVTcY-pYdNs
+Other NY,Seneca Gaming & Entertainment Salamanca,tribal,Salamanca,"768 Broad St, Salamanca, NY 14779",https://senecagames.com/,n,n,18.0,n,4.2,890,https://www.google.com/maps/place?q=place_id:ChIJ9Y45ZqyI0okRKjBLbqzqtsg
+Other NY,LakeSide Entertainment - Union Springs,tribal,Union Springs,"271 Cayuga St, Union Springs, NY 13160",http://lakesidegaming.com/,n,n,18.0,n,4.2,691,https://www.google.com/maps/place?q=place_id:ChIJl165PXy60IkR4DJP1xSqYyI
+Other NY,Seneca Gaming & Entertainment Oil Spring,tribal,Cuba,"5374 W Shore Rd, Cuba, NY 14727",https://senecagames.com/oil-spring/,n,n,,n,4.1,228,https://www.google.com/maps/place?q=place_id:ChIJIVDzy7Nq0okR7ebS-zRJXH0
+Other NY,LakeSide Entertainment - Seneca Falls,tribal,Seneca Falls,"2552 NY-89, Seneca Falls, NY 13148",https://lakesidegaming.com/,n,n,18.0,n,4.2,144,https://www.google.com/maps/place?q=place_id:ChIJh_ygMFS30IkRxtQN1UdyIgI
+</script>
+    <script type="text/csv" id="platforms-csv">rank,name,type,url,est_monthly_visits,visits_source,model_payout_share,notable_trust_issue
+1,Stripchat,cam,https://stripchat.com,769300000,"Similarweb public page, Nov 2026",,2021 database exposure (~200M records); EU DSA preliminary breach finding on minors' access (Mar 2026)
+2,Chaturbate,cam,https://chaturbate.com,371600000,"Similarweb public page, Nov 2026",$0.05 per token (no % published),Paid Texas $675K over age-verification violation (Apr 2024)
+3,OnlyFans,creator subscription,https://onlyfans.com,351500000,"Similarweb public page, Nov 2026",80%,2021 BBC investigation found underage creators selling content
+4,LiveJasmin,cam,https://livejasmin.com,189300000,"Similarweb public page, Nov 2026",,"Fined twice by Luxembourg regulator ALIA over age checks (2025, 2026)"
+5,xHamsterLive,cam,https://xhamsterlive.com,140500000,"Similarweb public page, Nov 2026",,
+6,BongaCams,cam,https://bongacams.com,48400000,"Similarweb public page, Nov 2026",,Named in Human Rights Watch 2024 report on cam-studio abuses
+7,Fansly,creator subscription,https://fansly.com,37700000,"Similarweb public page, Nov 2026",80%,Abrupt June 2025 content-rule purge (payment-processor driven)
+8,CAM4,cam,https://cam4.com,29000000,"Similarweb public page, Nov 2026",,2020 exposed database: 10.88B log records incl. ~11M emails
+9,Camera Prive,cam,https://cameraprive.com,27500000,"Similarweb public page, Nov 2026",,
+10,Jerkmate,cam,https://jerkmate.com,26700000,"Similarweb public page, Nov 2026",,Named in 2025 Kansas age-verification suit; widespread surprise-billing complaints
+11,Clips4Sale,clip store,https://clips4sale.com,26000000,"Similarweb public page, Nov 2026",60% clips / 80% tips,Creator reports of sudden store closures with balances withheld
+12,MyFreeCams,cam,https://myfreecams.com,24500000,"Similarweb public page, Nov 2026",,2021: ~2M premium-user records (plaintext passwords) sold on hacker forum
+13,Fanvue,creator subscription,https://fanvue.com,24500000,"Similarweb public page, Nov 2026",80%,Heavy bet on AI-generated creators drew creator concerns (2024)
+14,CamSoda,cam,https://camsoda.com,22500000,"Similarweb public page, Nov 2026",,"Ofcom investigation into age protections (2023-24, closed)"
+15,ManyVids,clip store,https://manyvids.com,16800000,"Similarweb public page, Nov 2026",60% videos / 80% store items & tips,CEO's 2025 pledge to move creators out of adult industry sparked backlash
+16,LoyalFans,creator subscription,https://loyalfans.com,8600000,"Similarweb public page, Nov 2026",80%,
+17,XLoveCam,cam,https://xlovecam.com,3700000,"Similarweb public page, Nov 2026",,
+18,Flirt4Free,cam,https://flirt4free.com,3500000,"Similarweb public page, Nov 2026",,
+19,iWantClips,clip store,https://iwantclips.com,3400000,"Similarweb public page, Nov 2026",60% clips / 80% tips,
+20,FanCentro,creator subscription,https://fancentro.com,3300000,"Similarweb public page, Nov 2026",,2025 relaunch: creator complaints of missing earnings and lost content
+21,JustFor.Fans,creator subscription,https://justfor.fans,3000000,"Similarweb public page, Nov 2026",80%,
+22,Streamate,cam,https://streamate.com,2760000,"Semrush public page, Aug 2026 (Similarweb Nov 2026 figure not shown)",,
+23,Cams.com,cam,https://cams.com,1500000,"Similarweb public page, Nov 2026",,
+24,xcams,cam,https://xcams.com,952300,"Similarweb public page, Nov 2026",,
+25,IMLive,cam,https://imlive.com,583500,"Similarweb public page, Nov 2026",,
+</script>
     <script src="hark.js"></script>
+    <script>
+      (function () {
+        var EMAIL = "hello@nightvouch.com";
+        function $(id) { return document.getElementById(id); }
+        function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+        function parseCSV(text) {
+          var rows = [], row = [], f = "", q = false, i, c;
+          text = text.replace(/^\uFEFF/, "").trim();
+          for (i = 0; i < text.length; i++) {
+            c = text[i];
+            if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+            else if (c === '"') q = true;
+            else if (c === ",") { row.push(f); f = ""; }
+            else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+            else f += c;
+          }
+          row.push(f); rows.push(row);
+          var head = rows.shift();
+          return rows.filter(function (r) { return r.length > 1; }).map(function (r) { var o = {}; head.forEach(function (h, k) { o[h.trim()] = (r[k] || "").trim(); }); return o; });
+        }
+        function csv(id) { var el = $(id); return el ? parseCSV(el.textContent || "") : []; }
+        function mailto(subject, body) { return "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + (body ? "&body=" + encodeURIComponent(body) : ""); }
+        function num(n) { return Number(n).toLocaleString("en-US"); }
+
+        /* ---------- Data ---------- */
+        var CATS = [
+          ["gent", "Gentlemen's clubs"], ["burl", "Burlesque & cabaret"], ["club", "Nightclubs"],
+          ["lounge", "Cocktail lounges"], ["late", "Late-night bars"], ["shop", "Adult boutiques"], ["casino", "Casinos"]
+        ];
+        var CAT_NAME = {}; CATS.forEach(function (c) { CAT_NAME[c[0]] = c[1]; });
+        function normCat(c) {
+          c = c.toLowerCase();
+          if (/gentlem|strip/.test(c)) return "gent";
+          if (/burlesque/.test(c)) return "burl";
+          if (/nightclub/.test(c)) return "club";
+          if (/cocktail/.test(c)) return "lounge";
+          if (/late/.test(c)) return "late";
+          if (/boutique/.test(c)) return "shop";
+          return "late";
+        }
+        var CAP = ["Albany", "Troy", "Saratoga Springs", "Schenectady"];
+        function normCity(c) {
+          var base = c.replace(/,\s*NY$/, "").trim();
+          if (base === "New York City") return { region: "NYC", place: "New York City" };
+          if (CAP.indexOf(base) > -1) return { region: "Capital Region", place: base };
+          return { region: base, place: base };
+        }
+        var REGION_NAME = { NYC: "New York City" };
+        function yn(v) { v = (v || "").toLowerCase(); return v === "y" ? "Yes" : v === "n" ? "No" : "Not listed"; }
+
+        var items = [];
+        csv("venues-csv").forEach(function (r, i) {
+          var c = normCity(r.city);
+          items.push({
+            id: "v" + i, name: r.name, cat: normCat(r.category), region: c.region, place: c.place,
+            hood: r.neighborhood, address: r.address, website: r.website,
+            rating: r.rating ? parseFloat(r.rating) : null, reviews: r.review_count ? Math.round(parseFloat(r.review_count)) : 0
+          });
+        });
+        csv("casinos-csv").forEach(function (r, i) {
+          items.push({
+            id: "c" + i, name: r.name, cat: "casino", region: r.region, place: r.city,
+            hood: r.city, address: r.address, website: r.website,
+            rating: r.rating ? parseFloat(r.rating) : null, reviews: r.review_count ? Math.round(parseFloat(r.review_count)) : 0,
+            casino: {
+              type: r.type, tables: yn(r.table_games), sportsbook: yn(r.sportsbook), hotel: yn(r.hotel),
+              age: r.min_age ? String(Math.round(parseFloat(r.min_age))) + "+" : "Not listed"
+            }
+          });
+        });
+        var byId = {}; items.forEach(function (v) { byId[v.id] = v; });
+
+        function areaLine(v) {
+          if (v.cat === "casino") return v.place + " · " + (REGION_NAME[v.region] || v.region);
+          return v.hood && v.hood !== v.place ? v.hood + " · " + v.place : v.place;
+        }
+        function ratingLine(v) {
+          if (v.rating == null) return '<p class="x-rating">Google rating: not listed</p>';
+          return '<p class="x-rating"><b>' + v.rating.toFixed(1) + " ★</b> Google rating · " + num(v.reviews) + " reviews (snapshot Dec 2026)</p>";
+        }
+        function directions(v) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(v.name + " " + v.address); }
+
+        /* ---------- City tiles ---------- */
+        var TILES = [["NYC", "NYC"], ["Buffalo", "Buffalo"], ["Rochester", "Rochester"], ["Syracuse", "Syracuse"], ["Capital Region", "Capital Region"]];
+        $("city-tiles").innerHTML = TILES.map(function (t) {
+          var n = items.filter(function (v) { return v.region === t[0]; }).length;
+          return '<a class="x-tile" href="#explore" data-city="' + esc(t[0]) + '"><strong>' + esc(t[1]) + "</strong><span>" + n + " listings</span></a>";
+        }).join("");
+        $("city-tiles").addEventListener("click", function (e) {
+          var a = e.target.closest("[data-city]"); if (!a) return;
+          state.city = a.getAttribute("data-city"); $("city").value = state.city; state.shown = PAGE; renderList();
+        });
+
+        /* ---------- Explore ---------- */
+        var PAGE = 24;
+        var state = { q: "", city: "", cat: "", sort: "popular", shown: PAGE };
+        $("cats").innerHTML = '<button type="button" data-cat="" aria-pressed="true">All</button>' +
+          CATS.map(function (c) { return '<button type="button" data-cat="' + c[0] + '" aria-pressed="false">' + esc(c[1]) + "</button>"; }).join("");
+        $("cats").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-cat]"); if (!b) return;
+          state.cat = b.getAttribute("data-cat"); state.shown = PAGE; renderList();
+        });
+        $("q").addEventListener("input", function () { state.q = this.value.trim().toLowerCase(); state.shown = PAGE; renderList(); });
+        $("city").addEventListener("change", function () { state.city = this.value; state.shown = PAGE; renderList(); });
+        $("sort").addEventListener("change", function () { state.sort = this.value; renderList(); });
+        $("more").addEventListener("click", function () { state.shown += PAGE; renderList(); });
+
+        function filtered() {
+          var list = items.filter(function (v) {
+            if (state.city && v.region !== state.city) return false;
+            if (state.cat && v.cat !== state.cat) return false;
+            if (state.q && (v.name + " " + v.hood + " " + v.address + " " + v.place).toLowerCase().indexOf(state.q) < 0) return false;
+            return true;
+          });
+          list.sort(function (a, b) {
+            if (state.sort === "az") return a.name.localeCompare(b.name);
+            if (state.sort === "rated") return (b.rating || 0) - (a.rating || 0) || b.reviews - a.reviews;
+            return b.reviews - a.reviews;
+          });
+          return list;
+        }
+        function casinoPills(v) {
+          var c = v.casino;
+          return '<p><span class="pill">Min age ' + esc(c.age) + '</span> <span class="pill">Table games: ' + c.tables +
+            '</span> <span class="pill">Sportsbook: ' + c.sportsbook + '</span> <span class="pill">Hotel: ' + c.hotel + "</span></p>";
+        }
+        function card(v) {
+          return '<article class="x-card">' +
+            '<p class="x-cat">' + esc(CAT_NAME[v.cat]) + (v.casino ? " · " + esc(v.casino.type) : "") + "</p>" +
+            '<h3><button class="x-name" type="button" data-open="' + v.id + '">' + esc(v.name) + "</button></h3>" +
+            '<p class="x-meta">' + esc(areaLine(v)) + "<br />" + esc(v.address) + "</p>" +
+            ratingLine(v) + (v.casino ? casinoPills(v) : "") +
+            '<span class="x-badge">NightVouch reviews: be the first</span>' +
+            '<div class="links"><a class="btn" href="#venue/' + v.id + '">Details</a>' +
+            (v.website ? '<a class="btn" href="' + esc(v.website) + '" target="_blank" rel="noopener">Website</a>' : "") +
+            '<a class="btn" href="' + esc(directions(v)) + '" target="_blank" rel="noopener">Directions</a></div>' +
+            "</article>";
+        }
+        function renderList() {
+          [].forEach.call($("cats").children, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-cat") === state.cat)); });
+          var list = filtered(), shown = list.slice(0, state.shown);
+          $("count").textContent = list.length ? "Showing " + shown.length + " of " + list.length + " places" : "No places match. Try another search or clear a filter.";
+          $("results").innerHTML = shown.map(card).join("");
+          $("more").hidden = shown.length >= list.length;
+        }
+        $("results").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-open]"); if (b) location.hash = "#venue/" + b.getAttribute("data-open");
+        });
+
+        /* ---------- Venue detail ---------- */
+        var current = null;
+        function row(dt, dd) { return '<div class="row"><dt>' + dt + "</dt><dd>" + dd + "</dd></div>"; }
+        function renderVenue(v) {
+          current = v;
+          $("d-cat").textContent = CAT_NAME[v.cat] + (v.casino ? " · " + v.casino.type : "");
+          $("d-name").textContent = v.name;
+          $("d-area").textContent = areaLine(v);
+          var h = row("Address", esc(v.address) + ' <a class="link" href="' + esc(directions(v)) + '" target="_blank" rel="noopener">Directions</a>');
+          h += row("Google rating <small>Snapshot Dec 2026</small>", v.rating == null ? "Not listed" : v.rating.toFixed(1) + " ★ · " + num(v.reviews) + " reviews");
+          if (v.casino) {
+            h += row("Minimum age", esc(v.casino.age)) + row("Table games", v.casino.tables) + row("Sportsbook", v.casino.sportsbook) + row("Hotel", v.casino.hotel);
+          }
+          h += row("Website", v.website ? '<a class="link" href="' + esc(v.website) + '" target="_blank" rel="noopener">' + esc(v.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + "</a>" : "Not listed");
+          h += row("NightVouch reviews", '<span class="x-badge">Be the first</span>');
+          $("d-facts").innerHTML = h;
+          $("d-claim").href = mailto("Claim: " + v.name, "I'd like to claim the NightVouch listing for " + v.name + " (" + v.address + ").\n\nMy role at the venue:\nBest way to verify me:");
+          $("d-report").href = mailto("Report: " + v.name, "Listing: " + v.name + " (" + v.address + ")\n\nWhat's wrong:");
+        }
+        $("d-review").addEventListener("click", function () { if (current) openReview("venue", current.name, current.address); });
+
+        /* ---------- Platforms ---------- */
+        var platforms = csv("platforms-csv").map(function (r) { r.visits = parseFloat(r.est_monthly_visits) || 0; return r; })
+          .sort(function (a, b) { return b.visits - a.visits; });
+        function short(n) {
+          var u = n >= 1e9 ? [1e9, "B"] : n >= 1e6 ? [1e6, "M"] : n >= 1e3 ? [1e3, "K"] : [1, ""];
+          return parseFloat((n / u[0]).toFixed(2)) + u[1];
+        }
+        $("plat-rows").innerHTML = platforms.map(function (p, i) {
+          return "<tr>" +
+            '<th scope="row">' + (i + 1) + ". " + esc(p.name) + "<small>" + esc(p.type) + " · " + esc(p.url.replace(/^https?:\/\/(www\.)?/, "")) + "</small></th>" +
+            '<td class="num" data-label="Est. monthly visits">' + short(p.visits) + "<small>" + esc(p.visits_source) + "</small></td>" +
+            '<td data-label="Payout share"' + (p.model_payout_share ? "" : ' class="muted"') + ">" + esc(p.model_payout_share || "Not published") + "</td>" +
+            '<td data-label="Notable trust issue"' + (p.notable_trust_issue ? "" : ' class="muted"') + ">" + esc(p.notable_trust_issue || "None listed") + "</td>" +
+            '<td><button class="btn" type="button" data-rate="' + i + '">Rate this platform</button></td>' +
+            "</tr>";
+        }).join("");
+        $("plat-rows").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-rate]"); if (!b) return;
+          var p = platforms[+b.getAttribute("data-rate")]; openReview("platform", p.name, p.url);
+        });
+
+        /* ---------- Review dialog ---------- */
+        var dlg = $("review-dlg"), form = $("review-form"), ctx = null;
+        var SUBS = { venue: ["Vibe", "Value", "Staff", "Cleanliness"], platform: ["Billing", "Support", "Refunds", "Payouts"] };
+        function openReview(kind, name, where) {
+          ctx = { kind: kind, name: name, where: where };
+          form.reset(); $("r-err").hidden = true; form.hidden = false; $("review-done").hidden = true;
+          $("r-title").textContent = (kind === "platform" ? "Rate " : "Review ") + name;
+          $("r-prices").hidden = kind !== "venue";
+          $("r-subs").innerHTML = SUBS[kind].map(function (s) {
+            return '<label class="x-field">' + s + '<select name="sub-' + s + '"><option value="">Skip</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>';
+          }).join("");
+          dlg.showModal();
+        }
+        dlg.addEventListener("click", function (e) { if (e.target.closest("[data-close]")) dlg.close(); });
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var fd = new FormData(form), stars = fd.get("stars"), text = (fd.get("text") || "").trim(), handle = (fd.get("handle") || "").trim();
+          var err = !stars ? "Pick an overall star rating." : !text ? "Write a few words about your experience." : !handle ? "Choose a handle. Never use your real name." : "";
+          if (err) { $("r-err").textContent = err; $("r-err").hidden = false; return; }
+          var lines = [(ctx.kind === "platform" ? "Platform: " : "Venue: ") + ctx.name + " (" + ctx.where + ")", "Handle: " + handle, "Overall: " + stars + "/5"];
+          SUBS[ctx.kind].forEach(function (s) { var v = fd.get("sub-" + s); lines.push(s + ": " + (v ? v + "/5" : "skipped")); });
+          if (ctx.kind === "venue") {
+            if ((fd.get("cover") || "").trim()) lines.push("Cover charge paid: " + fd.get("cover").trim());
+            if ((fd.get("drink") || "").trim()) lines.push("Drink price: " + fd.get("drink").trim());
+          }
+          lines.push("", "Review:", text);
+          location.href = mailto("Review: " + ctx.name, lines.join("\n"));
+          form.hidden = true; $("review-done").hidden = false;
+        });
+
+        /* ---------- Router ---------- */
+        var screens = [].slice.call(document.querySelectorAll("[data-screen]"));
+        var TITLES = { home: "NightVouch · Honest reviews of New York nightlife", explore: "Explore · NightVouch", platforms: "Platforms · NightVouch", business: "For Businesses · NightVouch", trust: "Trust & Safety · NightVouch", privacy: "Privacy · NightVouch" };
+        var first = true;
+        function route() {
+          var h = location.hash.replace(/^#/, ""), name = h.split("/")[0] || "home", v = null;
+          if (name === "venue") { v = byId[h.split("/")[1]]; if (!v) name = "explore"; }
+          if (!document.querySelector('[data-screen="' + name + '"]')) name = "home";
+          if (v) renderVenue(v);
+          if (name === "explore") renderList();
+          screens.forEach(function (s) { s.hidden = s.getAttribute("data-screen") !== name; });
+          var tab = name === "venue" ? "explore" : name;
+          [].forEach.call(document.querySelectorAll("[data-tab]"), function (a) {
+            if (a.getAttribute("data-tab") === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+          });
+          document.title = v ? v.name + " · NightVouch" : TITLES[name];
+          if (!first) {
+            window.scrollTo(0, 0);
+            var t = document.querySelector('[data-screen="' + name + '"] .x-title');
+            if (t) t.focus({ preventScroll: true });
+          }
+          first = false;
+        }
+        window.addEventListener("hashchange", route);
+        route();
+
+        /* ---------- Age gate (in memory, once per visit) ---------- */
+        var gate = $("gate");
+        gate.addEventListener("cancel", function (e) { e.preventDefault(); });
+        $("g-yes").addEventListener("click", function () { gate.close(); });
+        if (gate.showModal) gate.showModal();
+      })();
+    </script>
   </body>
 </html>
