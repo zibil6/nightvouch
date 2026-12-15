@@ -131,6 +131,12 @@
       .x-chips button[aria-pressed="true"] { background: var(--x-amber); border-color: var(--x-amber); color: var(--x-ink); }
       @media (pointer: coarse), (max-width: 599px) { .x-chips button { min-height: var(--tap); } }
       .x-count { font: var(--type-small); color: var(--text-secondary); }
+      .x-catgroups { display: grid; gap: 14px; }
+      .x-catgroup { display: grid; gap: 8px; }
+      .x-grouphead { font: var(--type-tag); color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; }
+      .x-row--two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      @media (max-width: 760px) { .x-row--two .x-field:first-child { grid-column: auto; } }
+      .x-when { font: var(--type-label); color: var(--text-primary); }
 
       /* Venue cards */
       .x-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
@@ -177,6 +183,42 @@
       .x-gate { text-align: center; }
       .x-gate .x-done { justify-items: center; padding: 36px 28px; }
       .x-gate .x-brand { font-size: 28px; }
+      .x-gate .fineprint a { color: var(--text-primary); }
+
+      /* Account */
+      .x-acct { position: relative; margin-left: auto; }
+      @media (min-width: 900px) { .x-tabs + .x-acct { margin-left: 0; } }
+      .x-acct .x-ghost { max-width: 46vw; overflow: hidden; text-overflow: ellipsis; }
+      .x-menu {
+        position: absolute; right: 0; top: calc(100% + 8px); z-index: 40; min-width: 200px;
+        display: grid; padding: 6px; border-radius: var(--r-m);
+        background: var(--fill-tertiary); border: 1px solid var(--stroke-primary); box-shadow: var(--hark-shadow);
+      }
+      .x-menu a, .x-menu button {
+        all: unset; box-sizing: border-box; display: flex; align-items: center; min-height: var(--tap); padding: 0 12px;
+        border-radius: var(--r-s); font: var(--type-label); color: var(--text-primary); cursor: pointer;
+      }
+      .x-menu a:hover, .x-menu button:hover { background: var(--hover-wash); }
+      .x-menu a:focus-visible, .x-menu button:focus-visible { outline: 2px solid var(--x-amber); }
+      .x-menu small { padding: 6px 12px 4px; font: var(--type-tag); color: var(--text-secondary); overflow-wrap: anywhere; }
+      button.btn { cursor: pointer; }
+      button:disabled { opacity: 0.6; cursor: progress; }
+      .x-msg { font: var(--type-small); color: var(--text-secondary); }
+      .x-ok { font: var(--type-small); color: var(--fill-system-green); }
+      .x-switch { display: flex; flex-wrap: wrap; gap: 4px 16px; font: var(--type-small); color: var(--text-secondary); }
+      .x-switch button { all: unset; cursor: pointer; min-height: var(--tap); display: inline-flex; align-items: center; color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--stroke-primary); text-underline-offset: 3px; }
+      .x-switch button:focus-visible { outline: 2px solid var(--x-amber); }
+
+      /* Reviews */
+      .x-reviews { display: grid; gap: 12px; }
+      .x-review { display: grid; gap: 8px; padding: 20px; border-radius: var(--r-m); background: var(--fill-tertiary); border: 1px solid var(--stroke-secondary); }
+      .x-review h3 { font: var(--type-heading); }
+      .x-review .x-body { font: var(--type-body); white-space: pre-line; overflow-wrap: anywhere; }
+      .x-starline { font: var(--type-body); color: var(--x-amber); letter-spacing: 2px; }
+      .x-reply { display: grid; gap: 4px; padding: 4px 0 4px 14px; border-left: 2px solid var(--x-amber); }
+      .x-reply p:first-child { font: var(--type-tag); color: var(--x-amber); text-transform: uppercase; letter-spacing: 0.06em; }
+      .x-review .x-chips { margin-top: 4px; }
+      .x-review-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     </style>
   </head>
   <body>
@@ -186,12 +228,22 @@
         <nav class="x-tabs" aria-label="Main">
           <a href="#home" data-tab="home">Home</a>
           <a href="#explore" data-tab="explore">Explore</a>
+          <a href="#events" data-tab="events">Events</a>
           <a href="#platforms" data-tab="platforms">Platforms</a>
           <a href="#business" data-tab="business">For Businesses</a>
           <a href="#trust" data-tab="trust">Trust &amp; Safety</a>
           <a href="#privacy" data-tab="privacy">Privacy</a>
         </nav>
-        <a class="x-cta" href="mailto:hello@nightvouch.com?subject=NightVouch%20early%20access">Get early access</a>
+        <div class="x-acct">
+          <button class="x-cta" type="button" id="acct-signin">Sign in</button>
+          <button class="x-ghost" type="button" id="acct-btn" aria-haspopup="true" aria-expanded="false" aria-controls="acct-menu" hidden></button>
+          <div class="x-menu" id="acct-menu" hidden>
+            <small id="acct-email"></small>
+            <a href="#me" id="acct-me">My reviews</a>
+            <button type="button" id="acct-handle">Change handle</button>
+            <button type="button" id="acct-out">Sign out</button>
+          </div>
+        </div>
       </header>
 
       <main class="main">
@@ -203,10 +255,10 @@
               <p class="hero__eyebrow">nightvouch.com · New York State · 21+</p>
               <h1 class="x-title" tabindex="-1">NightVouch</h1>
               <p class="hero__sub">Better Information. Better Reputation. Better Community.</p>
-              <p class="hero__meta">Now covering 300 venues across New York City, Buffalo, Rochester, Syracuse and the Capital Region.</p>
+              <p class="hero__meta">Now covering 491 venues across New York City, Buffalo, Rochester, Syracuse and the Capital Region.</p>
               <div class="x-hero-actions">
                 <a class="x-cta" href="#explore">Explore venues</a>
-                <a class="x-ghost" href="mailto:hello@nightvouch.com?subject=NightVouch%20early%20access">Get early access</a>
+                <button class="x-ghost" type="button" id="hero-join">Create a free account</button>
               </div>
             </div>
           </section>
@@ -254,7 +306,7 @@
           <div class="head">
             <p class="head__eyebrow">Explore</p>
             <h1 class="x-title" tabindex="-1">Find a spot worth the night out.</h1>
-            <p class="head__sub">300 venues and 25 casinos across New York State. Google ratings are a snapshot; NightVouch reviews open at launch.</p>
+            <p class="head__sub">491 venues and 25 casinos across New York State. Google ratings are a snapshot; NightVouch reviews appear once moderators approve them.</p>
           </div>
           <div class="x-filters" role="search">
             <div class="x-row">
@@ -280,11 +332,33 @@
                 </select>
               </label>
             </div>
-            <div class="x-chips" id="cats" role="group" aria-label="Category"></div>
+            <div class="x-catgroups" id="cats" role="group" aria-label="Category"></div>
+            <p class="fineprint" id="cat-note" hidden>Licensed by NY OCM. New York has not licensed on-site consumption lounges yet.</p>
           </div>
           <p class="x-count" id="count" aria-live="polite"></p>
           <div class="x-grid" id="results"></div>
           <button class="x-ghost x-more" id="more" type="button">Show more</button>
+        </div>
+
+        <!-- EVENTS -->
+        <div class="x-screen" id="s-events" data-screen="events" hidden>
+          <div class="head">
+            <p class="head__eyebrow">Shows &amp; events (21+)</p>
+            <h1 class="x-title" tabindex="-1">Burlesque, drag and after-dark nights coming up.</h1>
+            <p class="head__sub">Dates checked with each organizer; confirm before you go.</p>
+          </div>
+          <div class="x-filters" role="search">
+            <div class="x-row x-row--two">
+              <label class="x-field">Region
+                <select id="ev-region"><option value="">All of New York</option></select>
+              </label>
+              <label class="x-field">Category
+                <select id="ev-cat"><option value="">All categories</option></select>
+              </label>
+            </div>
+          </div>
+          <p class="x-count" id="ev-count" aria-live="polite"></p>
+          <div class="x-grid" id="ev-results"></div>
         </div>
 
         <!-- VENUE DETAIL -->
@@ -299,24 +373,54 @@
             <div class="breakdown"><dl id="d-facts"></dl></div>
             <aside class="callout x-actions" aria-label="Actions">
               <p class="callout__head">Been here?</p>
-              <p class="callout__lead"><strong>Be the first NightVouch review.</strong> Firsthand visits only; reviews go live at launch after moderation.</p>
-              <button class="x-cta" type="button" id="d-review">Write a review</button>
+              <p class="callout__lead"><strong>Share a firsthand visit.</strong> Every review is moderated before it appears.</p>
+              <button class="x-cta" type="button" id="d-review">Sign in to write a review</button>
               <div class="links">
-                <a class="btn" id="d-claim" href="#">Claim this venue</a>
-                <a class="btn" id="d-report" href="#">Report a problem</a>
+                <button class="btn" type="button" id="d-claim">Claim this venue</button>
+                <button class="btn" type="button" id="d-report">Report a problem</button>
               </div>
             </aside>
           </div>
+
+          <section class="section" id="d-reviews" aria-labelledby="rv-h">
+            <div class="head">
+              <p class="head__eyebrow">Approved reviews only</p>
+              <h2 id="rv-h">NightVouch reviews</h2>
+            </div>
+            <p class="x-msg" id="rv-empty" hidden>No reviews yet — be the first.</p>
+            <section class="stats" id="rv-stats" hidden>
+              <div class="stat"><span class="stat__fig" id="rv-avg"></span><span class="stat__label">Average rating</span></div>
+              <div class="stat"><span class="stat__fig" id="rv-n"></span><span class="stat__label">Approved reviews</span></div>
+            </section>
+            <div class="x-chips" id="rv-sort" role="group" aria-label="Sort reviews" hidden>
+              <button type="button" data-sort="created_at.desc" aria-pressed="true">Newest</button>
+              <button type="button" data-sort="helpful_count.desc,created_at.desc" aria-pressed="false">Most helpful</button>
+            </div>
+            <p class="x-msg" id="rv-msg" role="status" aria-live="polite"></p>
+            <div class="x-reviews" id="rv-list"></div>
+          </section>
+
           <div class="pair">
             <div class="aside">
               <h3>Price Truth: no reports yet</h3>
               <p class="fineprint">Door fees, drink prices and hidden charges will show here once guests report them. Add yours with a review.</p>
             </div>
             <div class="aside">
-              <h3>NightVouch reviews: none yet</h3>
-              <p class="fineprint">No ratings or scores until real guests weigh in. Nothing here is paid for.</p>
+              <h3>How reviews work</h3>
+              <p class="fineprint">No ratings or scores until real guests weigh in, and every review is checked before it appears. Nothing here is paid for.</p>
             </div>
           </div>
+        </div>
+
+        <!-- MY REVIEWS -->
+        <div class="x-screen" id="s-me" data-screen="me" hidden>
+          <div class="head">
+            <p class="head__eyebrow">My reviews</p>
+            <h1 class="x-title" tabindex="-1">Everything you've written, and where it stands.</h1>
+            <p class="head__sub">Reviews show only your handle. Pending reviews are waiting for a moderator.</p>
+          </div>
+          <p class="x-msg" id="me-msg" role="status" aria-live="polite"></p>
+          <div class="x-reviews" id="me-list"></div>
         </div>
 
         <!-- PLATFORMS -->
@@ -365,7 +469,8 @@
             <aside class="callout" aria-label="Our promise">
               <p class="callout__head">Our promise</p>
               <p class="callout__lead"><strong>Ads are always labeled and never affect rankings.</strong></p>
-              <a class="x-cta" href="mailto:hello@nightvouch.com?subject=Venue%20profile">Claim your profile</a>
+              <p class="fineprint">Sign in, open your venue's page and press Claim this venue. We verify ownership by email.</p>
+              <a class="x-cta" href="#explore">Find your venue</a>
             </aside>
           </div>
           <div class="aside">
@@ -431,8 +536,70 @@
               <p>We collect only what it takes to run reviews and fight fakes.</p>
             </div>
             <div>
-              <h3>Data requests</h3>
-              <p>Email <a class="link" href="mailto:hello@nightvouch.com?subject=Data%20request">hello@nightvouch.com</a> to see or delete your data.</p>
+              <h3>What we store</h3>
+              <ul>
+                <li>Your email and public handle</li>
+                <li>The reviews, helpful votes, claims and reports you submit</li>
+                <li>A session token in your browser, so you stay signed in</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Who sees what</h3>
+              <p>Reviews show only your handle, never your email. We don't sell your data.</p>
+            </div>
+            <div>
+              <h3>Service providers</h3>
+              <ul>
+                <li>Supabase: database and accounts, US-East</li>
+                <li>GitHub Pages: hosting</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Delete your account</h3>
+              <p>Email <a class="link" href="mailto:hello@nightvouch.com?subject=Data%20request">hello@nightvouch.com</a> to see your data, or to delete your account and everything you've posted.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TERMS -->
+        <div class="x-screen" id="s-terms" data-screen="terms" hidden>
+          <div class="head">
+            <p class="head__eyebrow">Terms of Use · summary</p>
+            <h1 class="x-title" tabindex="-1">The short version of the rules.</h1>
+            <p class="head__sub">You must be 21 or older to use NightVouch.</p>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>Reviews must be</h3>
+              <ul>
+                <li>About a real, first-hand visit</li>
+                <li>Honest and lawful</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Reviews must not contain</h3>
+              <ul>
+                <li>Explicit sexual content</li>
+                <li>Personal information about staff or other patrons: no real names, photos or contact details of performers</li>
+                <li>Solicitation or references to paid sexual services</li>
+                <li>Hate or threats</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Moderation</h3>
+              <p>All reviews are moderated before they appear. NightVouch may reject or remove content that breaks these rules. Businesses can't pay to remove or reorder reviews.</p>
+            </div>
+            <div>
+              <h3>Your content</h3>
+              <p>You keep ownership of your review and grant NightVouch a licence to display it.</p>
+            </div>
+            <div>
+              <h3>Something wrong?</h3>
+              <p>Use the Report button, or email <a class="link" href="mailto:hello@nightvouch.com?subject=Report">hello@nightvouch.com</a>.</p>
+            </div>
+            <div>
+              <h3>What we list</h3>
+              <p>NightVouch lists legal, licensed venues and does not endorse any business.</p>
             </div>
           </div>
         </div>
@@ -445,6 +612,7 @@
           <a href="#platforms">Platforms</a>
           <a href="#business">For Businesses</a>
           <a href="#trust">Trust &amp; Safety</a>
+          <a href="#terms">Terms of Use</a>
           <a href="#privacy">Privacy</a>
         </nav>
       </footer>
@@ -472,30 +640,141 @@
             <input type="radio" name="stars" id="st1" value="1" aria-label="1 star" /><label for="st1" title="1 star" aria-hidden="true">★</label>
           </div>
         </fieldset>
-        <div class="x-two" id="r-subs"></div>
-        <label class="x-field">Your review
-          <textarea name="text" id="r-text" placeholder="What was it actually like? Firsthand only, no real names."></textarea>
+        <label class="x-field">Title
+          <input name="title" maxlength="120" placeholder="Sum up your night in a line" autocomplete="off" />
         </label>
+        <label class="x-field">Your review (20 to 4,000 characters)
+          <textarea name="body" id="r-text" maxlength="4000" placeholder="What was it actually like? Firsthand only, no real names."></textarea>
+        </label>
+        <div class="x-two">
+          <label class="x-field">Month you visited
+            <input type="month" name="visit_month" id="r-month" placeholder="YYYY-MM" />
+          </label>
+          <span></span>
+        </div>
         <div class="x-two" id="r-prices">
           <label class="x-field">Cover charge paid (optional)
-            <input name="cover" inputmode="decimal" placeholder="$20" />
+            <input name="cover" maxlength="40" placeholder="$20" />
           </label>
           <label class="x-field">Drink price (optional)
-            <input name="drink" inputmode="decimal" placeholder="$14 cocktail" />
+            <input name="drink" maxlength="40" placeholder="$14 cocktail" />
           </label>
         </div>
-        <label class="x-field">Handle (pseudonymous)
-          <input name="handle" id="r-handle" placeholder="e.g. nightowl_bk" autocomplete="off" />
-        </label>
+        <p class="fineprint">Posting as <b id="r-as"></b>. Reviews follow the <a class="link" href="#terms" data-close>Terms of Use</a>.</p>
         <p class="x-err" id="r-err" role="alert" hidden></p>
         <div class="x-dlg-actions">
           <button class="x-ghost" type="button" data-close>Cancel</button>
-          <button class="x-cta" type="submit">Send review</button>
+          <button class="x-cta" type="submit">Submit review</button>
         </div>
       </form>
-      <div class="x-done" id="review-done" hidden>
-        <h2>Thanks, reviews go live at launch after moderation.</h2>
-        <p class="fineprint">Your email app should open with the review ready to send to hello@nightvouch.com.</p>
+      <div class="x-done" hidden>
+        <h2>Thanks — your review is in the moderation queue and will appear once approved.</h2>
+        <p class="fineprint">Track it under My reviews.</p>
+        <div class="x-dlg-actions"><a class="x-ghost" href="#me" data-close>My reviews</a><button class="x-cta" type="button" data-close>Close</button></div>
+      </div>
+    </dialog>
+
+    <!-- Sign in / sign up / reset -->
+    <dialog class="x-dialog" id="auth-dlg" aria-labelledby="a-title">
+      <form id="auth-form" novalidate>
+        <h2 id="a-title">Sign in</h2>
+        <p class="x-msg" id="a-why" hidden></p>
+        <label class="x-field">Email
+          <input type="email" name="email" autocomplete="email" required />
+        </label>
+        <label class="x-field" id="a-pw">Password
+          <input type="password" name="password" autocomplete="current-password" minlength="8" />
+        </label>
+        <p class="fineprint" id="a-note" hidden>You must be 21 or older. By creating an account you agree to the <a class="link" href="#terms" data-close>Terms of Use</a> and <a class="link" href="#privacy" data-close>Privacy policy</a>.</p>
+        <p class="x-err" id="a-err" role="alert" hidden></p>
+        <div class="x-dlg-actions">
+          <button class="x-ghost" type="button" data-close>Cancel</button>
+          <button class="x-cta" type="submit" id="a-submit">Sign in</button>
+        </div>
+        <div class="x-switch" id="a-switch"></div>
+      </form>
+      <div class="x-done" hidden>
+        <h2 id="a-done">Check your email to confirm your account.</h2>
+        <div class="x-dlg-actions"><button class="x-cta" type="button" data-close>Close</button></div>
+      </div>
+    </dialog>
+
+    <!-- Handle -->
+    <dialog class="x-dialog" id="handle-dlg" aria-labelledby="h-title">
+      <form id="handle-form" novalidate>
+        <h2 id="h-title">Pick a public handle</h2>
+        <p class="x-msg">It's the only name shown on your reviews. Never use your real name.</p>
+        <label class="x-field">Handle (3 to 24 letters, numbers, . _ or -)
+          <input name="handle" maxlength="24" placeholder="e.g. nightowl_bk" autocomplete="off" />
+        </label>
+        <p class="x-err" id="h-err" role="alert" hidden></p>
+        <div class="x-dlg-actions">
+          <button class="x-ghost" type="button" data-close>Later</button>
+          <button class="x-cta" type="submit">Save handle</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- New password after a reset link -->
+    <dialog class="x-dialog" id="pw-dlg" aria-labelledby="p-title">
+      <form id="pw-form" novalidate>
+        <h2 id="p-title">Set a new password</h2>
+        <label class="x-field">New password (8 or more characters)
+          <input type="password" name="password" autocomplete="new-password" minlength="8" />
+        </label>
+        <p class="x-err" id="p-err" role="alert" hidden></p>
+        <div class="x-dlg-actions">
+          <button class="x-ghost" type="button" data-close>Cancel</button>
+          <button class="x-cta" type="submit">Save password</button>
+        </div>
+      </form>
+      <div class="x-done" hidden>
+        <h2>Password updated. You're signed in.</h2>
+        <div class="x-dlg-actions"><button class="x-cta" type="button" data-close>Close</button></div>
+      </div>
+    </dialog>
+
+    <!-- Claim -->
+    <dialog class="x-dialog" id="claim-dlg" aria-labelledby="c-title">
+      <form id="claim-form" novalidate>
+        <h2 id="c-title">Claim this venue</h2>
+        <p class="x-msg">For owners and managers. We'll email you to verify ownership.</p>
+        <label class="x-field">Contact email
+          <input type="email" name="contact_email" autocomplete="email" />
+        </label>
+        <label class="x-field">Your role, and how we can verify you
+          <textarea name="note" maxlength="2000" placeholder="e.g. General manager; I can reply from an @venue.com address."></textarea>
+        </label>
+        <p class="x-err" id="c-err" role="alert" hidden></p>
+        <div class="x-dlg-actions">
+          <button class="x-ghost" type="button" data-close>Cancel</button>
+          <button class="x-cta" type="submit">Send claim</button>
+        </div>
+      </form>
+      <div class="x-done" hidden>
+        <h2>Claim received. We'll verify ownership by email.</h2>
+        <div class="x-dlg-actions"><button class="x-cta" type="button" data-close>Close</button></div>
+      </div>
+    </dialog>
+
+    <!-- Report -->
+    <dialog class="x-dialog" id="report-dlg" aria-labelledby="rp-title">
+      <form id="report-form" novalidate>
+        <h2 id="rp-title">Report a problem</h2>
+        <label class="x-field">What's wrong
+          <select name="kind" id="rp-kind"></select>
+        </label>
+        <label class="x-field">Details
+          <textarea name="details" maxlength="2000" placeholder="Tell moderators what they should look at."></textarea>
+        </label>
+        <p class="x-err" id="rp-err" role="alert" hidden></p>
+        <div class="x-dlg-actions">
+          <button class="x-ghost" type="button" data-close>Cancel</button>
+          <button class="x-cta" type="submit">Send report</button>
+        </div>
+      </form>
+      <div class="x-done" hidden>
+        <h2>Thanks, our moderators will review this.</h2>
         <div class="x-dlg-actions"><button class="x-cta" type="button" data-close>Close</button></div>
       </div>
     </dialog>
@@ -506,6 +785,7 @@
         <span class="x-brand">Night<b>Vouch</b></span>
         <h2 id="g-title">Are you 21 or older?</h2>
         <p class="fineprint">NightVouch covers adult nightlife in New York State. It is text only and non-explicit.</p>
+        <p class="fineprint">By entering you agree to the <a class="link" href="#terms">Terms of Use</a> and <a class="link" href="#privacy">Privacy policy</a>.</p>
         <div class="x-hero-actions">
           <button class="x-cta" type="button" id="g-yes">I'm 21 or older</button>
           <a class="x-ghost" href="https://www.google.com">Leave</a>
@@ -869,6 +1149,263 @@ Other NY,LakeSide Entertainment - Seneca Falls,tribal,Seneca Falls,"2552 NY-89, 
 24,xcams,cam,https://xcams.com,952300,"Similarweb public page, Nov 2026",,
 25,IMLive,cam,https://imlive.com,583500,"Similarweb public page, Nov 2026",,
 </script>
+    <script type="text/csv" id="newcats-csv">name,category,region,city,street_address,website_url,google_rating,google_review_count,source_url
+Indoor Treez (8th Ave),cannabis dispensaries,NYC,Manhattan,"584 8th Ave, New York, NY 10018",https://indoortreez.com/,4.9,5424,https://www.google.com/maps/place?q=place_id:ChIJN8zlkFZZwokR9PS3zqDk5VA
+Kaya Bliss Dispensary,cannabis dispensaries,NYC,Brooklyn,"8412 3rd Ave, Brooklyn, NY 11209",https://kayablissnyc.com/location/brooklyn-ny/,5.0,2842,https://www.google.com/maps/place?q=place_id:ChIJfyv2LItPwokRtjceHaBOeK0
+Nicklz Times Square Dispensary,cannabis dispensaries,NYC,Manhattan,"797 8th Ave, New York, NY 10019",https://nicklzny.com,4.9,2461,https://www.google.com/maps/search/797%208th%20Ave%2C%20New%20York%2C%20New%20York%2C%2010019%2C%20USA
+The Emerald Dispensary - Bushwick,cannabis dispensaries,NYC,Brooklyn,"85 Suydam St, Brooklyn, NY 11221",https://theemeraldny.com/bushwick,4.9,1567,https://www.google.com/maps/place?q=place_id:ChIJjYgM699dwokR6XaUif_f6u8
+Brooklyn Bourne Dispensary,cannabis dispensaries,NYC,Brooklyn,"2225 Church Ave, Brooklyn, NY 11226",http://brooklynbourne.com/,4.9,740,https://www.google.com/maps/place?q=place_id:ChIJUQ41ZzNbwokRLb2YwYrxTuk
+The Alchemy Flatiron,cannabis dispensaries,NYC,Manhattan,"12 W 18th St, New York, NY 10011",https://thealchemy.nyc/,5.0,604,https://www.google.com/maps/place?q=place_id:ChIJ-c_BBChZwokRm6fzoGoOMsY
+Qube Times Square Dispensary,cannabis dispensaries,NYC,Manhattan,"1412 Broadway, New York, NY 10018",https://qubenyc.com,4.7,546,https://www.google.com/maps/search/1412+Broadway?entry=gmail
+Grow Together Dispensary,cannabis dispensaries,NYC,Brooklyn,"2370 Coney Island Ave, Brooklyn, NY 11223",http://growtogetherbk.com/,4.4,434,https://www.google.com/maps/place?q=place_id:ChIJ_T1p815FwokRMye2QAs7fw4
+Quality Control Dispensary,cannabis dispensaries,NYC,Brooklyn,"3169 Coney Island Ave, Brooklyn, NY 11235",https://qualitycontroldispensary.com/,4.9,433,https://www.google.com/maps/place?q=place_id:ChIJx8s5sdVFwokRaY5KKDelPW4
+Dankley,cannabis dispensaries,NYC,Queens,"219-17 Hillside Ave, Queens Village, NY 11427",https://dankley.com/,4.9,236,https://www.google.com/maps/place?q=place_id:ChIJAzePnABjwokRcV8e8DS8XlM
+Buffalo Dreams Dispensary,cannabis dispensaries,Buffalo,Buffalo,"900 Niagara Falls Blvd, Buffalo, NY 14223",https://buffalodreams.com/,4.8,850,https://www.google.com/maps/place?q=place_id:ChIJoToSLoJz04kRY-PRUf8PoAA
+East Leaf Dispensary,cannabis dispensaries,Buffalo,Cheektowaga,"2442 Clinton St, Buffalo, NY 14224",https://eastleafdispensary.com/,4.7,339,https://www.google.com/maps/place?q=place_id:ChIJp3D97T4N04kRCWvycInrzSw
+Star Buds Buffalo Dispensary,cannabis dispensaries,Buffalo,Buffalo,"396 Kenmore Ave, Buffalo, NY 14223",https://shop.starbuds.us/stores/buffalo-dispensary/,4.9,213,https://www.google.com/maps/place?q=place_id:ChIJJ73jBL9z04kRbYpfQA1RV4k
+Leaf Plug Dispensary,cannabis dispensaries,Buffalo,Amherst,"3341 Sheridan Dr, Buffalo, NY 14226",https://leafplug.com/,4.8,153,https://www.google.com/maps/place?q=place_id:ChIJOUT7-xxz04kRVE1S5Mme4aI
+Secret Garden 716,cannabis dispensaries,Buffalo,Buffalo,"1363 Delaware Ave, Buffalo, NY 14209",http://secretgarden716.com/,4.7,140,https://www.google.com/maps/place?q=place_id:ChIJ-efDCwAT04kRxcJUjfaW2rQ
+82-J Dispensary Buffalo,cannabis dispensaries,Buffalo,Buffalo,"1673 Hertel Ave, Buffalo, NY 14216",https://eightytwo-j.com/,4.9,136,https://www.google.com/maps/place?q=place_id:ChIJAW7W1_pt04kRRDV6jqGLQPE
+Canterra,cannabis dispensaries,Buffalo,Buffalo,"451 Elmwood Ave #105, Buffalo, NY 14222",http://canterra.co/,4.7,130,https://www.google.com/maps/place?q=place_id:ChIJtYZ_xiO6vacRG8-6RI31tWE
+Mammoth Cannabis,cannabis dispensaries,Buffalo,Buffalo,"212 Ohio St Suite 2, Buffalo, NY 14204",https://mammothcanna.com/,4.8,93,https://www.google.com/maps/place?q=place_id:ChIJExk6sz0T04kRvnChHKDj3Ek
+Buffalo Weed King Dispensary,cannabis dispensaries,Buffalo,Amherst,"2121 Niagara Falls Blvd, Buffalo, NY 14228",https://buffaloweedking.com/,4.9,56,https://www.google.com/maps/place?q=place_id:ChIJd4GKwqpz04kRrvNgTe-Z0rE
+Amped Dispensary,cannabis dispensaries,Buffalo,Amherst,"8520 Transit Rd, Buffalo, NY 14221",https://ampedbud.com/,4.7,25,https://www.google.com/maps/place?q=place_id:ChIJUdacPLV104kRos9dLMUox7k
+Mango Cannabis,cannabis dispensaries,Rochester,Henrietta,"3553 W Henrietta Rd, Rochester, NY 14623",https://mangocannabis.com/new-york/dispensary-rochester-ny/,5.0,4219,https://www.google.com/maps/place?q=place_id:ChIJfXB89h1L0YkRHx2HSdF0gb8
+RISE Dispensary Henrietta,cannabis dispensaries,Rochester,Henrietta,"556 Jefferson Rd, Rochester, NY 14623",https://risecannabis.com/dispensaries/new-york/henrietta/,4.8,1574,https://www.google.com/maps/place?q=place_id:ChIJHfvUuPu11okRze94PkcykcE
+Happy Goat Dispensary,cannabis dispensaries,Rochester,Rochester,"1330 Mt Hope Ave, Rochester, NY 14620",https://happygoatdispensary.com/,4.9,1148,https://www.google.com/maps/place?q=place_id:ChIJ_wB3nQm11okRqo6yQ4MFQxY
+Misfits Dispensary,cannabis dispensaries,Rochester,Henrietta,"420 Jefferson Rd Suite 2, Rochester, NY 14623",https://misfitsdispensary.com/,4.9,974,https://www.google.com/maps/place?q=place_id:ChIJj-6RtdVL0YkRqHzqVuTh0jA
+Good Life Collective,cannabis dispensaries,Rochester,Rochester,"155 Monroe Ave, Rochester, NY 14607",https://gotogoodlife.com/location/cannabis-dispensary-rochester-ny,4.7,573,https://www.google.com/maps/place?q=place_id:ChIJ-6MjXjC11okRI3zurNT5EF8
+Rochester's Finest Cannabis Dispensary,cannabis dispensaries,Rochester,Rochester,"74 Lake Ave, Rochester, NY 14608",https://rochestersfinestcannabis.com/,4.7,176,https://www.google.com/maps/place?q=place_id:ChIJheY3I_K11okRaSD299TH3ng
+Cannabis Corner,cannabis dispensaries,Rochester,Rochester,"2227 Clifford Ave, Rochester, NY 14609",https://cannabiscornerny.com/,5.0,138,https://www.google.com/maps/place?q=place_id:ChIJG5awWnLL1okR-MLU5E_6OI4
+The Shady Grove Dispensary,cannabis dispensaries,Rochester,Henrietta,"3047 W Henrietta Rd Ste 6, Rochester, NY 14623",http://theshadygrove.net/,4.9,86,https://www.google.com/maps/place?q=place_id:ChIJaQ25685L0YkRDUJ6GpZ5n3A
+Green Comfort Dispensary,cannabis dispensaries,Rochester,Rochester,"999 S Clinton Ave, Rochester, NY 14620",https://greencomfortdispensary.com/,4.9,85,https://www.google.com/maps/place?q=place_id:ChIJSbfgLqS11okRE1chADirgRQ
+Flynnstoned Cannabis Syracuse Armory Square,cannabis dispensaries,Syracuse,Syracuse,"219 Walton St, Syracuse, NY 13202",https://flynnstoned.com/,4.2,817,https://www.google.com/maps/place?q=place_id:ChIJX5asnhbz2YkRjvOXFWJSios
+VedaLeaf,cannabis dispensaries,Syracuse,Syracuse,"2921 Erie Blvd E Suite 3, Syracuse, NY 13224",https://vedaleaf.com/,4.8,504,https://www.google.com/maps/place?q=place_id:ChIJa-hiwjjz2YkRfHWz2OK_jBA
+Diamond Tree Dispensary,cannabis dispensaries,Syracuse,Syracuse,"2700 Erie Blvd E, Syracuse, NY 13224",https://diamondtreedispensary.com/,4.8,280,https://www.google.com/maps/place?q=place_id:ChIJI7st5ifz2YkRiEmParFr28k
+FlynnStoned Cannabis North Syracuse,cannabis dispensaries,Syracuse,North Syracuse,"3711 Brewerton Rd Ste 8-10, Syracuse, NY 13212",https://flynnstoned.com/,4.7,174,https://www.google.com/maps/place?q=place_id:ChIJn75eKDvt2YkR7a34Piuolio
+Dazed Cannabis Syracuse,cannabis dispensaries,Syracuse,Syracuse,"135 Marshall St, Syracuse, NY 13210",https://dazed.fun/,4.4,138,https://www.google.com/maps/place?q=place_id:ChIJ2frRNlHz2YkRLwbyBBPfE3s
+Joe's Buds Cannabis Dispensary,cannabis dispensaries,Syracuse,Syracuse,"4658 Onondaga Blvd, Syracuse, NY 13219",http://joesbudsny.com/,4.4,127,https://www.google.com/maps/place?q=place_id:ChIJCa00egDx2YkRhYG4JoXEf5s
+Loudpack Exotics,cannabis dispensaries,Syracuse,Syracuse,"6606 Kinne Rd, Syracuse, NY 13214",https://loudpackexotics.com/,4.3,110,https://www.google.com/maps/place?q=place_id:ChIJyaI4pxSN2YkRPtjp6G3oP2k
+Flynnstoned Cannabis State Fair Blvd,cannabis dispensaries,Syracuse,Syracuse,"683 State Fair Blvd, Syracuse, NY 13209",https://flynnstoned.com/,4.5,24,https://www.google.com/maps/place?q=place_id:ChIJ5XDVqYDx2YkRIAXk_8QA8iM
+Royale Flower Cannabis Dispensary,cannabis dispensaries,Capital Region,Albany,"332 Northern Blvd, Albany, NY 12204",https://royaleflower.com/,4.9,536,https://www.google.com/maps/place?q=place_id:ChIJVeM0BhEL3okRCqvWD5u3Fus
+Cloud 9 Dispensary,cannabis dispensaries,Capital Region,Schenectady,"1610 Eastern Pkwy, Schenectady, NY 12309",https://cloud9dispensaryny.com/,4.9,422,https://www.google.com/maps/place?q=place_id:ChIJsW9e3Hxt3okRo3sNYxfloRk
+Ripe Cannabis,cannabis dispensaries,Capital Region,Schenectady,"245 Broadway Suite 4, Schenectady, NY 12305",https://ripecannabisny.com/,5.0,350,https://www.google.com/maps/place?q=place_id:ChIJBfytIm9v3okRDoIp6Im3Rb8
+Silver Cannabis Company Albany,cannabis dispensaries,Capital Region,Albany,"10 Executive Park Dr, Albany, NY 12203",https://silver-therapeutics.com/,4.9,313,https://www.google.com/maps/place?q=place_id:ChIJR84Kg8p13okRMENKe-h7i9U
+Hold Up Roll Up Cannabis Dispensary,cannabis dispensaries,Capital Region,Albany,"196 Washington Ave, Albany, NY 12210",https://holduprollup.com/,4.7,309,https://www.google.com/maps/place?q=place_id:ChIJcdl0MrUL3okRV0Qa1jniohg
+Higher Tolerance Cannabis Dispensary,cannabis dispensaries,Capital Region,Albany,"121 S Pearl St, Albany, NY 12207",https://highertolerance.com/,4.8,140,https://www.google.com/maps/place?q=place_id:ChIJvSSRXGIL3okRxwKLUwVXGnE
+Robinson's Cannabis 518,cannabis dispensaries,Capital Region,Albany,"106 Everett Rd, Albany, NY 12205",http://robinsonscannabis518.com/,5.0,106,https://www.google.com/maps/place?q=place_id:ChIJEQQR5BAL3okRVqrFhdw9TOU
+Cannabicity Albany,cannabis dispensaries,Capital Region,Albany,"489 Delaware Ave, Albany, NY 12209",https://cannabicity.net/stores/albany-ny/,4.5,56,https://www.google.com/maps/place?q=place_id:ChIJiy_rRQAL3okRhpqmvtzDX78
+State of Mind Albany Dispensary,cannabis dispensaries,Capital Region,Albany,"351 Southern Blvd, Albany, NY 12209",https://itssom.com/,4.7,39,https://www.google.com/maps/place?q=place_id:ChIJJ8ej14gL3okRsQ32koWIkos
+The Stonewall Inn,LGBTQ+ bars & clubs,NYC,Manhattan,"53 Christopher St, New York, NY 10014",http://thestonewallinnnyc.com/,4.3,1738,https://www.google.com/maps/place?q=place_id:ChIJTQoVbZRZwokRx0ocj9EU2sA
+Marie's Crisis Café,LGBTQ+ bars & clubs,NYC,Manhattan,"59 Grove St, New York, NY 10014",,4.5,1325,https://www.google.com/maps/place?q=place_id%3AChIJIWNZgJNZwokRsOATqnluSIk
+The Eagle NYC,LGBTQ+ bars & clubs,NYC,Manhattan,"554 W 28th St, New York, NY 10001",https://eagle-ny.com/,4.3,879,https://www.google.com/maps/place?q=place_id:ChIJmaM5RbZZwokRwpJUp-ClLKw
+Julius',LGBTQ+ bars & clubs,NYC,Manhattan,"159 W 10th St, New York, NY 10014",,4.5,787,https://www.google.com/maps/place?q=place_id%3AChIJJ0KwSzBZwokRZBEwqbaFtjU
+Cubbyhole,LGBTQ+ bars & clubs,NYC,Manhattan,"281 W 12th St, New York, NY 10014",https://cubbyholebar.com/,4.3,683,https://www.google.com/maps/place?q=place_id:ChIJAc17d5VZwokRFRZJneeCMww
+Henrietta Hudson,LGBTQ+ bars & clubs,NYC,Manhattan,"438 Hudson St, New York, NY 10014",http://henriettahudson.com/,4.1,668,https://www.google.com/maps/place?q=place_id:ChIJhyhbK-1ZwokRmOnWy-LnDEc
+Industry Bar,LGBTQ+ bars & clubs,NYC,Manhattan,"355 W 52nd St, New York, NY 10019",http://industry-bar.com/,3.5,573,https://www.google.com/maps/place?q=place_id:ChIJs5moEldYwokRUeku57R4FfA
+Ginger's Bar,LGBTQ+ bars & clubs,NYC,Brooklyn,"363 5th Ave, Brooklyn, NY 11215",http://gingersbarbk.com/,4.5,542,https://www.google.com/maps/place?q=place_id:ChIJUTo_Cv5awokRBf8P9mpTTmM
+Boxers NYC,LGBTQ+ bars & clubs,NYC,Manhattan,"37 W 20th St, New York, NY 10011",https://boxersnyc.com/,3.9,501,https://www.google.com/maps/place?q=place_id:ChIJ33p4aaNZwokRaqz6qL-Z_Rc
+Pieces,LGBTQ+ bars & clubs,NYC,Manhattan,"8 Christopher St, New York, NY 10014",https://piecesbar.com/,3.8,426,https://www.google.com/maps/place?q=place_id:ChIJ_YhXopZZwokRAlsPWL2btI0
+Fugazi,LGBTQ+ bars & clubs,Buffalo,Buffalo,"503 Franklin St, Buffalo, NY 14202",,4.5,229,https://www.google.com/maps/place?q=place_id:ChIJt17P1VkS04kRLrUEgGWOcWY
+26 (Twenty Six),LGBTQ+ bars & clubs,Buffalo,Buffalo,"26 Allen St, Buffalo, NY 14202",https://facebook.com/Twentysixallen,4.4,167,https://www.google.com/maps/place?q=place_id:ChIJc64uWQsT04kRbQxdUGwdAeA
+Underground Niteclub,LGBTQ+ bars & clubs,Buffalo,Buffalo,"274 Delaware Ave Ste 2, Buffalo, NY 14202",,4.1,118,https://www.google.com/maps/place?q=place_id:ChIJk1RtQk4S04kR9w4ACZbokBE
+ROAR,LGBTQ+ bars & clubs,Rochester,Rochester,"621 Culver Rd, Rochester, NY 14609",http://roarroc.com/,4.7,560,https://www.google.com/maps/place?q=place_id:ChIJ35_If2i11okRuNpHucuHJUg
+Forum 73,LGBTQ+ bars & clubs,Rochester,Rochester,"670 University Ave, Rochester, NY 14607",http://forumroc.com/,4.5,196,https://www.google.com/maps/place?q=place_id:ChIJKbjQWJ-11okRTucbQm5z7EI
+Flora,LGBTQ+ bars & clubs,Rochester,Rochester,"190 Monroe Ave, Rochester, NY 14607",https://florarochester.com/,4.9,63,https://www.google.com/maps/place?q=place_id:ChIJv47NVAC11okRzM9jEIL4S2M
+Wolf's Den,LGBTQ+ bars & clubs,Syracuse,Syracuse,"617 Wolf St, Syracuse, NY 13208",,4.6,244,https://exa.ai/library/places?ids=yzg2n4775yv%2C0l0pm8ph0v6%2Csjgypl1l33n%2Chr35b7nj8fw%2C3p9g8b5r6bs%2Ckz5bstl1hjk%2Ctkn8ft1yl16%2Cchxnvbdf1q8%2Cypyjhm27vp3%2C77jmr3qdw7m
+Trexx,LGBTQ+ bars & clubs,Syracuse,Syracuse,"323 N Clinton St, Syracuse, NY 13202",,3.3,199,https://www.google.com/maps/place?q=place_id:ChIJnRi-jbfz2YkRBpeSSVhhMxE
+Waterworks Pub,LGBTQ+ bars & clubs,Capital Region,Albany,"76 Central Ave, Albany, NY 12206",http://waterworkspub.com/,4.0,649,https://www.google.com/maps/place?q=place_id:ChIJdZLZ2jYK3okRjL8fYAVroKU
+ROCKS,LGBTQ+ bars & clubs,Capital Region,Albany,"77 Central Ave, Albany, NY 12206",http://rocks77.com/,4.1,107,https://www.google.com/maps/place?q=place_id:ChIJxcbNzTYK3okR2-Te16_x_cs
+OH Bar,LGBTQ+ bars & clubs,Capital Region,Albany,"304 Lark St, Albany, NY 12210",http://ohonlark.com/,3.7,85,https://www.google.com/maps/place?q=place_id:ChIJ73cmPDkK3okR4R62r4FCUfI
+Cozy Hookah Cafe,hookah & cigar lounges,NYC,Manhattan,"43 E 1st St, New York, NY 10003",https://cozycafenyc.org/,4.9,3120,https://www.google.com/maps/place?q=place_id:ChIJU6NEYYRZwokRGgZp_5pjNP0
+Casa de Montecristo Cigar Lounge,hookah & cigar lounges,NYC,Manhattan,"1016 2nd Ave, New York, NY 10022",https://casademontecristo.com/manhattan-2nd-ave/,4.6,1066,https://www.google.com/maps/place?q=place_id:ChIJ880V7uNYwokRNzNL3p6cS10
+Horus Too,hookah & cigar lounges,NYC,Manhattan,"416 W 46th St, New York, NY 10036",http://horustoony.com/,3.8,871,https://www.google.com/maps/place?q=place_id:ChIJF-LDKlJYwokR5tWyjxUN3qA
+SoHo Cigar Bar,hookah & cigar lounges,NYC,Manhattan,"32 Watts St, New York, NY 10013",http://sohocigarbar.com/,4.6,867,https://www.google.com/maps/place?q=place_id:ChIJSZFQnYxZwokRL091LJSEBgA
+Club Macanudo,hookah & cigar lounges,NYC,Manhattan,"26 E 63rd St, New York, NY 10065",http://clubmacanudo.com/,4.5,754,https://www.google.com/maps/place?q=place_id:ChIJey0cTO5YwokRIWhN3xZgqc8
+Sahara East,hookah & cigar lounges,NYC,Manhattan,"184 1st Ave, New York, NY 10009",http://instagram.com/saharaeastnyc,4.5,738,https://www.google.com/maps/place?q=place_id:ChIJn1VL7J1ZwokRYSF8iqTh8Go
+Red Oak,hookah & cigar lounges,NYC,Brooklyn,"8305 3rd Ave, Brooklyn, NY 11209",,4.3,471,https://www.google.com/maps/place?q=place_id%3AChIJiUhPh19FwokRKf055obf_x0
+Harlem Cigar Room,hookah & cigar lounges,NYC,Manhattan,"3456 Broadway, New York, NY 10031",,4.6,375,https://www.google.com/maps/place?q=place_id:ChIJyWGiFGT2wokRhumGHCxDLqM
+Luxor Lounge,hookah & cigar lounges,NYC,Manhattan,"118 MacDougal St #A, New York, NY 10012",https://antaresnyc.com/,3.6,329,https://www.google.com/maps/place?q=place_id:ChIJy3CQiJFZwokRL-PAnK_qVYY
+Blew Smoke,hookah & cigar lounges,NYC,Brooklyn,"593 Washington Ave, Brooklyn, NY 11238",http://brooklynblewsmoke.com/,4.5,326,https://www.google.com/maps/place?q=place_id:ChIJqQsClqNbwokRbwv6WyjpkAg
+Tinder Box Buffalo,hookah & cigar lounges,Buffalo,Williamsville,"4401 Transit Rd Ste 375, Buffalo, NY 14221",http://tinderboxbuffalo.com/,4.7,158,https://www.google.com/maps/place?q=place_id:ChIJGTNRY9J104kRtCG_zIbOSWs
+Buffalo Cigars (Main St),hookah & cigar lounges,Buffalo,Buffalo,"500 Main St, Buffalo, NY 14202",http://buffalocigars.com/,4.8,151,https://www.google.com/maps/place?q=place_id:ChIJ3y7_Kw4T04kRuyI3jGbdCc0
+Nickel City Cigars,hookah & cigar lounges,Buffalo,Buffalo,"284 Franklin St, Buffalo, NY 14202",https://nickelcitycigars.com/,4.9,135,https://www.google.com/maps/place?q=place_id:ChIJE2-IMKMT04kRPWnMAG8k_B4
+Premier Cigars,hookah & cigar lounges,Buffalo,Buffalo,"1327 Jefferson Ave, Buffalo, NY 14208",,4.7,51,https://www.google.com/maps/place?q=place_id:ChIJoXruxysT04kR4VjO6gXTpcM
+Buffalo Cigar Club & Lounge (Transit Rd),hookah & cigar lounges,Buffalo,Williamsville,"7032 Transit Rd 2nd floor, Buffalo, NY 14221",http://buffalocigar.club/,4.7,37,https://www.google.com/maps/place?q=place_id:ChIJK5f0MQF104kRqSdOaFkO6Rg
+Sahara Hookah Lounge,hookah & cigar lounges,Buffalo,Buffalo,"1177 Hertel Ave, Buffalo, NY 14216",,4.6,30,https://www.google.com/maps/place?q=place_id:ChIJicH5dABt04kRmZ0UTn6rR6o
+Buffalo Cigar Club & Lounge (Orchard Park),hookah & cigar lounges,Buffalo,Orchard Park,"2911 Southwestern Blvd, Orchard Park, NY 14127",http://buffalocigar.club/,4.8,29,https://www.google.com/maps/place?q=place_id:ChIJOTyczNsJ04kR0APi8KNz4nM
+AOG Cigar Lounge,hookah & cigar lounges,Buffalo,Buffalo,"3495 Delaware Ave, Buffalo, NY 14223",http://aogcigars.com/,4.6,28,https://www.google.com/maps/place?q=place_id:ChIJHbNSZQBt04kR7UN9e7T7jTs
+Nick's Cigars,hookah & cigar lounges,Rochester,Greece,"1600 W Ridge Rd, Rochester, NY 14615",https://nickscigar.com/,4.8,212,https://www.google.com/maps/place?q=place_id:ChIJiViiO4-y1okRooYMICtk1Zo
+Havana Moe's Cigars,hookah & cigar lounges,Rochester,Rochester,"125 East Ave, Rochester, NY 14604",,4.5,196,https://www.google.com/maps/search?api=1&query=Havana+Moe%27s+Cigars+125+East+Ave+Rochester+NY+14604
+Habibi Cafe & Restaurant,hookah & cigar lounges,Rochester,Rochester,"330 East Ave, Rochester, NY 14604",http://habibi.cafe/,4.1,70,https://www.google.com/maps/place?q=place_id:ChIJjeFg7qC11okRsii7mnkiBPo
+UN Cafe and Hookah Lounge,hookah & cigar lounges,Rochester,Rochester,"1009 S Clinton Ave, Rochester, NY 14620",,4.1,58,https://www.google.com/maps/place?q=place_id:ChIJ760bSRe11okRiPqlaiOSVbQ
+Aladdin Hookah Lounge,hookah & cigar lounges,Rochester,Rochester,"376 Jefferson Rd, Rochester, NY 14623",,4.8,53,https://www.google.com/maps/place?q=place_id:ChIJadkb0lxL0YkRm8codbOOPMc
+TisMart Cigar Shop and Lounge,hookah & cigar lounges,Syracuse,North Syracuse,"628 S Main St, North Syracuse, NY 13212",https://tismartcigarshop.com/,4.9,142,https://www.google.com/maps/place?q=place_id:ChIJ_fDZJ2Hq2YkRmllQ4ZNwKSE
+SX Hookah Lounge,hookah & cigar lounges,Syracuse,Syracuse,"1441 Milton Ave, Syracuse, NY 13209",https://sxhookah.com/,3.9,42,https://www.google.com/maps/place?q=place_id:ChIJUYxESmTx2YkRlPku1kVHMLQ
+Saba Cafe,hookah & cigar lounges,Capital Region,Albany,"348 Central Ave Fl 2, Albany, NY 12206",,4.9,161,https://www.google.com/maps/place?q=place_id:ChIJVeax-qML3okRFvQN-dWsa0Q
+Da Joint Hookah Lounge,hookah & cigar lounges,Capital Region,Albany,"90 Central Ave, Albany, NY 12206",https://dajointhookahlounge.com/,4.2,156,https://www.google.com/maps/place?q=place_id:ChIJr6o6wzYK3okR_mVxOQEnRSM
+James & Sons Tobacconists,hookah & cigar lounges,Capital Region,Saratoga Springs,"360 Broadway, Saratoga Springs, NY 12866",http://jamesandsonstobacco.com/,4.7,146,https://www.google.com/maps/place?q=place_id:ChIJu2TI5tA53okR8uk49g4Texo
+Lit Hookah Lounge,hookah & cigar lounges,Capital Region,Albany,"1892 Central Ave, Albany, NY 12205",http://lit-hookah-lounge.com/,5.0,139,https://www.google.com/maps/place?q=place_id:ChIJGaqrI5gN3okR3qqAFCfF-w4
+That's A Great Cigar Shoppe,hookah & cigar lounges,Capital Region,Schenectady,"180 Erie Blvd, Schenectady, NY 12305",,4.6,95,https://www.google.com/maps/place?q=place_id:ChIJPVlyqgVu3okRiLvmmW8dMFs
+Saratoga Hookah Lounge and Smoke Shop,hookah & cigar lounges,Capital Region,Saratoga Springs,"42 Caroline St, Saratoga Springs, NY 12866",,4.4,87,https://www.google.com/maps/place?q=place_id:ChIJt5Ud_tk53okRtyIrHPDsTys
+Katz's Delicatessen,late-night food (open past 2 AM),NYC,Manhattan,,,4.5,56499,https://www.google.com/maps/place?q=place_id:ChIJCar0f49ZwokR6ozLV-dHNTE
+Joe's Pizza (Carmine St),late-night food (open past 2 AM),NYC,Manhattan,"7 Carmine St, New York, NY 10014",http://joespizzanyc.com/,4.4,10758,http://google.com/maps/place?q=place_id%3AChIJ8Q2WSpJZwokRQz-bYYgEskM
+Joe's Pizza (Fulton St),late-night food (open past 2 AM),NYC,Manhattan,"124 Fulton St, New York, NY 10038",,4.5,7339,"https://www.google.com/maps/place/Joe%E2%80%99s+Pizza/@40.7100375,-74.0086465,18.5z/data=!4m6!3m5!1s0x89c25b15685ad3a9:0x8f6425b4629f362d!8m2!3d40.7100842!4d-74.007677!16s%2Fg%2F11fj9g3q0r"
+The Halal Guys (E 14th St),late-night food (open past 2 AM),NYC,Manhattan,"307 E 14th St, New York, NY 10003",https://thehalalguys.com/locations/307-e-14-street-new-york/,4.2,3876,https://www.google.com/maps/place?q=place_id:ChIJdUKPCPlYwokROSwns3X63jI
+Buccaneer Diner,late-night food (open past 2 AM),NYC,Queens,"93-01 Astoria Blvd, East Elmhurst, NY 11369",,4.3,3542,https://www.google.com/maps/search/buccaneer+diner+9301+astoria+blvd+queens+ny
+McHale's Bar & Grill,late-night food (open past 2 AM),NYC,Manhattan,"251 W 51st St, New York, NY 10019",,4.3,1542,https://www.google.com/maps/search/Gershwin+Theatre+New+York+-+restauranger
+Jim's SteakOut (Main St),late-night food (open past 2 AM),Buffalo,Buffalo,"3094 Main St, Buffalo, NY 14214",http://jimssteakout.com/,3.9,1092,https://www.google.com/maps/place?q=place_id:ChIJnbpl56Ry04kRJAntr_B3J50
+Jim's SteakOut (Delaware Ave),late-night food (open past 2 AM),Buffalo,Buffalo,"2611 Delaware Ave, Buffalo, NY 14216",http://jimssteakout.com/,4.0,953,https://www.google.com/maps/place?q=place_id:ChIJl-_zmDtt04kRRIj9l_i74gU
+Jim's SteakOut (Elmwood Ave),late-night food (open past 2 AM),Buffalo,Buffalo,"938 Elmwood Ave, Buffalo, NY 14222",http://jimssteakout.com/,3.8,820,https://www.google.com/maps/place?q=place_id:ChIJf82Y8N0S04kRy6DJBKZjwRc
+Jim's SteakOut (Chippewa St),late-night food (open past 2 AM),Buffalo,Buffalo,"92 W Chippewa St, Buffalo, NY 14202",http://jimssteakout.com/,4.0,651,https://www.google.com/maps/place?q=place_id:ChIJi8YW804S04kRuk24eUJTLvo
+Sonny Red's,late-night food (open past 2 AM),Buffalo,Buffalo,"1841 Abbott Rd #3230, Buffalo, NY 14218",https://sonnyreds716.com/,4.5,620,https://www.google.com/maps/place?q=place_id:ChIJgR51N6wP04kRe41PtP7FqVM
+Mark's Texas Hots,late-night food (open past 2 AM),Rochester,Rochester,"487 Monroe Ave, Rochester, NY 14607",https://facebook.com/markstxhots/,4.0,1609,https://www.google.com/maps/place?q=place_id:ChIJVwfMGg-11okRIrTFIFNA4nA
+Berlin's Halal Doner & Kebab,late-night food (open past 2 AM),Rochester,Henrietta,"4011 W Henrietta Rd, Rochester, NY 14623",,4.8,1115,https://www.google.com/maps/place?q=place_id:ChIJXZliF4BL0YkRtPtkfQ1K1lE
+D.P. Dough Rochester,late-night food (open past 2 AM),Rochester,Henrietta,"400 Jefferson Rd #3, Rochester, NY 14623",https://dpdough.com/index.php/locations/rochester-new-york/,4.0,348,https://www.google.com/maps/place?q=place_id:ChIJDb7nCnBL0YkR8E3feRr6GrM
+Insomnia Cookies (Marshall St),late-night food (open past 2 AM),Syracuse,Syracuse,"137 Marshall St, Syracuse, NY 13210",https://insomniacookies.com/,3.9,365,https://www.google.com/maps/place?q=place_id:ChIJ8bTGwKHz2YkRCT0yripOHEI
+Cuse Gourmet Deli,late-night food (open past 2 AM),Syracuse,Syracuse,"123 Marshall St, Syracuse, NY 13210",http://cusedeli.com/,4.7,114,https://www.google.com/maps/place?q=place_id:ChIJc8LCjMPz2YkR0uIXDdKwGkY
+Kalash Kitchen,late-night food (open past 2 AM),Syracuse,Syracuse,"121 Marshall St, Syracuse, NY 13210",https://kalashkitchen.com/,4.9,60,https://www.google.com/maps/place?q=place_id:ChIJk2ZMHnPz2YkRS4JEZXaeFZA
+Denny's (Nott Terrace),late-night food (open past 2 AM),Capital Region,Schenectady,"60 Nott Terrace, Schenectady, NY 12308",,3.6,1990,https://www.google.com/maps/search/Denny's%2060%20Nott%20Ter%20%2C%2060%20Nott%20Terrace%2C%20Schenectady%2C%20NY%2012305%2C%20USA?hl=en
+Madison's Pizza,late-night food (open past 2 AM),Capital Region,Albany,"846 Madison Ave, Albany, NY 12208",http://madisonspizza.com/,4.5,1467,https://www.google.com/maps/place?q=place_id:ChIJH4ZBzk8K3okRgyPffZucnRk
+Soho Pizza,late-night food (open past 2 AM),Capital Region,Albany,"269 Lark St, Albany, NY 12210",https://sohopizza.com/,4.4,962,https://www.google.com/maps/place?q=place_id:ChIJHyCzrjIL3okR0vnZAYNiD9k
+LoLo's Pizza,late-night food (open past 2 AM),Capital Region,Albany,"422 Madison Ave, Albany, NY 12210",https://pizzaronialbany.us/,4.5,50,https://www.google.com/maps/place?q=place_id:ChIJ5_lvg0IL3okR532nGLEx92w
+Golden Fried Chicken & Pizza,late-night food (open past 2 AM),Capital Region,Albany,"139 Henry Johnson Blvd #A, Albany, NY 12210",,4.2,43,https://www.google.com/maps/place?q=place_id:ChIJ1_mqaTIK3okRU9fhmpXlCrM
+Body & Pole,pole fitness & burlesque studios,NYC,Manhattan,"115 W 27th St Store Front, New York, NY 10001",http://bodyandpole.com/,4.3,442,https://www.google.com/maps/place?q=place_id:ChIJDQ-cZqhZwokRdT24KYlT4_w
+Sweet N Sultry Studio,pole fitness & burlesque studios,NYC,Brooklyn,"840 Flatbush Ave 3rd Fl, Brooklyn, NY 11226",http://sweetnsultrystudio.com/,4.8,233,https://www.google.com/maps/place?q=place_id:ChIJES9Iu6VbwokR-6p1pTnHWu8
+Full Circle Brooklyn,pole fitness & burlesque studios,NYC,Brooklyn,"318 Gates Ave Unit C3, Brooklyn, NY 11216",http://fullcirclebrooklyn.com/,4.8,179,https://www.google.com/maps/place?q=place_id:ChIJv26WyZ9bwokR5pjqWD4TEO4
+Foxy Fitness and Pole Training Studios,pole fitness & burlesque studios,NYC,Manhattan,"355 7th Ave, New York, NY 10001",http://foxyfitnessandpole.com/,4.4,80,https://www.google.com/maps/place?q=place_id:ChIJQZvGpK9ZwokR-bHOfx5zjzQ
+IncrediPole,pole fitness & burlesque studios,NYC,Brooklyn,"43D 9th St, Brooklyn, NY 11215",http://incredipole.com/,4.6,76,https://www.google.com/maps/place?q=place_id:ChIJEfi-UMZbwokRuHu1xSduOss
+Pole to Pole Fitness East Harlem,pole fitness & burlesque studios,NYC,Manhattan,"419 E 116th St, New York, NY 10029",http://p2polefitness.com/,4.7,34,https://www.google.com/maps/place?q=place_id:ChIJN_rRI8v1wokRxJ_q74lQXXc
+Brooklyn's Finest Pole Dancing Studio,pole fitness & burlesque studios,NYC,Brooklyn,"1492 Carroll St, Brooklyn, NY 11213",http://brooklynpoledancing.com/,4.3,28,https://www.google.com/maps/place?q=place_id:ChIJA2S7Xn5bwokRzyPzzfW6Ptk
+Pole Superwoman,pole fitness & burlesque studios,NYC,Manhattan,"265 W 37th St Fl 12, New York, NY 10001",https://wellnessliving.com/schedule/superwomanpole_llc,5.0,25,https://www.google.com/maps/place?q=place_id:ChIJXak3w-xZwokRf48COIkrvsA
+NY School of Burlesque,pole fitness & burlesque studios,NYC,Manhattan,"440 Lafayette St, New York, NY 10003",http://schoolofburlesque.com/,4.8,5,https://www.google.com/maps/place?q=place_id:ChIJAQDQVppZwokRyrATevSMmqE
+"Pole, Barre and Fitness Studio",pole fitness & burlesque studios,Buffalo,Buffalo,"1444 Hertel Ave, Buffalo, NY 14216",https://polebarrefitness.com/,4.9,18,https://www.google.com/maps/place?q=place_id:ChIJA-kRNU9t04kRDrJBT9ZdvZw
+Flex Pole Studio,pole fitness & burlesque studios,Buffalo,Buffalo,"1500 Clinton St Suite 144, Buffalo, NY 14206",https://flexpoledancestudio.com/,5.0,3,https://www.google.com/maps/place?q=place_id:ChIJnV6VNe4N04kRNNtbzOnqZGo
+ROC Pole & Fitness,pole fitness & burlesque studios,Rochester,Gates,"485 Spencerport Rd, Rochester, NY 14606",https://rocpolefitness.com/,5.0,322,https://www.google.com/maps/place?q=place_id:ChIJCc-GcBiz1okR_w_0JuTijek
+Vicious Vixens Studios,pole fitness & burlesque studios,Rochester,Rochester,"658 Monroe Ave, Rochester, NY 14607",https://viciousvixensstudios.as.me/,4.6,9,https://www.google.com/maps/place?q=place_id:ChIJNy_Gncq11okR6cG10FFhsfA
+Studio 360 Pole & Dance,pole fitness & burlesque studios,Syracuse,Syracuse,"1970 W Fayette St, Syracuse, NY 13204",https://studio360syr.com/,5.0,6,https://www.google.com/maps/place?q=place_id:ChIJl5uaRcHx2YkRruaQGzpC6CU
+Dance Hub LLC,pole fitness & burlesque studios,Capital Region,Troy,"403 Fulton St, Troy, NY 12180",https://dancehubtroy.com/,4.5,13,https://www.google.com/maps/place?q=place_id:ChIJg51uFEUP3okRQfZLPXTm4IE
+bodē nyc Flatiron,yoga studios,NYC,Manhattan,"182 5th Ave, New York, NY 10010",http://bodenyc.com/,4.3,241,https://www.google.com/maps/place?q=place_id:ChIJASP7CaRZwokRRZYWATL8lkg
+bodē nyc Upper East Side,yoga studios,NYC,Manhattan,"173 E 83rd St, New York, NY 10028",http://bodenyc.com/,4.2,239,https://www.google.com/maps/place?q=place_id:ChIJF9aJN7xYwokRMmZ5MMGa6Rg
+Jivamukti Yoga New York,yoga studios,NYC,Brooklyn,"267 Douglass St 4th Floor, Brooklyn, NY 11217",https://jivamuktiyoganyc.com/,5.0,108,https://www.google.com/maps/place?q=place_id:ChIJ7fHZCDxZwokRnTDansGPWZo
+ID Hot Yoga Harlem,yoga studios,NYC,Manhattan,"518 W 145th St, New York, NY 10031",,4.9,105,"https://www.google.com/maps/search/518%20W%20145th%20St%20New%20York%2C%20NY%2010031/40.8254233,-73.94898999999998"
+SKY TING YOGA NoHo,yoga studios,NYC,Manhattan,"324 Lafayette St 4th floor, New York, NY 10012",http://skyting.com/,4.8,97,https://www.google.com/maps/place?q=place_id:ChIJnc6m4ydawokRxARNgcIR5Z0
+Yogamaya,yoga studios,NYC,Manhattan,"151 W 19th St 3rd floor, New York, NY 10011",,4.7,85,https://www.google.com/maps/search?api=1&query=Yogamaya+151+West+19th+Street+New+York
+CorePower Yoga - Bryant Park,yoga studios,NYC,Manhattan,"24 W 40th St Mezzanine Level, New York, NY 10018",https://corepoweryoga.com/yoga-studios/ny/new-york-city/bryant-park,4.1,56,https://www.google.com/maps/search/CorePower+Yoga
+Y7 Studio East Village,yoga studios,NYC,Manhattan,"250 E Houston St #2, New York, NY 10002",,3.7,55,https://www.google.com/maps/search?api=1&query=Y7+Studio+East+Village+250+E+Houston+St
+Spirit Lab Studio,yoga studios,NYC,Manhattan,"54 W 39th St, New York, NY 10018",,5.0,41,https://www.google.com/maps/search/54%20West%2039th%20Street%2C%20New%20York%2C%20New%20York%2C%2010018%2C%20USA
+Brooklyn Yoga Project,yoga studios,NYC,Brooklyn,"185 Sackett St, Brooklyn, NY 11231",http://brooklynyogaproject.com/,4.8,32,https://www.google.com/maps/place?q=place_id:ChIJ4e5g81tawokRclY0WAWoges
+Reach Power Yoga,yoga studios,Buffalo,Buffalo,"1510 Hertel Ave, Buffalo, NY 14216",https://reachpoweryoga.com/,4.9,106,https://www.google.com/maps/place?q=place_id:ChIJi86ySPJt04kRVgWb3xOeon4
+One of A Kind Yoga,yoga studios,Buffalo,Tonawanda,"1579 Sheridan Dr, Buffalo, NY 14217",https://oneofakindyoga.com/,5.0,44,https://www.google.com/maps/place?q=place_id:ChIJd0xSbhkT04kR9nOABvk3M4Q
+Power Yoga Buffalo (Main St),yoga studios,Buffalo,Amherst,"4575 Main St #2, Buffalo, NY 14226",http://poweryogabuffalo.com/,4.9,43,https://www.google.com/maps/place?q=place_id:ChIJmeH2bAVz04kRxqTALRfRCjU
+Shakti Yoga,yoga studios,Buffalo,Buffalo,"133 Grant St, Buffalo, NY 14213",http://shaktibuffalo.com/,5.0,40,https://www.google.com/maps/place?q=place_id:ChIJT6cvlRsT04kRrkdNPALOGkU
+Yoga Parkside Foundation,yoga studios,Buffalo,Buffalo,"2 Wallace Ave, Buffalo, NY 14214",http://yogaparkside.org/,4.9,39,https://www.google.com/maps/place?q=place_id:ChIJxUK6iFFt04kROLYbx0HItTA
+Himalayan Institute Buffalo,yoga studios,Buffalo,Buffalo,"841 Delaware Ave, Buffalo, NY 14209",http://hibuffalo.org/,4.9,35,https://www.google.com/maps/place?q=place_id:ChIJw5lHSfcS04kRvXJzeHyqWw4
+Power Yoga Buffalo (Elmwood),yoga studios,Buffalo,Buffalo,"758 Elmwood Ave, Buffalo, NY 14222",http://poweryogabuffalo.com/,4.8,33,https://www.google.com/maps/place?q=place_id:ChIJ8Vw4qeYS04kRTtBTjaR-yrY
+Evolation Yoga,yoga studios,Buffalo,Buffalo,"476 Rhode Island St, Buffalo, NY 14213",http://evolationyogabuffalo.com/,4.6,33,https://www.google.com/maps/place?q=place_id:ChIJ0ZUeUecS04kRyMY1BrBLJaU
+Heart Fire Yoga,yoga studios,Buffalo,Buffalo,"442 Connecticut St, Buffalo, NY 14213",http://heartfire-yoga.com/,5.0,27,https://www.google.com/maps/place?q=place_id:ChIJaYurd_MT04kRr1zaa4y4_tk
+Kali Yoga Buffalo,yoga studios,Buffalo,Buffalo,"2625 Delaware Ave, Buffalo, NY 14216",http://kaliyogabuffalo.com/,5.0,16,https://www.google.com/maps/place?q=place_id:ChIJX6DHGcNt04kRd_eG0bpiLis
+Tru Yoga,yoga studios,Rochester,Rochester,"683 South Ave, Rochester, NY 14620",http://truyogaroc.com/,4.8,79,https://www.google.com/maps/place?q=place_id:ChIJI8-sFOK01okROIhrKPmwqNA
+Oxygen Yoga & Fitness - Brighton,yoga studios,Rochester,Brighton,"1855 Monroe Ave, Rochester, NY 14618",https://oxygenyogaandfitness.com/brighton,5.0,60,https://www.google.com/maps/place?q=place_id:ChIJZ1JjgTW11okRp36MUqB78wI
+Hot Yoga Rochester,yoga studios,Rochester,Webster,"680 Ridge Rd, Webster, NY 14580",http://hotyogarochester.com/,5.0,48,https://www.google.com/maps/place?q=place_id:ChIJ4ZnQm8PJ1okRQSEoJzn8RfE
+B. Power Yoga - Greece,yoga studios,Rochester,Greece,"1110 Long Pond Rd, Rochester, NY 14626",http://bpoweryoga.com/,4.7,27,https://www.google.com/maps/place?q=place_id:ChIJKf87yCSx1okRxqncqvzp0OI
+Open Sky Yoga Center,yoga studios,Rochester,Rochester,"5 Arnold Park, Rochester, NY 14607",http://openskyyoga.com/,4.6,13,https://www.google.com/maps/place?q=place_id:ChIJEZ1v8KK11okRnMjbNPEmWqQ
+B. Power Yoga - East Ave,yoga studios,Rochester,Rochester,"930 East Ave, Rochester, NY 14607",https://bpoweryoga.com/,4.7,10,https://www.google.com/maps/place?q=place_id:ChIJd2niBe-11okRZSfhe8SMQvs
+Puppy Yoga Syracuse,yoga studios,Syracuse,Syracuse,"201 E Jefferson St, Syracuse, NY 13202",https://puppies-yoga.com/products/syracuse,5.0,202,https://www.google.com/maps/place?q=place_id:ChIJ_aaUYo7z2YkR7vMfuIOzldg
+Syracuse Yoga,yoga studios,Syracuse,DeWitt,"6181 Thompson Rd Ste 803, Syracuse, NY 13206",http://cuseyoga.com/,5.0,90,https://www.google.com/maps/place?q=place_id:ChIJs1fN0cvy2YkRxhC50Pk4WfY
+Sky Yoga Studios - Syracuse,yoga studios,Syracuse,Syracuse,"225 Wilkinson St Suite 102, Syracuse, NY 13204",https://skyyogastudios.com/,4.8,28,https://www.google.com/maps/place?q=place_id:ChIJYVGBI93z2YkRWdknAsBugx4
+Cassie Schinto Holistic Wellness,yoga studios,Syracuse,Syracuse,"500 W Onondaga St, Syracuse, NY 13202",http://cassieschinto.com/,4.9,18,https://www.google.com/maps/place?q=place_id:ChIJwxGUEPLz2YkROo7s9uRYLQI
+Hot Yoga Syracuse Liverpool,yoga studios,Syracuse,Liverpool,"101 1st St, Liverpool, NY 13088",https://hotyogasyracuse.com/,5.0,17,https://www.google.com/maps/place?q=place_id:ChIJR7ArVh_x2YkRNeRYsY9v4vQ
+Infinite Light Center for Yoga and Wellness,yoga studios,Syracuse,DeWitt,"3800 E Genesee St, Syracuse, NY 13214",http://infinitelightcenter.com/,5.0,8,https://www.google.com/maps/place?q=place_id:ChIJwcCoQziL2YkRCXLWOklg6N4
+Morningside Yoga,yoga studios,Syracuse,Syracuse,"1134 Westcott St, Syracuse, NY 13210",,5.0,2,https://www.google.com/maps/place?q=place_id:ChIJySQvuG_z2YkRiSxKUwyHQlw
+The Hot Yoga Spot (Albany),yoga studios,Capital Region,Albany,"1475 Western Ave, Albany, NY 12203",https://thehotyogaspot.com/,4.8,230,https://www.google.com/maps/place?q=place_id:ChIJUXnHSywL3okROg7l5TbRwXk
+Heartspace Community Yoga & Wellness,yoga studios,Capital Region,Albany,"747 Madison Ave Lower Level, Albany, NY 12208",https://heartspacealbany.com/,5.0,132,https://www.google.com/maps/place?q=place_id:ChIJR__JQ08K3okRnjixxTvy6Bs
+Saratoga HYS (The Hot Yoga Spot),yoga studios,Capital Region,Saratoga Springs,"75 Woodlawn Ave, Saratoga Springs, NY 12866",http://thehotyogaspot.com/,4.9,99,https://www.google.com/maps/place?q=place_id:ChIJdfPpqtc53okRE_nRSb-TpZs
+Yoga Mandali,yoga studios,Capital Region,Saratoga Springs,"454 Broadway, Saratoga Springs, NY 12866",http://yogamandali.com/,5.0,37,https://www.google.com/maps/place?q=place_id:ChIJjzNhP9c53okRLsBAbBDoo-k
+Studio 4,yoga studios,Capital Region,Schenectady,"151 Lafayette St, Schenectady, NY 12305",http://studio4hotyoga.com/,4.8,33,https://www.google.com/maps/place?q=place_id:ChIJKWuJpQdu3okRmsnslnIMtQE
+Inner Bliss Yoga & Wellness,yoga studios,Capital Region,Schenectady,"1 N Church St, Schenectady, NY 12305",http://innerblissny.com/,4.9,24,https://www.google.com/maps/place?q=place_id:ChIJv-6HxgRu3okR0SrWpem-8Go
+Saratoga Sweat,yoga studios,Capital Region,Saratoga Springs,"426 Maple Ave Ste 4, Saratoga Springs, NY 12866",https://saratogasweat.com/,5.0,18,https://www.google.com/maps/place?q=place_id:ChIJqycWXnc33okRNMWs5AkXfE8
+Namaste Yoga,yoga studios,Capital Region,Saratoga Springs,"184 Beekman St, Saratoga Springs, NY 12866",http://namasteyogasaratoga.com/,5.0,4,https://www.google.com/maps/place?q=place_id:ChIJiQogWNE53okRZHXrZb_z0ho
+Yoga Loft,yoga studios,Capital Region,Albany,"540 Delaware Ave, Albany, NY 12209",http://theyogaloft.net/,5.0,3,https://www.google.com/maps/place?q=place_id:ChIJI7lpensK3okRs5AlYPXc6Vc
+Paint 'N Pour (Lower East Side),paint-and-sip venues,NYC,Manhattan,"53 Delancey St, New York, NY 10002",http://paintnpournyc.com/,4.9,6188,https://www.google.com/maps/place?q=place_id%3AChIJDe9Pg5FZwokR2UmfIwzvAys
+Paint 'N Pour (Hell's Kitchen),paint-and-sip venues,NYC,Manhattan,"824 10th Ave, New York, NY 10019",https://paintnpournyc.com/,5.0,1693,https://www.google.com/maps/place?q=place_id:ChIJBYxHBkFZwokRTcwdRqPNoHM
+Muse Paintbar - Tribeca,paint-and-sip venues,NYC,Manhattan,"329 Greenwich St, New York, NY 10013",https://musepaintbar.com/,4.7,452,https://www.google.com/maps/place?q=place_id:ChIJf6YdRR5awokRsb84CtJHw6w
+Paint & Sip Studio New York,paint-and-sip venues,NYC,Manhattan,"246 W 80th St, New York, NY 10024",http://paintandsipstudiony.com/,4.7,271,https://www.google.com/maps/place?q=place_id:ChIJ3RZiK4ZYwokRkfy-k5MV57w
+Painting Lounge - Williamsburg,paint-and-sip venues,NYC,Brooklyn,"309 Roebling St, Brooklyn, NY 11211",http://paintinglounge.com/,4.9,55,https://www.google.com/maps/place?q=place_id:ChIJ17dm_VhZwokRFZRPA28BrG4
+Booze N' Brush Sip and Paint Parties NYC,paint-and-sip venues,NYC,Manhattan,"621 W 46th St, New York, NY 10036",https://boozenbrush.com/,5.0,4,https://www.google.com/maps/place?q=place_id:ChIJByOfTxlZwokRXVD9k568DHc
+Painting with a Twist (West Seneca),paint-and-sip venues,Buffalo,West Seneca,"1054 Union Rd, West Seneca, NY 14224",https://paintingwithatwist.com/studio/buffalo-west-seneca/,4.9,329,https://www.google.com/maps/place?q=place_id:ChIJDaESV8kO04kRePstOy5MovE
+Painting with a Twist (Cheektowaga),paint-and-sip venues,Buffalo,Cheektowaga,"3735 Union Rd, Cheektowaga, NY 14225",https://paintingwithatwist.com/studio/buffalo/,4.9,295,https://www.google.com/maps/place?q=place_id:ChIJZ5FRAi9104kRDaqS33Uwrww
+Painting with a Twist (Henrietta),paint-and-sip venues,Rochester,Henrietta,"1100 Jefferson Rd Ste 10, Rochester, NY 14623",https://paintingwithatwist.com/studio/rochester-henrietta/,4.9,399,https://www.google.com/maps/place?q=place_id:ChIJ2YWOE5NK0YkRO7CrMy3AWyA
+Chalking About Stein Art Studio,paint-and-sip venues,Syracuse,Syracuse,"200 S Geddes St Studio 302, Syracuse, NY 13204",http://chalkingaboutstein.com/,5.0,13,https://www.google.com/maps/place?q=place_id:ChIJ5zhpQiHz2YkRD9XQiGTtl4w
+Irises Eyes Studios,paint-and-sip venues,Syracuse,Syracuse,"501 W Fayette St #268, Syracuse, NY 13204",https://iriseseyes.com/pages/book-your-paint-party,5.0,4,https://www.google.com/maps/place?q=place_id:ChIJG3LEs13z2YkRU4d4sfMWZ0w
+Painting with a Twist (Latham),paint-and-sip venues,Capital Region,Latham,"899 Loudon Rd, Latham, NY 12110",https://paintingwithatwist.com/studio/albany/,4.9,307,https://www.google.com/maps/place?q=place_id:ChIJM3BP5twN3okRhIUU6KC-jIc
+Saratoga Paint & Drip Studio,paint-and-sip venues,Capital Region,Saratoga Springs,"3065 NY-50, Saratoga Springs, NY 12866",https://paintanddripstudios.com/,4.7,194,https://www.google.com/maps/place?q=place_id:ChIJeeTz5dk53okRbDcUT-VRPMU
+"Canvas, Corks & Forks",paint-and-sip venues,Capital Region,Schenectady,"402 Union St, Schenectady, NY 12305",http://canvascorksandforks.com/,4.4,84,https://www.google.com/maps/place?q=place_id:ChIJL1iZwAhu3okRNfLUG5M6qV4
+</script>
+    <script type="text/csv" id="events-csv">event_name,date,time,venue,address,city,region,category,price,notes,url,source_url,source_checked
+Hell Yeah! (Phill VonAwesome & Damien Lenore),2026-12-14,6:30 PM doors / 7:00 PM show,The Slipper Room,"167 Orchard St, New York, NY 10002",New York,NYC,Burlesque & cabaret,,December residency,https://www.slipperroom.com/event-details/guest-event-hell-yeah-december-14-1,https://www.slipperroom.com/shows,2026-12-14
+"Nutcracker Rouge (Company XIV) - run through Jan 30, 2027",2026-12-14,"Runs through 2027-01-30; Dec Tue-Fri 8 PM, Sat 5 & 10 PM, Sun 3 & 8 PM; from Jan 2 Thu-Sat 8 PM, Sun 6 PM",Théâtre XIV,"383 Troutman St, Brooklyn, NY 11237",Brooklyn,NYC,Burlesque & cabaret,From $49 (standing room); NYE $99 standing,63-performance run; Company XIV 20th anniversary,https://www.todaytix.com/nyc/shows/26672-nutcracker-rouge-by-company-xiv,https://bushwickdaily.com/news/nutcracker-rouge-returns-to-thtre-xiv-on-november-12/,2026-12-14
+The Stripteasers Bar-Top Burlesque,2026-12-15,10:00 PM,Nietzsche's,"248 Allen St, Buffalo, NY 14201",Buffalo,Buffalo,Burlesque & cabaret,$4 cover,Recurring every Tuesday,https://www.nietzschesbuffalo.com/events-music,https://www.nietzschesbuffalo.com/events-music,2026-12-14
+Velvet Visions burlesque open stage (bi-monthly),2026-12-15,Doors 7:00 PM / show 7:30 PM,September's Too,"1165 Central Ave, Albany, NY 12205",Albany,Capital Region,Burlesque & cabaret,$5 + tips,"Produced by Vixen Vega & Dottie Rebelle; burlesque, drag, pole",https://bio.link/velvetvisions,https://bio.link/velvetvisions,2026-12-14
+Lips NYC drag dinner shows & drag brunch (recurring Wed-Sun),2026-12-16,Wed-Sun shows; Sat/Sun drag brunch,Lips Drag Show Palace,"227 East 56th Street, New York, NY 10022",New York,NYC,Drag,,Billed as NYC's longest-running drag dinner show (30 years); Time Out NY #1 drag brunch claim,https://www.nycdragshow.com/shows,https://www.lipsnyc.com/,2026-12-14
+"Unholy Christmukkah (burlesque, aerial, drag)",2026-12-16,7:00 PM,The Slipper Room,"167 Orchard St, New York, NY 10002",New York,NYC,Burlesque & cabaret,,,https://www.slipperroom.com/event-details/guest-event-unholy-christmukkah-december-16,https://www.slipperroom.com/shows,2026-12-14
+Featured appearance: Clara Trinity,2026-12-17,11:00 PM,Sapphire Times Square,,New York,NYC,Strip club feature night,,Adult-star feature night,https://www.nysapphire.com/events/,https://www.nysapphire.com/events/,2026-12-14
+"House of Yes 14th Annual XMAS SPECTACULAR! (circus, burlesque, drag)",2026-12-17,6:30 PM doors (also Dec 18 & 19),House of Yes,,New York,NYC,Burlesque & cabaret,,14th annual edition; 3 nights Dec 17-19,https://calendar.houseofyes.org/e/CVDMvVelBm,https://www.houseofyes.org/xmas,2026-12-14
+Hunk-O-Mania Male Revue (recurring Thu/Fri/Sat/Sun),2026-12-17,Doors 7:30 PM; show 9:00-11:00 PM (recurring Thu-Sun),Harbor Nightclub,"617 W 46th St, New York, NY 10036",New York,NYC,Male revue,Two-drink minimum (cash),Weekly Thu-Sun; 18+,https://www.hunk-o-mania.com/mm5/merchant.mvc?Screen=PROD&Product_Code=FRIT&Category_Code=,https://www.hunk-o-mania.com/show/new-york-city-male-strip-club.html,2026-12-14
+Nerdlesque NYC: The Nightmare Before Nerdlesque,2026-12-17,7:00 PM doors / 7:30 PM show,The Slipper Room,"167 Orchard St, New York, NY 10002",New York,NYC,Burlesque & cabaret,,,https://www.slipperroom.com/event-details/guest-event-nerdlesque-nyc-the-nightmare-before-nerdlesque-december-17,https://www.slipperroom.com/shows,2026-12-14
+Tansy's Carrot Machine,2026-12-17,9:30 PM doors / 10:00 PM show,The Slipper Room,"167 Orchard St, New York, NY 10002",New York,NYC,Burlesque & cabaret,,,https://www.slipperroom.com/event-details/guest-event-tansys-carrot-machine-october-14-1,https://www.slipperroom.com/shows,2026-12-14
+Featured appearance: Tori Black,2026-12-18,11:00 PM,Sapphire 60 UES,"333 E 60th St, New York, NY 10022",New York,NYC,Strip club feature night,,Adult-star feature night,https://www.nysapphire.com/events/,https://www.nysapphire.com/events/,2026-12-14
+"The Slipper Room Show! (feat. Fancy Feast, Wilfredo, Rosie Cheeks)",2026-12-18,8:00 PM doors; shows 8:30/9:45/11:00/12:15,The Slipper Room,"167 Orchard St, New York, NY 10002",New York,NYC,Burlesque & cabaret,,Recurring weekly since 1999; Slipper Room notes sold-out shows,https://www.slipperroom.com/event-details/the-slipper-room-show-december-18,https://www.slipperroom.com/shows,2026-12-14
+Land of Tease: A Nutcracker Burlesque,2026-12-19,7:30 PM - 10:00 PM,Arts Center of the Capital Region,"265 River Street, Troy, NY 12180",Troy,Capital Region,Burlesque & cabaret,,Nutcracker reimagined through burlesque and drag,https://posh.vip/e/land-of-tease-a-nutcracker-burlesque-1?occurrence=2026-12-19,https://biggayhudsonvalley.com/events-calendar/,2026-12-14
+"Duane Park's Varietease (burlesque supper club, weekly Saturdays)",2026-12-19,Sat dinner seatings 5:30 PM or 9:00 PM (weekly),Duane Park,"308 Bowery, New York, NY 10012",New York,NYC,Burlesque & cabaret,$159-$175 pp four-course dinner + show (excl. tax/tip/drinks),Flagship Saturday show; Duane Park also runs Sunday burlesque brunch,https://www.duaneparknyc.com/livecalendar,https://www.duaneparknyc.com/varietease,2026-12-14
+Featured appearance: Jessica Drake,2026-12-19,11:00 PM,Sapphire 39 Midtown,"20 W 39th St, New York, NY 10018",New York,NYC,Strip club feature night,,Adult-star feature night,https://www.nysapphire.com/events/,https://www.nysapphire.com/events/,2026-12-14
+Mr. Choade's Upstairs Downstairs,2026-12-19,8:00 PM doors; shows 8:30/9:45/11:00/12:15,The Slipper Room,"167 Orchard St, New York, NY 10002",New York,NYC,Burlesque & cabaret,,Billed as NYC's longest-running variety show (since 1999),https://www.slipperroom.com/event-details/mr-choades-upstairs-downstairs-december-19,https://www.slipperroom.com/shows,2026-12-14
+"Christmas Drag Me To Brunch (Aggy Dune, Onya, Keke Valasquez Lord)",2026-12-20,11:00 AM doors,Hard Rock Cafe Buffalo,,Buffalo,Buffalo,Drag,Ticket for show; food & drink purchase required,,https://dragmetothestage.com/shows,https://dragmetothestage.com/shows,2026-12-14
+DRAGLESQUE & DRINK: Winter Wonderland Edition (Stella Progress Productions),2026-12-20,12:00 PM - 3:00 PM,Mean Max Brew Works Troy Taproom,"251 River Street, Ste 102, Troy, NY 12181",Troy,Capital Region,Drag,,21+; hosts Stella Progress & Lady SeanZia,https://www.eventbrite.com/e/draglesque-drink-burlesque-drag-show-winter-wonderland-edition-tickets-2003935750775,https://www.eventbrite.com/e/draglesque-drink-burlesque-drag-show-winter-wonderland-edition-tickets-2003935750775,2026-12-14
+Slippery Sundays (hosted by Muffy Styler),2026-12-20,8:00 PM doors / 8:30 PM show,The Slipper Room,"167 Orchard St, New York, NY 10002",New York,NYC,Burlesque & cabaret,,"Recurring weekly (Sundays, listed through Feb 7, 2027)",https://www.slipperroom.com/event-details/slippery-sundays-december-20,https://www.slipperroom.com/shows,2026-12-14
+A Golden Girls Drag Show: Sophia Got Run Over by a Reindeer!,2026-12-20,Doors 5:00 PM / show 6:00 PM,Unicorn Bar,"224 Foxhall Ave, Kingston, NY 12401",Kingston,Other NY,Drag,$12 standing; $20 adv / $25 door; $30 VIP,World-premiere holiday drag musical,https://www.viewcy.com/event/a_golden_girls_drag_s,https://biggayhudsonvalley.com/events/a-golden-girls-drag-show-sophia-got-run-over-by-a-reindeer/?occurrence=2026-12-20,2026-12-14
+The Cabaret Burlesque presents: Under the Mistletoe (with Les Belles de Paris),2026-12-21,7:30 PM doors / 8:00 PM show,Berlin,"25 Avenue A, New York, NY 10009",New York,NYC,Burlesque & cabaret,$50; VIP $80,,https://berlin.nyc/tm-event/the-cabaret-burlesque-presents-code-red-14/,https://thecabaretburlesque.com/shows,2026-12-14
+The Wau Wau Sisters are Unrapt,2026-12-21,7:30 PM,The Slipper Room,"167 Orchard St, New York, NY 10002",New York,NYC,Burlesque & cabaret,,,https://www.slipperroom.com/event-details/guest-event-the-wau-wau-sisters-are-unrapt-december-21,https://www.slipperroom.com/shows,2026-12-14
+Christmas Drag Bingo with Mary Jane Price,2026-12-22,6:30 PM doors / 7:00 PM,Jack Rabbit,,Buffalo,Buffalo,Drag,$35,Returning annual event,https://dragmetothestage.com/shows,https://dragmetothestage.com/shows,2026-12-14
+The Stripteasers Bar-Top Burlesque,2026-12-22,10:00 PM,Nietzsche's,"248 Allen St, Buffalo, NY 14201",Buffalo,Buffalo,Burlesque & cabaret,$4 cover,Recurring every Tuesday,https://www.nietzschesbuffalo.com/events-music,https://www.nietzschesbuffalo.com/events-music,2026-12-14
+Wilfredo a Ho Ho,2026-12-23,8:00 PM doors / 8:30 PM show,The Slipper Room,"167 Orchard St, New York, NY 10002",New York,NYC,Burlesque & cabaret,,,https://www.slipperroom.com/event-details/wilfredo-a-ho-ho-december-23,https://www.slipperroom.com/shows,2026-12-14
+"Holiday Drag Brunch with Lady Bunny, Darienne Lake & DeeDee Dubois",2026-12-27,11:00 AM,ROAR,"621 Culver Rd, Rochester, NY 14609",Rochester,Rochester,Drag,,Headliner Lady Bunny; Drag Race alum Darienne Lake,https://www.eventbrite.com/e/holiday-drag-brunch-with-lady-bunny-at-roar-tickets-2004036326600,https://dragmetothestage.com/shows,2026-12-14
+"CODE RED - Industry Night (The Cabaret Burlesque, Mondays)",2026-12-28,7:00 PM doors / 8:00 PM show,Berlin,"25 Avenue A, New York, NY 10009",New York,NYC,Burlesque & cabaret,$35; VIP $60,Recurring every Monday (Sep–Dec 28),https://berlin.nyc/tm-event/the-cabaret-burlesque-presents-code-red-12/,https://thecabaretburlesque.com/shows,2026-12-14
+"NYE 2027 Pregame Drag Show (Typhoid Mary, Gemini DeBarbay, Noelle Diamond, Aura Allure, Mary Ola)",2026-12-31,7:30 PM - 9:30 PM,Nine Pin Cider,"929 Broadway, Albany, NY 12207",Albany,Capital Region,Drag,No cover,Free cider toast at 9 PM,https://www.ninepincider.com/events/nye-2027-pregame-drag-show/,https://www.ninepincider.com/events/nye-2027-pregame-drag-show/,2026-12-14
+"Opal Essence's New Year's Eve (NYE Dragtacular, with Violencia Exclamation Point of Dragula)",2026-12-31,8:00 PM,Capital Repertory Theatre,,Albany,Capital Region,Drag,,Dragula star guest,https://secure.proctorscollaborative.org/overview/nye-dragtacular-2026/,https://artscal.org/events/opal-essences-new-years-eve-2252bba4/,2026-12-14
+Slipper Room New Year's Eve Lovefest,2026-12-31,9:30 PM doors / 10:00 PM show,The Slipper Room,"167 Orchard St, New York, NY 10002",New York,NYC,Burlesque & cabaret,,,https://www.slipperroom.com/event-details/slipper-room-newyears-eve-lovefest-december-31,https://www.slipperroom.com/shows,2026-12-14
+"Drag Me To New Years (Aggy Dune, Darienne Lake, Thorgy Thor)",2026-12-31,10:00 PM,Funny Bone Comedy Club Syracuse,"10301 Destiny USA Dr, Syracuse, NY 13204",Syracuse,Syracuse,Adult comedy / drag,$52,RuPaul Drag Race alumni headliners; 21+,https://etix.com/ticket/p/99315261/nye-drag-me-to-the-stage-syracuse-funny-bone-comedy-club-syracuse,https://syracuse.funnybone.com/event/nye-drag-me-to-the-stage/funny-bone-comedy-club,2026-12-14
+Slipper Room Midnight Show (hosted by Bastard Keith),2027-01-01,10:45 PM,The Slipper Room,"167 Orchard St, New York, NY 10002",New York,NYC,Burlesque & cabaret,,Recurring (Fri/Sat),https://www.slipperroom.com/event-details/slipper-room-midnight-show-january-1,https://www.slipperroom.com/shows,2026-12-14
+"DIRTY CIRCUS: Variety Show (burlesque, pole, drag, sideshow)",2027-01-02,Doors 6:30 PM / show 7:15 PM; every Fri + Sat,House of Yes,,New York,NYC,Burlesque & cabaret,,House of Yes' longest-running variety show; weekly Fri/Sat; content warning for adult subject matter,https://dice.fm/event/6ae24eaa00d2a2000142aef9,https://calendar.houseofyes.org/e/B4weZuxvXg,2026-12-14
+"Eagle NYC Club Night (leather/fetish clubs night, host Michael Jeavons)",2027-01-02,10:00 PM,Eagle NYC,"554 W 28th St, New York, NY 10001",New York,NYC,Kink-friendly,Admission waived for club members in colors,Monthly,https://scene.events/events/eagle-nyc-club-night-6,https://scene.events/events/eagle-nyc-club-night-6,2026-12-14
+TES Monthly Munch (The Eulenspiegel Society),2027-01-04,7:00 PM - 10:00 PM,Skylight Diner,"402 W 34th St, New York, NY",New York,NYC,Kink-friendly,Free (pay for own food),"Recurring 1st Monday monthly; TES founded 1971, oldest US BDSM education group",https://www.tes.org/events/,https://qcal.app/event/in-person-tes-monthly-munch-new-york-ny,2026-12-14
+Harness Lab: Calf Binders (rope),2027-01-06,7:00 PM - 10:00 PM,Coil & Cord,"200 6th Street, Brooklyn, NY 11215",Brooklyn,NYC,Kink-friendly,,"Monthly series (Feb 3, Mar 3 also listed)",https://www.simpletix.com/e/harness-lab-tickets-279831,https://www.simpletix.com/e/harness-lab-tickets-279831,2026-12-14
+The Glitter Gutter!!!,2027-01-06,8:00 PM,The Slipper Room,"167 Orchard St, New York, NY 10002",New York,NYC,Burlesque & cabaret,,,https://www.slipperroom.com/shows,https://www.slipperroom.com/shows,2026-12-14
+AGONALIA: Sunya Steel's 10-year burlesque & sideshow birthday show,2027-01-09,8:00 PM - 11:59 PM,Nietzsche's,"248 Allen St, Buffalo, NY 14201",Buffalo,Buffalo,Burlesque & cabaret,$28.52-$55.20,10th anniversary; performers from across NYS incl. Coney Island Sideshow alumni,https://www.eventbrite.com/e/agonalia-tickets-2004552092269,https://www.eventbrite.com/e/agonalia-tickets-2004552092269,2026-12-14
+Beginner Rope Intensive (shibari),2027-01-09,1:00 PM - 5:00 PM,Coil & Cord,"200 6th Street, Brooklyn, NY 11215",Brooklyn,NYC,Kink-friendly,,Dec 12 & Dec 19 sessions SOLD OUT,https://www.simpletix.com/e/beginner-rope-intensive-tickets-260527,https://www.simpletix.com/e/beginner-rope-intensive-tickets-260527,2026-12-14
+GREENHOUSE with FAWNA (drag show; also Mar 26),2027-01-22,8:00 PM - 10:00 PM,FLORA,"190 Monroe Ave, Rochester, NY 14607",Rochester,Rochester,Drag,No cover,Rotating cast; after-party at Nightbloom,https://www.florarochester.com/event-details/greenhouse-with-fawna-2027-01-22-20-00-1,https://www.florarochester.com/event-details/greenhouse-with-fawna-2027-01-22-20-00-1,2026-12-14
+Société Anonyme: Kink-Curious Mixer & Dance Party,2027-01-23,9:00 PM - 3:00 AM,The Onyx Room at House of Yes,"8 Wyckoff Ave, Brooklyn, NY 11237",Brooklyn,NYC,Kink-friendly,$20,Recurring series (prior edition Nov 21); fetish/all-black dress code; 21+,https://link.dice.fm/u718804f6fd9,https://events.extrachill.com/events/societe-anonyme-kink-curious-mixer-dance-party-2,2026-12-14
+"DRAGLESQUE & DRINK: Big, Beautiful and Bedazzled (Stella Progress Productions)",2027-01-24,12:00 PM - 3:00 PM,Mean Max Brew Works Troy Taproom,"251 River Street, Ste 102, Troy, NY 12181",Troy,Capital Region,Drag,,"21+; cast incl. Teasy Roosevelt, Destiny Delight, Gemini DaBarbay, Pam D'Monium",https://www.eventbrite.com/e/draglesque-drink-burlesque-drag-show-big-beautiful-and-bedazzled-tickets-2005867889855,https://www.eventbrite.com/e/draglesque-drink-burlesque-drag-show-big-beautiful-and-bedazzled-tickets-2005867889855,2026-12-14
+Sapphic Slumber Party (The Lavender Revue),2027-01-30,Doors 7:00 PM / show 8:00 PM,Indigo Chapel,"220 Grant St, Buffalo, NY 14213",Buffalo,Buffalo,Burlesque & cabaret,$8 early-bird (limited),Queer burlesque; pajama dress code,https://www.eventbrite.com/e/the-lavender-revue-presents-sapphic-slumber-party-tickets-2004801508279,https://www.burlesqueregistry.com/shows/sapphic-slumber-party,2026-12-14
+Beginner Rope Intensive (shibari),2027-01-30,1:00 PM - 5:00 PM,Coil & Cord,"200 6th Street, Brooklyn, NY 11215",Brooklyn,NYC,Kink-friendly,,Prior sessions sold out,https://www.simpletix.com/e/beginner-rope-intensive-tickets-260527,https://www.simpletix.com/e/beginner-rope-intensive-tickets-260527,2026-12-14
+TES Monthly Munch (The Eulenspiegel Society),2027-02-01,7:00 PM - 10:00 PM,Skylight Diner,"402 W 34th St, New York, NY",New York,NYC,Kink-friendly,Free (pay for own food),Recurring 1st Monday monthly,https://www.tes.org/events/,https://qcal.app/event/in-person-tes-monthly-munch-new-york-ny,2026-12-14
+"Red Light Cabaret (The Magician Lounge: burlesque, male revue, drag)",2027-02-05,,Water Street Music Hall,,Rochester,Rochester,Burlesque & cabaret,,Returning production; ticket link not yet posted; Ticket link not yet posted,https://www.themagicianlounge.com/,https://www.themagicianlounge.com/jointhecabaret,2026-12-14
+Lust Caution: A Neo-Noir Cabaret (Wicked City burlesque),2027-02-13,Doors 9:00 PM / show 9:20 PM,The Red Pavilion,"1241 Flushing Ave, Brooklyn, NY",Brooklyn,NYC,Burlesque & cabaret,$38.18 / $53.69 / $131.82,21+; 2-drink minimum at tables,https://www.viewcy.com/event/lust_caution_a_neon_113,https://donyc.com/events/2027/2/13/lust-caution-a-neo-noir-cabaret-1796929283,2026-12-14
+Filthy Gorgeous Burlesque Valentine's Day Spectacular (host Storm Marrero),2027-02-14,7:00 PM doors / 8:00 PM show,Le Poisson Rouge (LPR),"158 Bleecker St, New York, NY 10012",New York,NYC,Burlesque & cabaret,$25-$75 adv; $30-$80 day of,,https://kyd.to/LAu9vzkb,https://lpr.com/lpr_events/vday27nyc,2026-12-14
+Slippery Sundays Valentine's Show for Lovers,2027-02-14,8:00 PM doors / 8:30 PM show,The Slipper Room,"167 Orchard St, New York, NY 10002",New York,NYC,Burlesque & cabaret,$30 GA / $35 balcony / $45 main floor,Recurring weekly since 1999,https://www.slipperroom.com/event-details/slippery-sundays-valentines-show-for-lovers-february-14,https://www.slipperroom.com/event-details/slippery-sundays-valentines-show-for-lovers-february-14,2026-12-14
+Girls Night Out the Show: Guilty Pleasures Tour (male revue),2027-02-18,Doors 6:00 PM / show 7:00 PM,Frog Alley Brewing,"108 State Street, Schenectady, NY 12305",Schenectady,Capital Region,Male revue,,21+; touring Australian revue,https://www.eventbrite.com/e/world-famous-girls-night-out-the-show-live-in-schenectady-tickets-2005579728958,https://www.eventbrite.com/e/world-famous-girls-night-out-the-show-live-in-schenectady-tickets-2005579728958,2026-12-14
+The Beast's Gilded Masque (masquerade ball with burlesque),2027-02-20,7:00 PM - 12:15 AM,Forbes Theater at 500 Pearl,"500 Pearl St, Buffalo, NY 14202",Buffalo,Buffalo,Sexy-themed party,,21+; produced by The Merry Shelley with DJ Servo; hosted by 500 Pearl,https://events.humanitix.com/the-beast-s-gilded-masque/tickets,https://events.humanitix.com/the-beast-s-gilded-masque,2026-12-14
+Aerial After Dark: Burlesque Cirque Show (Fri Feb 26 & Sat Feb 27),2027-02-26,Arrive 7:00 PM for pre-show (also Feb 27),Roc City Circus,"1344 University Ave Suite 6200, Rochester, NY 14607",Rochester,Rochester,Burlesque & cabaret,,"Ages 18+; cash bar; ticket link ""coming soon""",https://roccitycircus.com/events-private-parties,https://roccitycircus.com/events-private-parties,2026-12-14
+TES Monthly Munch (The Eulenspiegel Society),2027-03-01,7:00 PM - 10:00 PM,Skylight Diner,"402 W 34th St, New York, NY",New York,NYC,Kink-friendly,Free (pay for own food),Recurring 1st Monday monthly,https://www.tes.org/events/,https://qcal.app/event/in-person-tes-monthly-munch-new-york-ny,2026-12-14
+Harness Lab: Thigh Binders (rope),2027-03-03,7:00 PM - 10:00 PM,Coil & Cord,"200 6th Street, Brooklyn, NY 11215",Brooklyn,NYC,Kink-friendly,,Monthly series,https://www.simpletix.com/e/harness-lab-tickets-279831,https://www.simpletix.com/e/harness-lab-tickets-279831,2026-12-14
+"Burlesque in the Back (Lily Lavalocks' Luscious & Ludicrous, first Thursdays; weekly Thursdays)",2027-03-04,Doors 8:00 PM / show 8:30 PM; every Thursday,Freddy's Bar,"627 5th Avenue, Brooklyn, NY 11215",Brooklyn,NYC,Burlesque & cabaret,,"Weekly Thursday burlesque; listed Feb 4, 11, 18, 25 and Mar 4, 2027",https://www.freddysbar.com/events,https://www.freddysbar.com/events/burlesque-in-the-back-every-thursday-5-eb6ax-ryc8j,2026-12-14
+Micro Maidens: The Show (touring short-stature burlesque/dance revue),2027-03-15,Doors 7:00 PM / 8:00 PM,Sapphire 39 Midtown,"20 West 39th Street, New York, NY 10018",New York,NYC,Strip club feature night,From $55.33,21+; dances sold on site,https://avenueticket.com/event/new-york-ny-micro-maidens-short-dancers-sapphire-monday,https://avenueticket.com/event/new-york-ny-micro-maidens-short-dancers-sapphire-monday,2026-12-14
+"Burlesque with the Miss Demeanors (monthly, with DJ AZ)",2027-04-09,Doors 10:00 PM / show 11:00 PM,The Gypsy Parlor,"376 Grant St, Buffalo, NY 14213",Buffalo,Buffalo,Burlesque & cabaret,,venue calendar lists the Apr 9 date,https://thegypsyparlor.com/buffalo-west-side-buffalo-the-gypsy-parlor-events,https://thegypsyparlor.com/buffalo-west-side-buffalo-the-gypsy-parlor-events,2026-12-14
+Rochester Erotic Arts Festival (REAF) 2027 - relocated to Ithaca,2027-04-09,"Apr 9-11, 2027 (3 days)",Ithaca Downtown Conference Center & The Hotel Ithaca,,Ithaca,Other NY,Adult expo / festival,Pass required; no passes at door (sales close Apr 1),"Erotic art, burlesque/aerial performances, vendors, sex-ed classes; ASL interpreters. Separate playroom add-ons are NOT part of this listing.",https://www.rochestereroticartfest.org/,https://www.rochestereroticartfest.org/,2026-12-14
+RuPaul's Drag Race Werq The World 2027 Tour (WTWN 10),2027-04-14,7:30 PM,Proctors (MainStage),"432 State Street, Schenectady, NY 12305",Schenectady,Capital Region,Drag,,"Asia O'Hara, Vanessa Vanjie, Jorgeous, Latrice Royale, Daya Betty, Shannel",https://www.axs.com/events/1465959/rupauls-drag-race-tickets,https://proctorscollaborative.org/2026/07/14/voss-events-and-world-of-wonder-celebrate-10-years-of-rupauls-drag-race-werq-the-world-with-massive-2027-tour/,2026-12-14
+Terror Tease Cabaret (horror burlesque & sideshow market),2027-04-17,5:00 PM - 9:00 PM,Mohawk Place,"47 E Mohawk St, Buffalo, NY 14203",Buffalo,Buffalo,Burlesque & cabaret,Free (per listing),Returning event by Buffalo Events Marketplace; vendors + performers,https://buffaloeventsmarketplace.com/,https://www.wnythrive.com/updates/terror-tease-cabaret,2026-12-14
+RuPaul's Drag Race Werq The World 2027 Tour (WTWN 10) - tour finale,2027-04-17,Doors 7:00 PM / 8:00 PM,Beacon Theatre,"2124 Broadway, New York, NY 10023",New York,NYC,Drag,,"10th-anniversary tour, 50 cities; NYC is the closing date; Asia O'Hara, Vanessa Vanjie, Jorgeous, Latrice Royale, Daya Betty, Shannel; all ages",https://www.ticketmaster.com/event/3B0064A8AFA9505E,https://www.vossevents.com/event/rupauls-drag-race-werq-the-world-tour-world-tour-new-york-ny-2027-04-17,2026-12-14
+</script>
     <script src="hark.js"></script>
     <script>
       (function () {
@@ -891,7 +1428,6 @@ Other NY,LakeSide Entertainment - Seneca Falls,tribal,Seneca Falls,"2552 NY-89, 
           return rows.filter(function (r) { return r.length > 1; }).map(function (r) { var o = {}; head.forEach(function (h, k) { o[h.trim()] = (r[k] || "").trim(); }); return o; });
         }
         function csv(id) { var el = $(id); return el ? parseCSV(el.textContent || "") : []; }
-        function mailto(subject, body) { return "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + (body ? "&body=" + encodeURIComponent(body) : ""); }
         function num(n) { return Number(n).toLocaleString("en-US"); }
 
         /* ---------- Data ---------- */
@@ -899,7 +1435,21 @@ Other NY,LakeSide Entertainment - Seneca Falls,tribal,Seneca Falls,"2552 NY-89, 
           ["gent", "Gentlemen's clubs"], ["burl", "Burlesque & cabaret"], ["club", "Nightclubs"],
           ["lounge", "Cocktail lounges"], ["late", "Late-night bars"], ["shop", "Adult boutiques"], ["casino", "Casinos"]
         ];
-        var CAT_NAME = {}; CATS.forEach(function (c) { CAT_NAME[c[0]] = c[1]; });
+        var NEW_CATS = [
+          ["weed", "Cannabis dispensaries (state-licensed, 21+)", /cannabis/],
+          ["lgbtq", "LGBTQ+ bars & clubs", /lgbtq/],
+          ["hookah", "Hookah & cigar lounges", /hookah|cigar/],
+          ["food", "Late-night food", /food/],
+          ["pole", "Pole & burlesque studios", /pole/],
+          ["yoga", "Yoga studios", /yoga/],
+          ["sip", "Paint and sip", /paint/]
+        ];
+        var CAT_GROUPS = [
+          ["Nightlife", CATS.map(function (c) { return c[0]; })],
+          ["More after dark", ["weed", "lgbtq", "hookah", "food", "pole"]],
+          ["Date night & wellness", ["yoga", "sip"]]
+        ];
+        var CAT_NAME = {}; CATS.concat(NEW_CATS).forEach(function (c) { CAT_NAME[c[0]] = c[1]; });
         function normCat(c) {
           c = c.toLowerCase();
           if (/gentlem|strip/.test(c)) return "gent";
@@ -940,6 +1490,17 @@ Other NY,LakeSide Entertainment - Seneca Falls,tribal,Seneca Falls,"2552 NY-89, 
             }
           });
         });
+        csv("newcats-csv").forEach(function (r, i) {
+          var cl = r.category.toLowerCase(), cat = "late";
+          NEW_CATS.forEach(function (c) { if (c[2].test(cl)) cat = c[0]; });
+          items.push({
+            id: "n" + i, name: r.name, cat: cat, region: r.region,
+            place: r.region === "NYC" ? "New York City" : r.city, hood: r.city,
+            address: r.street_address, website: r.website_url, source: r.source_url, plain: true,
+            rating: r.google_rating ? parseFloat(r.google_rating) : null,
+            reviews: r.google_review_count ? Math.round(parseFloat(r.google_review_count)) : 0
+          });
+        });
         var byId = {}; items.forEach(function (v) { byId[v.id] = v; });
 
         function areaLine(v) {
@@ -948,6 +1509,7 @@ Other NY,LakeSide Entertainment - Seneca Falls,tribal,Seneca Falls,"2552 NY-89, 
         }
         function ratingLine(v) {
           if (v.rating == null) return '<p class="x-rating">Google rating: not listed</p>';
+          if (v.plain) return '<p class="x-rating"><b>' + v.rating.toFixed(1) + " ★</b> Google · " + num(v.reviews) + " reviews</p>";
           return '<p class="x-rating"><b>' + v.rating.toFixed(1) + " ★</b> Google rating · " + num(v.reviews) + " reviews (snapshot Dec 2026)</p>";
         }
         function directions(v) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(v.name + " " + v.address); }
@@ -966,8 +1528,12 @@ Other NY,LakeSide Entertainment - Seneca Falls,tribal,Seneca Falls,"2552 NY-89, 
         /* ---------- Explore ---------- */
         var PAGE = 24;
         var state = { q: "", city: "", cat: "", sort: "popular", shown: PAGE };
-        $("cats").innerHTML = '<button type="button" data-cat="" aria-pressed="true">All</button>' +
-          CATS.map(function (c) { return '<button type="button" data-cat="' + c[0] + '" aria-pressed="false">' + esc(c[1]) + "</button>"; }).join("");
+        $("cats").innerHTML = CAT_GROUPS.map(function (g, gi) {
+          return '<div class="x-catgroup"><p class="x-grouphead">' + esc(g[0]) + '</p><div class="x-chips">' +
+            (gi === 0 ? '<button type="button" data-cat="" aria-pressed="true">All</button>' : "") +
+            g[1].map(function (k) { return '<button type="button" data-cat="' + k + '" aria-pressed="false">' + esc(CAT_NAME[k]) + "</button>"; }).join("") +
+            "</div></div>";
+        }).join("");
         $("cats").addEventListener("click", function (e) {
           var b = e.target.closest("[data-cat]"); if (!b) return;
           state.cat = b.getAttribute("data-cat"); state.shown = PAGE; renderList();
@@ -1002,14 +1568,15 @@ Other NY,LakeSide Entertainment - Seneca Falls,tribal,Seneca Falls,"2552 NY-89, 
             '<h3><button class="x-name" type="button" data-open="' + v.id + '">' + esc(v.name) + "</button></h3>" +
             '<p class="x-meta">' + esc(areaLine(v)) + "<br />" + esc(v.address) + "</p>" +
             ratingLine(v) + (v.casino ? casinoPills(v) : "") +
-            '<span class="x-badge">NightVouch reviews: be the first</span>' +
+            nvBadge(v) +
             '<div class="links"><a class="btn" href="#venue/' + v.id + '">Details</a>' +
             (v.website ? '<a class="btn" href="' + esc(v.website) + '" target="_blank" rel="noopener">Website</a>' : "") +
             '<a class="btn" href="' + esc(directions(v)) + '" target="_blank" rel="noopener">Directions</a></div>' +
             "</article>";
         }
         function renderList() {
-          [].forEach.call($("cats").children, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-cat") === state.cat)); });
+          [].forEach.call($("cats").querySelectorAll("[data-cat]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-cat") === state.cat)); });
+          $("cat-note").hidden = state.cat !== "weed";
           var list = filtered(), shown = list.slice(0, state.shown);
           $("count").textContent = list.length ? "Showing " + shown.length + " of " + list.length + " places" : "No places match. Try another search or clear a filter.";
           $("results").innerHTML = shown.map(card).join("");
@@ -1028,21 +1595,66 @@ Other NY,LakeSide Entertainment - Seneca Falls,tribal,Seneca Falls,"2552 NY-89, 
           $("d-name").textContent = v.name;
           $("d-area").textContent = areaLine(v);
           var h = row("Address", esc(v.address) + ' <a class="link" href="' + esc(directions(v)) + '" target="_blank" rel="noopener">Directions</a>');
-          h += row("Google rating <small>Snapshot Dec 2026</small>", v.rating == null ? "Not listed" : v.rating.toFixed(1) + " ★ · " + num(v.reviews) + " reviews");
+          h += row(v.plain ? "Google" : "Google rating <small>Snapshot Dec 2026</small>", (v.rating == null ? "Not listed" : v.rating.toFixed(1) + " ★ · " + num(v.reviews) + " reviews") +
+            (v.source ? ' <a class="link" href="' + esc(v.source) + '" target="_blank" rel="noopener">Source</a>' : ""));
+          if (v.cat === "weed") h += row("License", "Licensed by NY OCM. New York has not licensed on-site consumption lounges yet.");
           if (v.casino) {
             h += row("Minimum age", esc(v.casino.age)) + row("Table games", v.casino.tables) + row("Sportsbook", v.casino.sportsbook) + row("Hotel", v.casino.hotel);
           }
           h += row("Website", v.website ? '<a class="link" href="' + esc(v.website) + '" target="_blank" rel="noopener">' + esc(v.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + "</a>" : "Not listed");
-          h += row("NightVouch reviews", '<span class="x-badge">Be the first</span>');
+          h += row("NightVouch reviews", '<span id="d-nv">Loading…</span>');
           $("d-facts").innerHTML = h;
-          $("d-claim").href = mailto("Claim: " + v.name, "I'd like to claim the NightVouch listing for " + v.name + " (" + v.address + ").\n\nMy role at the venue:\nBest way to verify me:");
-          $("d-report").href = mailto("Report: " + v.name, "Listing: " + v.name + " (" + v.address + ")\n\nWhat's wrong:");
+          loadReviews(v);
         }
-        $("d-review").addEventListener("click", function () { if (current) openReview("venue", current.name, current.address); });
+        $("d-review").addEventListener("click", function () { if (current) openReview("venue", current.id, current.name); });
+        $("d-claim").addEventListener("click", function () { if (current) requireMember("Sign in to claim this venue.", openClaim); });
+        $("d-report").addEventListener("click", function () { if (current) openReport("venue", current.id, current.name); });
+
+        /* ---------- Events ---------- */
+        var EV_REGIONS = ["NYC", "Buffalo", "Rochester", "Syracuse", "Capital Region", "Other NY"];
+        var events = csv("events-csv").map(function (r, i) { r.i = i; return r; });
+        var evState = { region: "", cat: "" };
+        $("ev-region").innerHTML += EV_REGIONS.filter(function (g) { return events.some(function (e) { return e.region === g; }); })
+          .map(function (g) { return '<option value="' + esc(g) + '">' + esc(REGION_NAME[g] || g) + "</option>"; }).join("");
+        $("ev-cat").innerHTML += events.map(function (e) { return e.category; }).filter(function (c, i, a) { return c && a.indexOf(c) === i; })
+          .sort().map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("");
+        $("ev-region").addEventListener("change", function () { evState.region = this.value; renderEvents(); });
+        $("ev-cat").addEventListener("change", function () { evState.cat = this.value; renderEvents(); });
+        function todayISO() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+        function evDate(s) {
+          var d = new Date(s + "T12:00:00Z");
+          return isNaN(d) ? s : d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+        }
+        function evCard(e) {
+          return '<article class="x-card">' +
+            '<p class="x-cat">' + esc(e.category) + "</p>" +
+            "<h3>" + esc(e.event_name) + "</h3>" +
+            '<p class="x-when">' + esc(evDate(e.date)) + (e.time ? " · " + esc(e.time) : "") + "</p>" +
+            '<p class="x-meta">' + esc(e.venue) + " · " + esc(e.city) + (e.address ? "<br />" + esc(e.address) : "") + "</p>" +
+            (e.price ? '<p><span class="pill">' + esc(e.price) + "</span></p>" : "") +
+            (e.notes ? '<p class="x-meta">' + esc(e.notes) + "</p>" : "") +
+            (e.url ? '<div class="links"><a class="btn" href="' + esc(e.url) + '" target="_blank" rel="noopener">Details</a></div>' : "") +
+            "</article>";
+        }
+        function renderEvents() {
+          var today = todayISO();
+          var list = events.filter(function (e) {
+            if (!e.date || e.date < today) return false;
+            if (evState.region && e.region !== evState.region) return false;
+            if (evState.cat && e.category !== evState.cat) return false;
+            return true;
+          }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.i - b.i; });
+          $("ev-count").textContent = list.length ? list.length + (list.length === 1 ? " upcoming event" : " upcoming events") : "No upcoming events match. Try another region or category.";
+          $("ev-results").innerHTML = list.map(evCard).join("");
+        }
 
         /* ---------- Platforms ---------- */
-        var platforms = csv("platforms-csv").map(function (r) { r.visits = parseFloat(r.est_monthly_visits) || 0; return r; })
-          .sort(function (a, b) { return b.visits - a.visits; });
+        var platById = {};
+        var platforms = csv("platforms-csv").map(function (r) {
+          r.visits = parseFloat(r.est_monthly_visits) || 0;
+          r.id = "p-" + r.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+          platById[r.id] = r; return r;
+        }).sort(function (a, b) { return b.visits - a.visits; });
         function short(n) {
           var u = n >= 1e9 ? [1e9, "B"] : n >= 1e6 ? [1e6, "M"] : n >= 1e3 ? [1e3, "K"] : [1, ""];
           return parseFloat((n / u[0]).toFixed(2)) + u[1];
@@ -1058,49 +1670,500 @@ Other NY,LakeSide Entertainment - Seneca Falls,tribal,Seneca Falls,"2552 NY-89, 
         }).join("");
         $("plat-rows").addEventListener("click", function (e) {
           var b = e.target.closest("[data-rate]"); if (!b) return;
-          var p = platforms[+b.getAttribute("data-rate")]; openReview("platform", p.name, p.url);
+          var p = platforms[+b.getAttribute("data-rate")]; openReview("platform", p.id, p.name);
         });
 
-        /* ---------- Review dialog ---------- */
-        var dlg = $("review-dlg"), form = $("review-form"), ctx = null;
-        var SUBS = { venue: ["Vibe", "Value", "Staff", "Cleanliness"], platform: ["Billing", "Support", "Refunds", "Payouts"] };
-        function openReview(kind, name, where) {
-          ctx = { kind: kind, name: name, where: where };
-          form.reset(); $("r-err").hidden = true; form.hidden = false; $("review-done").hidden = true;
-          $("r-title").textContent = (kind === "platform" ? "Rate " : "Review ") + name;
-          $("r-prices").hidden = kind !== "venue";
-          $("r-subs").innerHTML = SUBS[kind].map(function (s) {
-            return '<label class="x-field">' + s + '<select name="sub-' + s + '"><option value="">Skip</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>';
-          }).join("");
-          dlg.showModal();
+        /* ---------- Supabase: REST and Auth over plain fetch ---------- */
+        var SB_URL = "https://stpnitgiycejddbisbbv.supabase.co";
+        var SB_KEY = "sb_publishable_6dUlgfZAvzjNKSM-mTArcA_OmB62JBZ";
+        var SITE_URL = "https://nightvouch.com/";
+        var SKEY = "nightvouch.session";
+        var NET = "Couldn't reach NightVouch. Check your connection and try again.";
+        var memSession = null;
+        function loadStored() { try { var s = localStorage.getItem(SKEY); return s ? JSON.parse(s) : memSession; } catch (e) { return memSession; } }
+        function saveStored(v) { memSession = v; try { if (v) localStorage.setItem(SKEY, JSON.stringify(v)); else localStorage.removeItem(SKEY); } catch (e) {} }
+        var session = loadStored(), profile = null, profileKnown = false;
+        function uid() { return session && session.user && session.user.id; }
+        function handle() { return profile && profile.handle; }
+
+        function errText(d, status) {
+          var m = d && typeof d === "object" ? d.error_description || d.msg || d.message || d.error : "";
+          if (/invalid login credentials/i.test(m)) return "That email and password don't match.";
+          if (/email not confirmed/i.test(m)) return "Confirm your email first. Check your inbox for the link.";
+          if (/already registered/i.test(m)) return "That email already has an account. Sign in instead.";
+          if (status === 429) return "Too many tries. Wait a minute and try again.";
+          return m ? String(m) : "Something went wrong (" + status + "). Please try again.";
         }
-        dlg.addEventListener("click", function (e) { if (e.target.closest("[data-close]")) dlg.close(); });
+        function call(base, path, o) {
+          o = o || {};
+          var token = o.token || (o.anon ? null : session && session.access_token);
+          var headers = { apikey: SB_KEY, Accept: "application/json" };
+          if (!o.keyOnly) headers.Authorization = "Bearer " + (token || SB_KEY);
+          if (o.body) headers["Content-Type"] = "application/json";
+          if (o.prefer) headers.Prefer = o.prefer;
+          return fetch(SB_URL + base + path, { method: o.method || "GET", headers: headers, body: o.body ? JSON.stringify(o.body) : undefined })
+            .catch(function () { var e = new Error(NET); e.status = 0; throw e; })
+            .then(function (res) {
+              return res.text().then(function (t) {
+                var d = null; try { d = t ? JSON.parse(t) : null; } catch (e) { d = t; }
+                if (!res.ok) { var e = new Error(errText(d, res.status)); e.status = res.status; e.data = d; throw e; }
+                return d;
+              });
+            });
+        }
+        function authApi(path, o) { return call("/auth/v1", path, o); }
+        var refreshing = null;
+        function refresh() {
+          if (!session || !session.refresh_token) return Promise.resolve(false);
+          if (refreshing) return refreshing;
+          refreshing = authApi("/token?grant_type=refresh_token", { method: "POST", anon: true, body: { refresh_token: session.refresh_token } })
+            .then(function (d) { setSession(d); return true; })
+            .catch(function (e) { if (e.status) setSession(null); return false; })
+            .then(function (ok) { refreshing = null; return ok; });
+          return refreshing;
+        }
+        function fresh() {
+          if (session && session.expires_at && session.expires_at * 1000 - Date.now() < 60000) return refresh();
+          return Promise.resolve(true);
+        }
+        function rest(path, o) {
+          o = o || {};
+          var write = o.method && o.method !== "GET";
+          return fresh().then(function () { return call("/rest/v1", path, o); }).catch(function (e) {
+            if (e.status === 401 && !session && !write && !o.keyOnly) { o.keyOnly = true; return call("/rest/v1", path, o); }
+            if (e.status !== 401 || !session || o.retried) throw e;
+            return refresh().then(function (ok) {
+              if (!ok && write) throw new Error("Your session expired. Sign in again and retry.");
+              o.retried = true; return call("/rest/v1", path, o);
+            });
+          });
+        }
+        function setSession(d) {
+          if (d && d.access_token) {
+            session = {
+              access_token: d.access_token, refresh_token: d.refresh_token || (session && session.refresh_token),
+              expires_at: +d.expires_at || Math.floor(Date.now() / 1000) + (+d.expires_in || 3600),
+              user: d.user || (session && session.user)
+            };
+          } else { session = null; profile = null; profileKnown = false; }
+          saveStored(session);
+          renderAcct();
+        }
+
+        /* ---------- Small UI helpers ---------- */
+        function busy(btn, on, label) {
+          if (!btn) return;
+          if (on) { btn.dataset.label = btn.textContent; btn.textContent = label || "Sending…"; btn.disabled = true; }
+          else { btn.disabled = false; if (btn.dataset.label) btn.textContent = btn.dataset.label; }
+        }
+        function showErr(el, msg) { el.textContent = msg || ""; el.hidden = !msg; }
+        function openDlg(d) {
+          var f = d.querySelector("form"), done = d.querySelector(".x-done");
+          if (f) { f.reset(); f.hidden = false; }
+          if (done) done.hidden = true;
+          [].forEach.call(d.querySelectorAll(".x-err"), function (e) { e.hidden = true; });
+          if (!d.open) d.showModal();
+        }
+        function finish(d) {
+          d.querySelector("form").hidden = true;
+          var done = d.querySelector(".x-done"); done.hidden = false;
+          var b = done.querySelector(".x-cta"); if (b) b.focus();
+        }
+        [].forEach.call(document.querySelectorAll(".x-dialog:not(.x-gate)"), function (d) {
+          d.addEventListener("click", function (e) { if (e.target.closest("[data-close]")) d.close(); });
+        });
+        function submitBtn(f) { return f.querySelector('[type="submit"]'); }
+        function monthNow() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); }
+        function fmtMonth(m) {
+          var p = /^(\d{4})-(\d{2})/.exec(m || ""); if (!p) return "";
+          return new Date(+p[1], +p[2] - 1, 1).toLocaleDateString("en-US", { month: "short", year: "numeric" });
+        }
+        function fmtDate(s) { var d = new Date(s); return isNaN(d) ? "" : d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
+        function starsHTML(n) {
+          n = Math.max(0, Math.min(5, Math.round(+n || 0)));
+          return '<span class="x-starline" role="img" aria-label="' + n + ' out of 5 stars">' + "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n) + "</span>";
+        }
+        function nameFor(id) { return byId[id] ? byId[id].name : platById[id] ? platById[id].name : id; }
+
+        /* ---------- Account header ---------- */
+        var menu = $("acct-menu"), acctBtn = $("acct-btn");
+        function setMenu(open) { menu.hidden = !open; acctBtn.setAttribute("aria-expanded", String(open)); }
+        function renderAcct() {
+          var inn = !!uid();
+          $("acct-signin").hidden = inn; acctBtn.hidden = !inn;
+          if (!inn) setMenu(false);
+          acctBtn.textContent = (handle() ? "@" + handle() : "My account") + " ▾";
+          $("acct-email").textContent = inn ? session.user.email || "" : "";
+          $("acct-handle").textContent = handle() ? "Change handle" : "Pick a handle";
+          $("d-review").textContent = inn ? "Write a review" : "Sign in to write a review";
+        }
+        acctBtn.addEventListener("click", function (e) { e.stopPropagation(); setMenu(menu.hidden); });
+        document.addEventListener("click", function (e) { if (!menu.hidden && !e.target.closest(".x-acct")) setMenu(false); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { setMenu(false); acctBtn.focus(); } });
+        $("acct-me").addEventListener("click", function () { setMenu(false); });
+        $("acct-handle").addEventListener("click", function () { setMenu(false); openHandle(); });
+        $("acct-out").addEventListener("click", function () {
+          setMenu(false);
+          var t = session && session.access_token;
+          setSession(null);
+          if (t) authApi("/logout", { method: "POST", token: t }).catch(function () {});
+          if (location.hash === "#me") location.hash = "#home"; else refreshViews();
+        });
+        $("acct-signin").addEventListener("click", function () { openAuth("signin"); });
+        $("hero-join").addEventListener("click", function () { openAuth("signup"); });
+
+        /* ---------- Sign in, sign up, reset ---------- */
+        var authDlg = $("auth-dlg"), authForm = $("auth-form"), authMode = "signin", pending = null;
+        var MODES = {
+          signin: { t: "Sign in", b: "Sign in", sw: [["signup", "Create an account"], ["reset", "Forgot password?"]] },
+          signup: { t: "Create your account", b: "Create account", sw: [["signin", "Already a member? Sign in"]] },
+          reset: { t: "Reset your password", b: "Send reset link", sw: [["signin", "Back to sign in"]] }
+        };
+        function setAuthMode(m) {
+          authMode = m; var c = MODES[m];
+          $("a-title").textContent = c.t; $("a-submit").textContent = c.b;
+          $("a-pw").hidden = m === "reset";
+          authForm.password.autocomplete = m === "signup" ? "new-password" : "current-password";
+          $("a-note").hidden = m !== "signup";
+          $("a-switch").innerHTML = c.sw.map(function (s) { return '<button type="button" data-mode="' + s[0] + '">' + s[1] + "</button>"; }).join("");
+          showErr($("a-err"), "");
+        }
+        function openAuth(mode, why) {
+          openDlg(authDlg); setAuthMode(mode || "signin");
+          $("a-why").textContent = why || ""; $("a-why").hidden = !why;
+          authForm.email.focus();
+        }
+        $("a-switch").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-mode]"); if (!b) return;
+          var email = authForm.email.value; setAuthMode(b.getAttribute("data-mode")); authForm.email.value = email; authForm.email.focus();
+        });
+        authDlg.addEventListener("close", function () { if (!uid()) pending = null; });
+        authForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var email = authForm.email.value.trim(), pw = authForm.password.value, err = $("a-err"), btn = $("a-submit");
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr(err, "Enter a valid email address.");
+          if (authMode === "signin" && !pw) return showErr(err, "Enter your password.");
+          if (authMode === "signup" && pw.length < 8) return showErr(err, "Use a password of 8 or more characters.");
+          showErr(err, "");
+          var req;
+          if (authMode === "signin") req = authApi("/token?grant_type=password", { method: "POST", anon: true, body: { email: email, password: pw } });
+          else if (authMode === "signup") req = authApi("/signup?redirect_to=" + encodeURIComponent(SITE_URL), { method: "POST", anon: true, body: { email: email, password: pw, options: { emailRedirectTo: SITE_URL } } });
+          else req = authApi("/recover", { method: "POST", anon: true, body: { email: email } });
+          busy(btn, true, authMode === "signin" ? "Signing in…" : "Sending…");
+          req.then(function (d) {
+            busy(btn, false);
+            if (authMode === "reset") { $("a-done").textContent = "If that email has an account, a reset link is on its way."; return finish(authDlg); }
+            if (d && d.access_token) { setSession(d); authDlg.close(); afterSignIn(); return; }
+            $("a-done").textContent = "Check your email to confirm your account."; finish(authDlg);
+          }).catch(function (x) { busy(btn, false); showErr(err, x.message); });
+        });
+
+        function afterSignIn() {
+          var p = pending; pending = null;
+          loadProfile().then(function () {
+            if (profileKnown && !handle()) { pendingHandle = p ? p.fn : null; whenGated(function () { openHandle(true); }); }
+            else if (p) p.fn();
+            refreshViews();
+          });
+        }
+        function loadProfile() {
+          if (!uid()) return Promise.resolve();
+          return rest("/profiles?id=eq." + encodeURIComponent(uid()) + "&select=handle")
+            .then(function (rows) { profile = rows && rows[0] ? rows[0] : null; profileKnown = true; })
+            .catch(function () {})
+            .then(renderAcct);
+        }
+        function requireMember(why, fn, needHandle) {
+          if (!uid()) { pending = { fn: fn }; openAuth("signin", why); return; }
+          if (needHandle && !handle()) { pendingHandle = fn; openHandle(true); return; }
+          fn();
+        }
+
+        /* ---------- Handle ---------- */
+        var handleDlg = $("handle-dlg"), handleForm = $("handle-form"), pendingHandle = null;
+        function openHandle(first) {
+          if (!uid()) return;
+          openDlg(handleDlg);
+          $("h-title").textContent = handle() ? "Change your handle" : "Pick a public handle";
+          handleForm.handle.value = handle() || "";
+          handleForm.handle.focus();
+        }
+        handleDlg.addEventListener("close", function () { if (!handle()) pendingHandle = null; });
+        handleForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var h = handleForm.handle.value.trim(), err = $("h-err"), btn = submitBtn(handleForm);
+          if (h.length < 3 || h.length > 24) return showErr(err, "Use 3 to 24 characters.");
+          if (!/^[A-Za-z0-9_.-]+$/.test(h)) return showErr(err, "Use only letters, numbers, dots, dashes and underscores.");
+          showErr(err, ""); busy(btn, true, "Saving…");
+          rest("/profiles", { method: "POST", body: { id: uid(), handle: h }, prefer: "resolution=merge-duplicates" })
+            .then(function () {
+              busy(btn, false); profile = { handle: h }; profileKnown = true; renderAcct(); handleDlg.close();
+              var fn = pendingHandle; pendingHandle = null; if (fn) fn();
+              refreshViews();
+            })
+            .catch(function (x) {
+              busy(btn, false);
+              showErr(err, x.status === 409 || (x.data && x.data.code === "23505") ? "That handle is taken. Try another." : x.message);
+            });
+        });
+
+        /* ---------- New password (from a reset link) ---------- */
+        var pwDlg = $("pw-dlg"), pwForm = $("pw-form");
+        pwForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var pw = pwForm.password.value, err = $("p-err"), btn = submitBtn(pwForm);
+          if (pw.length < 8) return showErr(err, "Use 8 or more characters.");
+          showErr(err, ""); busy(btn, true, "Saving…");
+          fresh().then(function () { return authApi("/user", { method: "PUT", body: { password: pw } }); })
+            .then(function () { busy(btn, false); finish(pwDlg); })
+            .catch(function (x) { busy(btn, false); showErr(err, x.message); });
+        });
+
+        /* ---------- Write a review ---------- */
+        var dlg = $("review-dlg"), form = $("review-form"), ctx = null;
+        function openReview(kind, id, name) {
+          requireMember("Sign in to write a review.", function () {
+            ctx = { kind: kind, id: id, name: name };
+            openDlg(dlg);
+            $("r-title").textContent = (kind === "platform" ? "Rate " : "Review ") + name;
+            $("r-prices").hidden = kind !== "venue";
+            $("r-as").textContent = "@" + handle();
+            $("r-month").max = monthNow();
+          }, true);
+        }
         form.addEventListener("submit", function (e) {
           e.preventDefault();
-          var fd = new FormData(form), stars = fd.get("stars"), text = (fd.get("text") || "").trim(), handle = (fd.get("handle") || "").trim();
-          var err = !stars ? "Pick an overall star rating." : !text ? "Write a few words about your experience." : !handle ? "Choose a handle. Never use your real name." : "";
-          if (err) { $("r-err").textContent = err; $("r-err").hidden = false; return; }
-          var lines = [(ctx.kind === "platform" ? "Platform: " : "Venue: ") + ctx.name + " (" + ctx.where + ")", "Handle: " + handle, "Overall: " + stars + "/5"];
-          SUBS[ctx.kind].forEach(function (s) { var v = fd.get("sub-" + s); lines.push(s + ": " + (v ? v + "/5" : "skipped")); });
-          if (ctx.kind === "venue") {
-            if ((fd.get("cover") || "").trim()) lines.push("Cover charge paid: " + fd.get("cover").trim());
-            if ((fd.get("drink") || "").trim()) lines.push("Drink price: " + fd.get("drink").trim());
-          }
-          lines.push("", "Review:", text);
-          location.href = mailto("Review: " + ctx.name, lines.join("\n"));
-          form.hidden = true; $("review-done").hidden = false;
+          var fd = new FormData(form), err = $("r-err"), btn = submitBtn(form);
+          var stars = +fd.get("stars"), title = (fd.get("title") || "").trim(), body = (fd.get("body") || "").trim(), month = (fd.get("visit_month") || "").trim();
+          var cover = (fd.get("cover") || "").trim(), drink = (fd.get("drink") || "").trim();
+          var msg = !stars ? "Pick an overall star rating." :
+            !title ? "Add a short title." : title.length > 120 ? "Keep the title to 120 characters." :
+            body.length < 20 ? "Write at least 20 characters about your visit." :
+            !/^\d{4}-(0[1-9]|1[0-2])$/.test(month) ? "Add the month you visited, as YYYY-MM." :
+            month > monthNow() ? "The visit month can't be in the future." : "";
+          if (ctx.kind === "venue" && (cover || drink)) body += "\n\nPrice Truth: " + [cover && "cover " + cover, drink && "drink " + drink].filter(Boolean).join(" · ");
+          if (!msg && body.length > 4000) msg = "Keep the review under 4,000 characters.";
+          if (msg) return showErr(err, msg);
+          showErr(err, ""); busy(btn, true);
+          rest("/reviews", { method: "POST", body: { venue_id: ctx.id, rating: stars, title: title, body: body, visit_month: month }, prefer: "return=representation" })
+            .then(function () { busy(btn, false); finish(dlg); if (screenNow === "me") loadMine(); })
+            .catch(function (x) { busy(btn, false); showErr(err, x.message); });
         });
+
+        /* ---------- Claim ---------- */
+        var claimDlg = $("claim-dlg"), claimForm = $("claim-form"), claimVenue = null;
+        function openClaim() {
+          if (!current) return;
+          claimVenue = current; openDlg(claimDlg);
+          $("c-title").textContent = "Claim " + current.name;
+          claimForm.contact_email.value = (session.user && session.user.email) || "";
+        }
+        claimForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var email = claimForm.contact_email.value.trim(), note = claimForm.note.value.trim(), err = $("c-err"), btn = submitBtn(claimForm);
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr(err, "Enter a contact email we can verify.");
+          if (note.length < 10) return showErr(err, "Tell us your role and how we can verify you.");
+          showErr(err, ""); busy(btn, true);
+          rest("/claims", { method: "POST", body: { venue_id: claimVenue.id, contact_email: email, note: note } })
+            .then(function () { busy(btn, false); finish(claimDlg); })
+            .catch(function (x) { busy(btn, false); showErr(err, x.message); });
+        });
+
+        /* ---------- Report ---------- */
+        var reportDlg = $("report-dlg"), reportForm = $("report-form"), reportCtx = null;
+        var REASONS = {
+          venue: ["Wrong or outdated details", "Permanently closed", "Not a legal, licensed venue", "Offers paid sexual services", "Something else"],
+          review: ["Not a real, first-hand visit", "Personal information about staff or patrons", "Explicit sexual content", "Solicitation or paid sexual services", "Hate or threats", "Something else"]
+        };
+        function openReport(type, id, name) {
+          reportCtx = { type: type, id: String(id) };
+          openDlg(reportDlg);
+          $("rp-title").textContent = type === "review" ? "Report this review" : "Report a problem with " + name;
+          $("rp-kind").innerHTML = REASONS[type].map(function (r) { return "<option>" + esc(r) + "</option>"; }).join("");
+        }
+        reportForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var kind = reportForm.kind.value, details = reportForm.details.value.trim(), err = $("rp-err"), btn = submitBtn(reportForm);
+          if (kind === "Something else" && details.length < 10) return showErr(err, "Tell moderators what's wrong in a sentence or two.");
+          showErr(err, ""); busy(btn, true);
+          rest("/reports", { method: "POST", body: { target_type: reportCtx.type, target_id: reportCtx.id, reason: kind + (details ? ": " + details : "") } })
+            .then(function () { busy(btn, false); finish(reportDlg); })
+            .catch(function (x) { busy(btn, false); showErr(err, x.message); });
+        });
+
+        /* ---------- Approved reviews on a venue ---------- */
+        var agg = null;
+        function nvBadge(v) {
+          var a = agg && agg[v.id];
+          return a ? '<span class="x-badge">NightVouch ' + (a.sum / a.n).toFixed(1) + " ★ · " + a.n + (a.n === 1 ? " review" : " reviews") + "</span>"
+            : '<span class="x-badge">NightVouch reviews on Details</span>';
+        }
+
+        var rv = { sort: "created_at.desc", seq: 0, items: [], replies: {}, votes: {} };
+        function inList(ids) { return "(" + ids.map(function (i) { return encodeURIComponent(String(i)); }).join(",") + ")"; }
+        function handleOf(r) {
+          var p = r.profiles; if (Array.isArray(p)) p = p[0];
+          return (p && p.handle) || r.handle || "member";
+        }
+        function attachHandles(rows) {
+          var ids = rows.map(function (r) { return r.user_id; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+          if (!ids.length) return Promise.resolve(rows);
+          return rest("/profiles?select=id,handle&id=in." + inList(ids)).then(function (ps) {
+            var m = {}; (ps || []).forEach(function (p) { m[p.id] = p.handle; });
+            rows.forEach(function (r) { r.handle = m[r.user_id]; });
+            return rows;
+          }).catch(function () { return rows; });
+        }
+        function loadReviews(v) {
+          var seq = ++rv.seq;
+          $("rv-msg").textContent = "Loading reviews…";
+          $("rv-list").innerHTML = ""; $("rv-stats").hidden = true; $("rv-empty").hidden = true; $("rv-sort").hidden = true;
+          var base = "/reviews?venue_id=eq." + encodeURIComponent(v.id) + "&status=eq.approved&order=" + rv.sort;
+          rest(base + "&select=*,profiles(handle)")
+            .catch(function (e) { if (!e.status) throw e; return rest(base + "&select=*").then(attachHandles); })
+            .then(function (rows) {
+              rows = rows || [];
+              var ids = rows.map(function (r) { return r.id; }), replies = {}, votes = {}, extra = [];
+              if (ids.length) {
+                extra.push(rest("/business_replies?review_id=in." + inList(ids) + "&status=eq.approved").then(function (rs) {
+                  (rs || []).forEach(function (r) { (replies[r.review_id] = replies[r.review_id] || []).push(r); });
+                }).catch(function () {}));
+                if (uid()) extra.push(rest("/review_votes?select=review_id&user_id=eq." + encodeURIComponent(uid()) + "&review_id=in." + inList(ids)).then(function (vs) {
+                  (vs || []).forEach(function (x) { votes[x.review_id] = true; });
+                }).catch(function () {}));
+              }
+              return Promise.all(extra).then(function () {
+                if (seq !== rv.seq) return;
+                rv.items = rows; rv.replies = replies; rv.votes = votes;
+                if (agg) { if (rows.length) agg[v.id] = { n: rows.length, sum: rows.reduce(function (s, r) { return s + (+r.rating || 0); }, 0) }; else delete agg[v.id]; }
+                renderReviews();
+              });
+            })
+            .catch(function (e) {
+              if (seq !== rv.seq) return;
+              $("rv-msg").textContent = e.status ? "Reviews couldn't load right now. Please try again later." : NET;
+              $("d-nv").textContent = "Couldn't load";
+            });
+        }
+        function reviewHTML(r) {
+          var vis = fmtMonth(r.visit_month), voted = !!rv.votes[r.id], n = Math.max(0, +r.helpful_count || 0);
+          var reps = (rv.replies[r.id] || []).map(function (p) {
+            return '<div class="x-reply"><p>Reply from the venue</p><p class="x-body">' + esc(p.body || p.reply || p.text || "") + "</p></div>";
+          }).join("");
+          return '<article class="x-review">' +
+            '<div class="x-review-top">' + starsHTML(r.rating) + (vis ? '<span class="x-meta">Visited ' + esc(vis) + "</span>" : "") + "</div>" +
+            (r.title ? "<h3>" + esc(r.title) + "</h3>" : "") +
+            '<p class="x-body">' + esc(r.body) + "</p>" +
+            '<p class="x-meta">@' + esc(handleOf(r)) + (fmtDate(r.created_at) ? " · " + esc(fmtDate(r.created_at)) : "") + "</p>" + reps +
+            '<div class="x-chips"><button type="button" data-helpful="' + esc(r.id) + '" aria-pressed="' + voted + '">Helpful · ' + n + "</button>" +
+            '<button type="button" data-report-review="' + esc(r.id) + '">Report</button></div>' +
+            "</article>";
+        }
+        function renderReviews() {
+          var rows = rv.items, n = rows.length;
+          $("rv-msg").textContent = "";
+          $("rv-empty").hidden = n > 0; $("rv-stats").hidden = !n; $("rv-sort").hidden = n < 2;
+          if (n) {
+            var avg = (rows.reduce(function (s, r) { return s + (+r.rating || 0); }, 0) / n).toFixed(1);
+            $("rv-avg").textContent = avg + " ★"; $("rv-n").textContent = num(n);
+            $("d-nv").textContent = avg + " ★ · " + n + (n === 1 ? " review" : " reviews");
+          } else $("d-nv").innerHTML = '<span class="x-badge">Be the first</span>';
+          [].forEach.call($("rv-sort").children, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-sort") === rv.sort)); });
+          $("rv-list").innerHTML = rows.map(reviewHTML).join("");
+        }
+        $("rv-sort").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-sort]"); if (!b || !current) return;
+          rv.sort = b.getAttribute("data-sort"); loadReviews(current);
+        });
+        $("rv-list").addEventListener("click", function (e) {
+          var rep = e.target.closest("[data-report-review]");
+          if (rep) return openReport("review", rep.getAttribute("data-report-review"));
+          var b = e.target.closest("[data-helpful]"); if (!b) return;
+          if (!uid()) return openAuth("signin", "Sign in to mark reviews helpful.");
+          var id = b.getAttribute("data-helpful"), r = rv.items.filter(function (x) { return String(x.id) === id; })[0];
+          if (!r) return;
+          var on = !rv.votes[r.id];
+          b.disabled = true;
+          var req = on
+            ? rest("/review_votes", { method: "POST", body: { review_id: r.id, helpful: true }, prefer: "resolution=merge-duplicates" })
+            : rest("/review_votes?review_id=eq." + encodeURIComponent(r.id) + "&user_id=eq." + encodeURIComponent(uid()), { method: "DELETE" });
+          req.then(function () {
+            if (on) rv.votes[r.id] = true; else delete rv.votes[r.id];
+            r.helpful_count = Math.max(0, (+r.helpful_count || 0) + (on ? 1 : -1));
+            b.disabled = false; b.setAttribute("aria-pressed", String(on)); b.textContent = "Helpful · " + r.helpful_count;
+            $("rv-msg").textContent = "";
+          }).catch(function (x) { b.disabled = false; $("rv-msg").textContent = x.message; });
+        });
+
+        /* ---------- My reviews ---------- */
+        var STATUS = { approved: '<span class="dot">Approved</span>', pending: '<span class="chip">Pending</span>' };
+        function loadMine() {
+          var list = $("me-list"), msg = $("me-msg");
+          list.innerHTML = "";
+          if (!uid()) {
+            msg.innerHTML = 'Sign in to see your reviews. <button class="btn" type="button" id="me-signin">Sign in</button>';
+            $("me-signin").addEventListener("click", function () { openAuth("signin"); });
+            return;
+          }
+          msg.textContent = "Loading your reviews…";
+          rest("/reviews?user_id=eq." + encodeURIComponent(uid()) + "&order=created_at.desc").then(function (rows) {
+            rows = rows || [];
+            msg.innerHTML = rows.length ? "" : 'You haven\'t written a review yet. <a class="link" href="#explore">Find a venue</a>.';
+            list.innerHTML = rows.map(function (r) {
+              var st = STATUS[String(r.status || "pending").toLowerCase()] || '<span class="chip">Not approved</span>';
+              var nm = esc(nameFor(r.venue_id)), vis = fmtMonth(r.visit_month);
+              return '<article class="x-review"><div class="x-review-top"><p class="x-cat">' +
+                (byId[r.venue_id] ? '<a class="link" href="#venue/' + esc(r.venue_id) + '">' + nm + "</a>" : nm) + "</p>" + st + "</div>" +
+                '<div class="x-review-top">' + starsHTML(r.rating) + (vis ? '<span class="x-meta">Visited ' + esc(vis) + "</span>" : "") + "</div>" +
+                (r.title ? "<h3>" + esc(r.title) + "</h3>" : "") + '<p class="x-body">' + esc(r.body) + "</p>" +
+                '<p class="x-meta">Submitted ' + esc(fmtDate(r.created_at)) + "</p></article>";
+            }).join("");
+          }).catch(function (x) { msg.textContent = x.status ? "Your reviews couldn't load right now. Please try again later." : NET; });
+        }
+
+        function refreshViews() {
+          renderAcct();
+          if (screenNow === "venue" && current) loadReviews(current);
+          if (screenNow === "me") loadMine();
+        }
+
+        /* ---------- Age gate (in memory, once per visit) ---------- */
+        var gate = $("gate"), adult = false, gateQueue = [];
+        function whenGated(fn) { if (adult) fn(); else gateQueue.push(fn); }
+        gate.addEventListener("cancel", function (e) { e.preventDefault(); });
+        $("g-yes").addEventListener("click", function () {
+          adult = true; gate.close();
+          var q = gateQueue; gateQueue = []; q.forEach(function (fn) { fn(); });
+        });
+        var OPEN_PAGES = { terms: 1, privacy: 1 };
+
+        /* ---------- Session from the URL after email confirmation or a reset link ---------- */
+        var hashAuth = null;
+        if (/(^|[#&])(access_token|error_description)=/.test(location.hash)) {
+          var hp = new URLSearchParams(location.hash.replace(/^#/, ""));
+          history.replaceState(null, "", location.pathname + location.search);
+          hashAuth = hp.get("access_token")
+            ? { access_token: hp.get("access_token"), refresh_token: hp.get("refresh_token"), expires_at: hp.get("expires_at"), expires_in: hp.get("expires_in"), type: hp.get("type") }
+            : { error: hp.get("error_description") };
+        }
 
         /* ---------- Router ---------- */
         var screens = [].slice.call(document.querySelectorAll("[data-screen]"));
-        var TITLES = { home: "NightVouch · Honest reviews of New York nightlife", explore: "Explore · NightVouch", platforms: "Platforms · NightVouch", business: "For Businesses · NightVouch", trust: "Trust & Safety · NightVouch", privacy: "Privacy · NightVouch" };
-        var first = true;
+        var TITLES = { home: "NightVouch · Honest reviews of New York nightlife", explore: "Explore · NightVouch", events: "Shows & events (21+) · NightVouch", platforms: "Platforms · NightVouch", business: "For Businesses · NightVouch", trust: "Trust & Safety · NightVouch", privacy: "Privacy · NightVouch", terms: "Terms of Use · NightVouch", me: "My reviews · NightVouch" };
+        var first = true, screenNow = "home";
         function route() {
           var h = location.hash.replace(/^#/, ""), name = h.split("/")[0] || "home", v = null;
           if (name === "venue") { v = byId[h.split("/")[1]]; if (!v) name = "explore"; }
           if (!document.querySelector('[data-screen="' + name + '"]')) name = "home";
+          screenNow = name;
           if (v) renderVenue(v);
           if (name === "explore") renderList();
+          if (name === "events") renderEvents();
+          if (name === "me") loadMine();
+          if (!adult && gate.showModal) {
+            if (OPEN_PAGES[name]) { if (gate.open) gate.close(); }
+            else if (!gate.open) gate.showModal();
+          }
           screens.forEach(function (s) { s.hidden = s.getAttribute("data-screen") !== name; });
           var tab = name === "venue" ? "explore" : name;
           [].forEach.call(document.querySelectorAll("[data-tab]"), function (a) {
@@ -1115,13 +2178,27 @@ Other NY,LakeSide Entertainment - Seneca Falls,tribal,Seneca Falls,"2552 NY-89, 
           first = false;
         }
         window.addEventListener("hashchange", route);
+        renderAcct();
         route();
 
-        /* ---------- Age gate (in memory, once per visit) ---------- */
-        var gate = $("gate");
-        gate.addEventListener("cancel", function (e) { e.preventDefault(); });
-        $("g-yes").addEventListener("click", function () { gate.close(); });
-        if (gate.showModal) gate.showModal();
+        /* ---------- Start: restore or create the session ---------- */
+        if (hashAuth && hashAuth.access_token) {
+          authApi("/user", { token: hashAuth.access_token }).then(function (user) {
+            hashAuth.user = user; setSession(hashAuth);
+            if (hashAuth.type === "recovery") { loadProfile().then(refreshViews); whenGated(function () { openDlg(pwDlg); pwForm.password.focus(); }); }
+            else afterSignIn();
+          }).catch(function (x) {
+            whenGated(function () { openAuth("signin", x.status ? "That link has expired. Sign in, or request a new one." : NET); });
+          });
+        } else if (hashAuth && hashAuth.error) {
+          whenGated(function () { openAuth("signin", "That link didn't work: " + hashAuth.error + ". Sign in, or request a new one."); });
+        } else if (session) {
+          fresh().then(loadProfile).then(function () {
+            if (!uid()) return refreshViews();
+            if (profileKnown && !handle()) whenGated(function () { openHandle(true); });
+            refreshViews();
+          });
+        }
       })();
     </script>
   </body>
