@@ -158,6 +158,11 @@
       .x-card .links { margin-top: 6px; }
       .x-more { justify-self: center; }
 
+      /* Ad slot */
+      .x-ad { grid-column: 1 / -1; justify-self: center; display: grid; justify-items: center; gap: 6px; margin: 16px auto; width: 300px; max-width: 100%; }
+      .x-ad__label { font: var(--type-caption); color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; }
+      .x-ad__box { width: 300px; height: 250px; max-width: 100%; overflow: hidden; display: grid; place-items: center; border-radius: var(--r-s); border: 1px solid var(--stroke-secondary); }
+
       /* Detail */
       .x-back { justify-self: start; }
       .x-actions { display: grid; gap: 10px; }
@@ -409,6 +414,7 @@
               <p class="fineprint">No ratings or scores until real guests weigh in, and every review is checked before it appears. Nothing here is paid for.</p>
             </div>
           </div>
+          <aside class="x-ad" aria-label="Advertisement"><p class="x-ad__label">Advertisement</p><div class="x-ad__box" id="d-ad"></div></aside>
         </div>
 
         <!-- MY REVIEWS -->
@@ -552,6 +558,7 @@
                 <li>Supabase: database and accounts, US-East</li>
                 <li>GitHub Pages: hosting</li>
               </ul>
+              <p>NightVouch shows ads from ExoClick, which may use cookies and similar technologies to serve and measure ads.</p>
             </div>
             <div>
               <h3>Delete your account</h3>
@@ -4812,8 +4819,9 @@ The Den Gentlemen's Club,strip clubs & gentlemen's clubs,WY,Cheyenne,"8 US-85, C
           $("cat-note").hidden = state.cat !== "weed" || (state.st !== "" && state.st !== "NY");
           var list = filtered(), shown = list.slice(0, state.shown);
           $("count").textContent = list.length ? "Showing " + shown.length + " of " + list.length + " places" : "No places match. Try another search or clear a filter.";
-          $("results").innerHTML = shown.map(card).join("");
+          $("results").innerHTML = shown.map(function (v, i) { return card(v) + ((i + 1) % 12 === 0 ? AD_SLOT : ""); }).join("");
           $("more").hidden = shown.length >= list.length;
+          if (shown.length >= 12) serveAds();
         }
         $("results").addEventListener("click", function (e) {
           var b = e.target.closest("[data-open]"); if (b) location.hash = "#venue/" + b.getAttribute("data-open");
@@ -4841,6 +4849,18 @@ The Den Gentlemen's Club,strip clubs & gentlemen's clubs,WY,Cheyenne,"8 US-85, C
           h += row("NightVouch reviews", '<span id="d-nv">Loading…</span>');
           $("d-facts").innerHTML = h;
           loadReviews(v);
+          $("d-ad").innerHTML = AD_INS;
+          serveAds();
+        }
+
+        /* ---------- Ads (ExoClick banners; served only after the 21+ gate) ---------- */
+        var AD_INS = '<ins class="eas6a97888e2" data-zoneid="6141920"></ins>';
+        var AD_SLOT = '<aside class="x-ad" aria-label="Advertisement"><p class="x-ad__label">Advertisement</p><div class="x-ad__box">' + AD_INS + "</div></aside>";
+        var adQueued = false;
+        function pushAds() { (window.AdProvider = window.AdProvider || []).push({"serve": {}}); }
+        function serveAds() {
+          if (adult || !gate.showModal) pushAds();
+          else if (!adQueued && gateQueue) { adQueued = true; gateQueue.push(function () { adQueued = false; pushAds(); }); }
         }
         $("d-review").addEventListener("click", function () { if (current) openReview("venue", current.id, current.name); });
         $("d-claim").addEventListener("click", function () { if (current) requireMember("Sign in to claim this venue.", openClaim); });
@@ -5437,5 +5457,6 @@ The Den Gentlemen's Club,strip clubs & gentlemen's clubs,WY,Cheyenne,"8 US-85, C
         }
       })();
     </script>
+    <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script>
   </body>
 </html>
